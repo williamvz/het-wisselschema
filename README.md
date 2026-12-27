@@ -48,12 +48,14 @@ je hem met de hele club.
   in het live-scherm. Dat is een feit en telt mee in de speeltijd, in de
   rest van de verdeling en in het seizoenssaldo. Het schema blijft staan,
   tenzij de speeltijd daardoor echt scheef komt te liggen.
-- **Live meelopen** — een klok die per periode aftelt, aftelling tot de volgende wissel
-  (of tot de rust, als er niets te wisselen valt),
-  geluid en trilsignaal, en het scherm blijft aan.
-- **Wisselen wanneer jij wilt** — sleep in het live-scherm een bankspeler
-  op een veldspeler, en hij staat er vanaf nu in. De gespeelde tijd blijft
+- **Live meelopen** — klok, stand en de volgende wissel bij elkaar, met een
+  signaal als het zover is, ook als je op een ander scherm staat. Het
+  scherm van je telefoon blijft aan.
+- **Wisselen wanneer jij wilt** — tik in het live-scherm op een speler en kies
+  met wie hij wisselt, of sleep de een op de ander. Hij staat er vanaf nu in. De gespeelde tijd blijft
   kloppen en de rest van de wedstrijd wordt eromheen verdeeld.
+- **Vergissen mag** — na een goal, wissel of ruil staat er **Herstel** in de
+  melding.
 - **Onverwachte wissel** — één knop, kies de speler, en je krijgt meteen te
   horen wie erin komt en wie doorschuift. De rest van de wedstrijd wordt
   opnieuw verdeeld over wie er nog staat.
@@ -88,8 +90,8 @@ open index.html          # of dubbelklik erop
 
 In de app: **Team → Voorbeeldteam** om meteen te kunnen spelen.
 
-Op je telefoon: open het bestand en kies "Zet op beginscherm". Daarna start
-hij als een gewone app, ook zonder bereik.
+Op je telefoon: open de app vanaf de server van je club (via https) en kies "Zet op
+beginscherm". Daarna start hij als een gewone app, ook zonder bereik.
 
 ## Op Home Assistant
 
@@ -188,7 +190,7 @@ lange verzoeken toch af, dan wacht de app voortaan korter.
 ```bash
 npm install        # alleen nodig voor de tests
 npm run build      # src/ -> index.html (één bestand, geen bundler-afhankelijkheid)
-npm test           # 96 tests: motor, samenvoegen, server, en de app in een browser
+npm test           # de motor, samenvoegen, server, en de app in een browser
 npm run check      # laadt alle modules, vangt import- en syntaxfouten
 npm run serve      # draait de server lokaal op poort 8099 (inrichtcode in de uitvoer)
 ```

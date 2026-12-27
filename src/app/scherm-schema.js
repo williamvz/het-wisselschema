@@ -6,11 +6,12 @@ import { S, wijzig, wedstrijdSpelers, spelerMetId, plan, genereer, deelLink, klo
 import { getFormation, slotsForCount } from '../lib/formations.js';
 import { maakSleepbaar } from './slepen.js';
 import { tekenVeld } from './veld.js';
+import { meldMetHerstel } from './herstel.js';
 
 let gekozenBlok = 0;
 
 export function blokLabel(blok, w) {
-  const p = `K${blok.periode + 1}`;
+  const p = `P${blok.periode + 1}`; // geen K van kwart: K is de keeper
   return w.blokkenPerPeriode > 1 && !zonderWissels(w) ? `${p}${'abcd'[blok.deel] || blok.deel + 1}` : p;
 }
 
@@ -18,7 +19,9 @@ export function schermSchema(ganaar) {
   const w = S.wedstrijd;
   if (!w || !w.blokken) {
     return h('div', { class: 'kaart' }, h('div', { class: 'leeg' },
-      h('p', {}, !w ? 'Er is nog geen wedstrijd gepland.' : 'Er is nog geen schema.'),
+      h('div', { class: 'leeg-ico' }, icoon('schema', 30)),
+      h('h2', {}, !w ? 'Er is nog geen wedstrijd gepland' : 'Er is nog geen schema'),
+      h('p', {}, 'Zet een wedstrijd klaar, dan verdeelt de app de speeltijd eerlijk over iedereen.'),
       h('button', { class: 'knop primair', onclick: () => {
         wijzig((s) => { s.ui.lijst = !w; });
         ganaar('opzet');
@@ -46,7 +49,7 @@ export function schermSchema(ganaar) {
   kaart.appendChild(h('div', { class: 'kaart-kop' },
     h('h2', {}, 'Wisselschema'),
     h('span', { class: 'mini' }, `${w.periodes * w.periodeMin} min`)));
-  const rasterWrap = h('div', { class: 'schema-wrap' }, rasterTabel(w, p, spelers, formatie));
+  const rasterWrap = h('div', { class: 'schema-wrap', 'data-scroll': 'raster' }, rasterTabel(w, p, spelers, formatie, (i) => kiesBlok(i, true)));
   const [vanBlok, vanId] = [(x) => +x.split(':')[0], (x) => x.slice(x.indexOf(':') + 1)];
   maakSleepbaar(rasterWrap, {
     // Alleen binnen één blok; twee bankzitters ruilen verandert niets.
@@ -63,19 +66,18 @@ export function schermSchema(ganaar) {
   });
   kaart.appendChild(rasterWrap);
   kaart.appendChild(h('p', { class: 'uitleg', style: { marginTop: '10px', marginBottom: '0' } },
-    'Sleep een vakje naar een ander vakje in dezelfde kolom om te ruilen, of tik erop. Een dikke rand betekent dat je het blok zelf hebt vastgezet.'));
+    'Tik op een vakje om te ruilen, of houd vast en sleep binnen de kolom. Een dikke rand: dat blok heb je zelf vastgezet.'));
   wrap.appendChild(kaart);
   const afwijking = afwijkingKaart();
   if (afwijking) wrap.appendChild(afwijking);
 
   // ---- blok voor blok
   gekozenBlok = Math.min(gekozenBlok, p.blokken.length - 1);
-  const kiezer = h('div', { class: 'segment', style: { marginBottom: '12px', overflowX: 'auto' } });
+  const kiezer = h('div', { class: 'segment blokkiezer', 'data-scroll': 'blokken' });
   p.blokken.forEach((b, i) => {
     kiezer.appendChild(h('button', { 'aria-pressed': String(i === gekozenBlok),
-      style: { minWidth: '58px', flex: 'none' },
-      onclick: () => { gekozenBlok = i; hertekenDetail(); } },
-      blokLabel(b, w), h('small', { style: { display: 'block', fontSize: '.64rem', opacity: '.7' } },
+      onclick: () => kiesBlok(i) },
+      blokLabel(b, w), h('small', {},
         `${Math.round(b.vanSec / 60)}-${Math.round(b.totSec / 60)}`)));
   });
   wrap.appendChild(kiezer);
@@ -87,28 +89,39 @@ export function schermSchema(ganaar) {
     [...kiezer.children].forEach((k, i) => k.setAttribute('aria-pressed', String(i === gekozenBlok)));
   };
   hertekenDetail();
+  function kiesBlok(i, erheen = false) {
+    gekozenBlok = i;
+    hertekenDetail();
+    rasterWrap.querySelectorAll('.kolomkop').forEach((k, j) => k.setAttribute('aria-pressed', String(j === i)));
+    if (erheen) kiezer.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
 
   // ---- acties
-  wrap.appendChild(h('div', { class: 'knoprij niet-printen', style: { marginTop: '14px' } },
-    h('button', { class: 'knop', onclick: () => { genereer({ nieuweSeed: true }); melding('Nieuw schema gemaakt'); } },
-      icoon('vernieuw', 18), 'Andere variant'),
-    h('button', { class: 'knop', onclick: correctieSheet }, 'Minuten corrigeren'),
-    h('button', { class: 'knop', onclick: deelSheet }, icoon('deel', 18), 'Delen'),
-    h('button', { class: 'knop', onclick: () => window.print() }, 'Printen')));
+  wrap.appendChild(h('div', { class: 'gereedschap niet-printen' },
+    h('button', { onclick: deelSheet }, icoon('deel'), 'Delen'),
+    h('button', { onclick: () => {
+      const maak = () => { genereer({ nieuweSeed: true }); melding('Nieuw schema gemaakt'); };
+      if (w.status !== 'bezig') { maak(); return; }
+      bevestig('De wedstrijd is bezig', 'Een nieuw schema wist de gespeelde tijd van deze wedstrijd.', maak, { knop: 'Nieuw schema', gevaar: true });
+    } }, icoon('vernieuw'), 'Andere variant'),
+    h('button', { onclick: correctieSheet }, icoon('klok'), 'Minuten corrigeren'),
+    h('button', { onclick: () => window.print() }, icoon('print'), 'Printen')));
 
-  wrap.appendChild(h('button', { class: 'knop primair breed groot niet-printen', style: { marginTop: '10px' },
+  wrap.appendChild(h('div', { class: 'actiebalk niet-printen' }, h('button', { class: 'knop primair breed groot',
     onclick: () => {
       if (w.status === 'opzet') wijzig((s) => { s.wedstrijd.status = 'bezig'; });
       ganaar('live');
-    } }, icoon('live', 20), w.status === 'bezig' ? 'Terug naar de wedstrijd' : 'Wedstrijd starten'));
+    } }, icoon('live', 20), w.status === 'bezig' ? 'Terug naar de wedstrijd' : 'Wedstrijd starten')));
   return wrap;
 }
 
 // ------------------------------------------------------------------- raster
-function rasterTabel(w, p, spelers, formatie) {
+function rasterTabel(w, p, spelers, formatie, kiesBlok) {
+  const nu = w.status === 'bezig' ? p.blokken.findIndex((b) => !b.vast) : -1;
   const kopRij = h('tr', {}, h('th', { class: 'sp' }, 'Speler'),
-    ...p.blokken.map((b) => h('th', {}, blokLabel(b, w),
-      h('small', { style: { display: 'block', fontWeight: '500', opacity: '.75' } }, `${Math.round(b.vanSec / 60)}'`))),
+    ...p.blokken.map((b, i) => h('th', {}, h('button', { class: `kolomkop${i === nu ? ' nu' : ''}`, 'aria-pressed': String(i === gekozenBlok),
+      'aria-label': `Opstelling ${blokLabel(b, w)}, vanaf minuut ${Math.round(b.vanSec / 60)}`, onclick: () => kiesBlok(i) },
+      blokLabel(b, w), h('small', {}, `${Math.round(b.vanSec / 60)}'`)))),
     h('th', {}, 'Tot.'));
 
   const lijf = h('tbody', {});
@@ -120,7 +133,7 @@ function rasterTabel(w, p, spelers, formatie) {
       const gepind = !!(w.pins || {})[b.id];
       const speeltNiet = !kanSpelen(w, st.spelerId, b);
       const knop = h('button', {
-        class: `cel ${slot ? slot.role : speeltNiet ? 'weg' : 'bank'}${gepind ? ' vast' : ''}`,
+        class: `cel ${slot ? slot.role : speeltNiet ? 'weg' : 'bank'}${gepind ? ' vast' : ''}${b.vast ? ' gespeeld' : ''}`,
         disabled: b.vast,
         title: `${st.naam} · ${blokLabel(b, w)}`,
         // blokIndex:spelerId, zodat slepen weet in welke kolom het speelt
@@ -178,13 +191,12 @@ function blokDetail(w, p, spelers, formatie, i) {
           'data-speler': blok.vast || uit ? null : q.id,
           style: uit ? { opacity: '.45' } : {},
           onclick: () => ruilSheet(w, p, i, q.id) },
-          h('i', { class: 'dot' }), q.naam, uit ? h('span', { class: 'mini' }, '· niet inzetbaar') : null);
+          q.naam, uit ? h('span', { class: 'mini' }, '· niet inzetbaar') : null);
       })));
   }
   if (!blok.vast) {
     kaart.appendChild(h('p', { class: 'uitleg', style: { marginTop: '10px', marginBottom: 0 } },
-      bank.length ? 'Sleep een speler naar een ander om ze te ruilen, ook van en naar de bank. Of tik erop.'
-        : 'Sleep een speler naar een ander om van plek te ruilen. Of tik erop.'));
+      'Tik op een speler om te ruilen. Of houd vast en sleep hem naar een ander.'));
     maakSleepbaar(kaart, {
       // Twee bankzitters ruilen verandert niets; wie er niet is, kan niet in het veld.
       mag: (a, b) => kanSpelen(w, a, blok) && kanSpelen(w, b, blok)
@@ -238,9 +250,9 @@ export function ruilSheet(w, p, blokIndex, spelerId) {
       const formatie = getFormation(w.formationId);
       const label = zijnSlot ? (formatie.slots.find((s) => s.id === zijnSlot) || {}).label : 'bank';
       if (!mijnSlot && !zijnSlot) continue; // twee bankzitters ruilen heeft geen effect
-      lijst.appendChild(h('button', { class: 'spelerrij', style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
+      lijst.appendChild(h('button', { class: 'spelerrij',
         onclick: () => { ruil(w, blok, spelerId, q.id); sluit(); } },
-        h('div', { class: 'bal' }, label),
+        h('div', { class: `bal ${zijnSlot ? (formatie.slots.find((s) => s.id === zijnSlot) || {}).role : ''}` }, label),
         h('div', { class: 'naam' }, q.naam)));
     }
     c.appendChild(lijst);
@@ -252,7 +264,7 @@ export function ruilSheet(w, p, blokIndex, spelerId) {
 function ruil(w, blok, a, b) {
   const voor = speeltijden();
   ruilBlok(blok.id, a, b);
-  melding(ruilTekst(voor, speeltijden(), [a, b]));
+  meldMetHerstel(ruilTekst(voor, speeltijden(), [a, b]));
 }
 
 /** Speeltijd per speler (seconden) volgens het schema zoals het nu staat. */
@@ -319,7 +331,7 @@ export function afwijkingKaart() {
       + '. Het schema laat dit zo en past niets anders aan.'),
     h('button', { class: 'knop', onclick: () => {
       herverdeel();
-      melding('Rest van het schema weer eerlijk verdeeld');
+      meldMetHerstel('Rest van het schema weer eerlijk verdeeld');
     } }, 'Eerlijk herverdelen'));
 }
 

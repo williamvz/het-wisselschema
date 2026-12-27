@@ -138,7 +138,7 @@ door, en zodra er weer bereik is gaat alles alsnog mee.
 | Optie            | Standaard | Betekenis |
 |------------------|-----------|-----------|
 | `public_url`     | leeg      | Het adres waarop trainers de app bereiken, bv. `https://wisselschema.williamvanzweden.nl/`. Komt in het berichtje voor een nieuwe trainer. Zonder deze optie staat daar het adres waarop jij de app open hebt, en via de zijbalk is dat een adres binnen Home Assistant. |
-| `allow_cors`     | `true`    | Laat de losse `index.html` (route 1) ook met deze server verbinden: vul in de app onder **Archief → Samenwerken** het adres in en log in. Zet op `false` als je dat niet wilt. |
+| `allow_cors`     | `true`    | Laat de losse `index.html` (route 1) ook met deze server verbinden: vul in de app onder **Instellingen** (het tandwiel) **→ Samenwerken** het adres in en log in. Zet op `false` als je dat niet wilt. |
 | `reset_password` | `false`   | Zie hieronder. |
 
 ### Wachtwoord van de beheerder kwijt
@@ -220,6 +220,6 @@ curl http://<pi>:8099/api/status      # -> {"app":"het-wisselschema","ingericht"
 ```
 
 Ziet de app de server, dan vraagt hij om in te loggen. Daarna staat onder
-**Archief → Samenwerken** met welke server je verbonden bent, en met wie je
+**Instellingen → Samenwerken** met welke server je verbonden bent, en met wie je
 het team deelt. Valt de verbinding weg, dan werkt de app gewoon door - je
 raakt niets kwijt.

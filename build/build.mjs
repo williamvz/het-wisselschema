@@ -65,8 +65,12 @@ function losOp(bronPad, vanafBestand) {
 const modules = new Map();
 function verzamel(pad) {
   const k = sleutel(pad);
-  if (modules.has(k)) return;
-  modules.set(k, null); // markeer als bezig (cycli zijn geen probleem: __mod is lui)
+  if (modules.has(k)) {
+    // De loader voert een module bij het laden meteen uit; een kring zou eindeloos doorgaan.
+    if (modules.get(k) === null) throw new Error(`kring van imports via ${k}`);
+    return;
+  }
+  modules.set(k, null); // markeer als bezig
   const bron = readFileSync(pad, 'utf8');
   for (const m of bron.matchAll(/^import\s+(?:\{[^}]*\}|\*\s+as\s+\w+|\w+)\s+from\s+['"]([^'"]+)['"]/gm)) {
     verzamel(resolve(dirname(pad), m[1]));
@@ -93,16 +97,25 @@ else app.start();
 
 // --- pictogram en manifest, inline zodat er geen los bestand nodig is
 const icoonUrl = `data:image/svg+xml,${encodeURIComponent(ICOON_SVG.replace(/\n/g, ''))}`;
+const png = (n) => readFileSync(join(WORTEL, `build/iconen/${n}.png`));
+const pngUrl = (n) => `data:image/png;base64,${png(n).toString('base64')}`;
 const manifest = {
   name: 'Het Wisselschema', short_name: 'Wisselschema', start_url: '.', scope: '.',
-  display: 'standalone', background_color: '#f1f4f2', theme_color: '#10794a', lang: 'nl',
+  display: 'standalone', background_color: '#f2f5f1', theme_color: '#0c5133', lang: 'nl',
   description: 'Maakt en bewaakt het wisselschema van een jeugdvoetbalteam.',
   icons: [{ src: icoonUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+};
+// Op een server is het manifest een echt bestand: dan kan Android de app installeren.
+const manifestServer = {
+  ...manifest, id: '.',
+  icons: [192, 512].map((n) => ({ src: `icoon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any' })),
 };
 
 const html = readFileSync(join(SRC, 'shell.html'), 'utf8')
   .replace('__CSS__', () => readFileSync(join(SRC, 'styles.css'), 'utf8').trim())
   .replace('__JS__', () => loader)
+  // iOS begrijpt voor het beginscherm geen SVG, alleen PNG.
+  .replace('__TOUCHICOON__', () => pngUrl(180))
   .replace(/__ICOON__/g, () => icoonUrl)
   .replace('__MANIFEST__', () => `data:application/json,${encodeURIComponent(JSON.stringify(manifest))}`);
 
@@ -115,6 +128,9 @@ writeFileSync(UIT, html);
 const ADDON_WWW = join(WORTEL, 'deploy/homeassistant/addon/www');
 mkdirSync(ADDON_WWW, { recursive: true });
 writeFileSync(join(ADDON_WWW, 'index.html'), html);
+writeFileSync(join(ADDON_WWW, 'manifest.json'), `${JSON.stringify(manifestServer, null, 2)}\n`);
+writeFileSync(join(ADDON_WWW, 'sw.js'), readFileSync(join(SRC, 'sw.js')));
+for (const n of [192, 512]) writeFileSync(join(ADDON_WWW, `icoon-${n}.png`), png(n));
 
 const kb = (Buffer.byteLength(html) / 1024).toFixed(1);
 console.log(`index.html gebouwd uit ${modules.size} modules - ${kb} kB`);

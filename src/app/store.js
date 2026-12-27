@@ -16,7 +16,11 @@ export function uid(pre = 'x') {
   return `${pre}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 }
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+/** Vandaag op de kalender hier. Niet in UTC: dan is het na middernacht nog gisteren. */
+export const vandaag = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 export function nieuweSpeler(naam = '') {
   return { id: uid('s'), naam, nummer: '', keeper: false, posities: [], sterkte: 3, saldoSec: 0, actief: true };
@@ -265,6 +269,14 @@ const momenten = [];
 // vorige draai je die niet meer terug vanuit de nieuwe.
 const actueel = (m) => m.wedstrijdId === (S.wedstrijd?.id ?? null);
 export function kanTerug() { return momenten.length > 0 && actueel(momenten[momenten.length - 1]); }
+/**
+ * Een knop bij een melding die precies deze stap terugdraait, en niets anders:
+ * gebeurde er daarna nog iets, dan doet hij niets.
+ */
+export function herstelStap() {
+  const m = momenten[momenten.length - 1];
+  return () => momenten[momenten.length - 1] === m && kanTerug() && draaiTerug();
+}
 export function draaiTerug() {
   const m = momenten.pop();
   if (!m) return false;
@@ -472,6 +484,15 @@ export function schrapGoal(id) {
   wijzig((s) => {
     if (s.wedstrijd) s.wedstrijd.doelpunten = (s.wedstrijd.doelpunten || []).filter((d) => d.id !== id);
   }, { terugdraaibaar: true });
+}
+
+/** Hoeveel een speler tot `t` echt in het veld stond, inclusief wat je zelf corrigeerde. */
+export function gespeeldTot(p, spelerId, t, w = S.wedstrijd) {
+  let sec = ((w && w.correctie) || {})[spelerId] || 0;
+  for (const b of p.blokken) {
+    if (Object.values(b.opstelling).includes(spelerId)) sec += Math.max(0, Math.min(t, b.totSec) - b.vanSec);
+  }
+  return Math.max(0, sec);
 }
 
 // --------------------------------------------------------------------- klok

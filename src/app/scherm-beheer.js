@@ -52,9 +52,8 @@ export function schermBeheer(ganaar) {
   }
   if (!beheer.geladen && !beheer.laden && !beheer.fout) laad();
 
-  wrap.appendChild(h('div', { class: 'kaart' },
-    h('h2', {}, 'Club beheren'),
-    h('p', { class: 'uitleg', style: { margin: '0' } },
+  wrap.appendChild(h('div', {},
+    h('p', { class: 'uitleg' },
       'Maak trainers en teams aan en koppel ze aan elkaar. Een trainer ziet alleen zijn eigen teams. Alleen beheerders zien dit tabblad.')));
 
   if (beheer.fout) {
@@ -109,7 +108,7 @@ function kiesRij(opties, gekozen) {
       onclick: () => {
         if (set.has(o.id)) set.delete(o.id); else set.add(o.id);
         knop.setAttribute('aria-pressed', String(set.has(o.id)));
-      } }, h('i', { class: 'dot' }), o.naam);
+      } }, h('i', { class: 'vinkje' }), o.naam);
     rij.appendChild(knop);
   }
   if (!opties.length) rij.appendChild(h('span', { class: 'mini' }, 'Nog niets om uit te kiezen.'));

@@ -5,14 +5,14 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { spawn } from 'node:child_process';
 import { rm } from 'node:fs/promises';
-const EXE = process.env.CHROMIUM || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const EXE = process.env.CHROMIUM || '/opt/pw-browsers/chromium';
 const b = await chromium.launch({ executablePath: EXE });
-const ctx = await b.newContext({ viewport: { width: 414, height: 896 }, deviceScaleFactor: 1 });
+const ctx = await b.newContext({ viewport: { width: 414, height: 896 }, deviceScaleFactor: 2 });
 const p = await ctx.newPage();
 p.on('pageerror', e => console.log('PAGEERROR:', String(e).slice(0,300)));
 await p.goto(pathToFileURL(resolve('index.html')).href);
 await p.waitForSelector('#app .kaart');
-const shot = async (n) => { await p.waitForTimeout(350); await p.screenshot({ path: `docs/beeld/${n}.png` }); console.log('  ' + n); };
+const shot = async (n) => { await p.evaluate(() => document.getElementById('toast')?.classList.remove('zichtbaar')); await p.waitForTimeout(500); await p.screenshot({ path: `docs/beeld/${n}.png` }); console.log('  ' + n); };
 
 await p.getByRole('button', { name: 'Voorbeeldteam' }).click();
 await p.waitForTimeout(300); await shot('1-team');
@@ -26,12 +26,12 @@ await p.waitForTimeout(200); await shot('2-opzet');
 await p.getByRole('button', { name: 'Maak het wisselschema' }).click();
 await p.waitForSelector('table.schema');
 await shot('3-schema');
-await p.evaluate(() => window.scrollTo(0, 620));
+await p.evaluate(() => document.querySelector('.blokkiezer').scrollIntoView());
 await shot('4-schema-veld');
 
 await p.getByRole('button', { name: 'Wedstrijd starten' }).click();
 await p.waitForSelector('.klok');
-await p.getByRole('button', { name: '▶ Aftrap' }).click();
+await p.getByRole('button', { name: 'Aftrap' }).click();
 await p.waitForTimeout(1200);
 await p.evaluate(() => window.scrollTo(0, 0));
 await shot('5-live');
@@ -48,7 +48,7 @@ await p.evaluate(() => window.scrollTo(0, 0));
 await shot('8-live-na-uitval');
 
 // donkere variant
-const ctx2 = await b.newContext({ viewport: { width: 414, height: 896 }, deviceScaleFactor: 1, colorScheme: 'dark' });
+const ctx2 = await b.newContext({ viewport: { width: 414, height: 896 }, deviceScaleFactor: 2, colorScheme: 'dark' });
 const p2 = await ctx2.newPage();
 await p2.goto(pathToFileURL(resolve('index.html')).href);
 await p2.waitForSelector('#app .kaart');
@@ -83,7 +83,7 @@ try {
   await api('/api/gebruikers', 'POST', { naam: 'Sanne Bakker', gebruikersnaam: 'sanne', wachtwoord: 'bal-doel-1234', teams: [jo11.id] }, w.token);
 
   const telefoon = async (naam, wachtwoord) => {
-    const ctx = await b.newContext({ viewport: { width: 414, height: 896 }, deviceScaleFactor: 1 });
+    const ctx = await b.newContext({ viewport: { width: 414, height: 896 }, deviceScaleFactor: 2 });
     const t = await ctx.newPage();
     t.on('pageerror', e => console.log('PAGEERROR:', String(e).slice(0,300)));
     await t.goto(`${basis}/`);
@@ -102,14 +102,14 @@ try {
   await W.locator('#app input[type=text]').first().fill('SV Voorbeeld');
   await W.getByRole('button', { name: 'Maak het wisselschema' }).click();
   await W.getByRole('button', { name: 'Wedstrijd starten' }).click();
-  await W.getByRole('button', { name: '▶ Aftrap' }).click();
+  await W.getByRole('button', { name: 'Aftrap' }).click();
 
   const D = await telefoon('dennis', 'bal-doel-1234');
   await D.getByRole('button', { name: 'Inloggen' }).click();
   await D.waitForSelector('.kop .teamknop');
   await D.locator('nav').getByRole('button', { name: 'Live' }).click();
   await D.waitForSelector('.scorekaart');
-  await D.getByRole('button', { name: '⚽ Goal' }).click();
+  await D.getByRole('button', { name: 'Goal', exact: true }).click();
   await D.waitForSelector('.kop .aanwezig', { timeout: 35000 });
   await D.waitForTimeout(1500);
   await D.evaluate(() => window.scrollTo(0, 0));

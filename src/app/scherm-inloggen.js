@@ -12,7 +12,7 @@ const hostVan = (adres) => { try { return new URL(adres).host; } catch (e) { ret
 
 function kop(tekst) {
   return [
-    h('div', { class: 'merk', 'aria-hidden': 'true' }, 'W'),
+    h('div', { class: 'merk', 'aria-hidden': 'true' }, h('i', {})),
     h('h1', {}, 'Het Wisselschema'),
     h('p', { class: 'uitleg' }, tekst),
   ];

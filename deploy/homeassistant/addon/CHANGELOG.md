@@ -1,5 +1,37 @@
 # Wijzigingen
 
+## 3.0.0
+
+Een nieuw uiterlijk, gemaakt voor één hand op een telefoon.
+
+- **Live** begint met een scorebord: klok, stand, Goal en Tegengoal bij
+  elkaar. Een balk laat de hele wedstrijd zien, met een streepje bij elke
+  wissel. De volgende wissel staat er direct onder. Het veld is lager, zodat
+  je de opstelling eerder in beeld hebt.
+- **Wisselen met twee tikken**: tik op een speler en kies met wie hij wisselt.
+  Vasthouden en slepen kan ook nog.
+- **Het wisselsignaal werkt op elk scherm.** Voorheen bleef het stil als je
+  net het schema bekeek, en liep de klok dan ook door na de rust. Loopt er
+  een wedstrijd, dan staat de klok nu altijd in de kopbalk.
+- **Herstel** in de melding zelf, na een goal, wissel, ruil of een
+  weggegooide of afgeronde wedstrijd.
+- **Klaarzetten gaat sneller**: wat je al had ingevuld is dichtgeklapt, de
+  knop voor het schema staat altijd onderin, en je ziet meteen hoeveel er op
+  de bank zitten en hoe lang ieder ongeveer speelt.
+- **Hersteld**: "Twee: ook halverwege" sprong bij een tik meteen terug naar
+  "Eén: bij de rust".
+- Speeltijd in het live-scherm toont wat er echt gespeeld is naast wat er
+  gepland staat. Bij "Speler kan niet verder" stond eerder de geplande tijd.
+- Instellingen staan nu achter het tandwiel, of onder je account.
+- Op de telefoon: de terugknop sluit een venster in plaats van de app, een
+  venster veeg je naar beneden weg, het toetsenbord bedekt geen velden meer,
+  en snel twee keer tikken zoomt niet meer in. Op de iPhone heeft de app een
+  echt pictogram op het beginscherm en mag het signaal geluid maken.
+- Haalt je telefoon de app uit het geheugen, dan open je hem weer bij de
+  lopende wedstrijd.
+- Van de server (via https) start de app ook zonder bereik.
+- De periodes heten nu P1, P2 in plaats van K1, K2: de K is van de keeper.
+
 ## 2.5.0
 
 - Het schema laat spelers zo lang mogelijk achter elkaar in het veld staan.

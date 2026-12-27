@@ -1,6 +1,8 @@
 // Laadt elk bronbestand als echte ES-module. Dat vangt niet alleen syntaxfouten
 // maar ook verkeerde importpaden en ontbrekende exports - `node --check` niet.
 //
+// sw.js draait alleen in een browser; test/telefoon.test.mjs dekt hem.
+//
 // Alleen src/: de scripts in build/ hebben bijwerkingen (bouwen, browser
 // starten) en horen niet zomaar geladen te worden. Die worden gedekt door
 // `npm run build` en `npm test`.
@@ -13,7 +15,7 @@ const loop = (d) => {
   for (const n of readdirSync(d)) {
     const p = join(d, n);
     if (statSync(p).isDirectory()) loop(p);
-    else if (/\.m?js$/.test(n)) bestanden.push(p);
+    else if (/\.m?js$/.test(n) && n !== 'sw.js') bestanden.push(p);
   }
 };
 for (const d of (process.argv.slice(2).length ? process.argv.slice(2) : ['src'])) loop(d);

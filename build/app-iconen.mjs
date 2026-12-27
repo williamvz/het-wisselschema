@@ -3,7 +3,7 @@
 import { chromium } from 'playwright-core';
 import { ICOON_SVG } from './icoon.mjs';
 
-const EXE = process.env.CHROMIUM || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const EXE = process.env.CHROMIUM || '/opt/pw-browsers/chromium';
 const MAP = 'deploy/homeassistant/addon';
 const b = await chromium.launch({ executablePath: EXE });
 const p = await b.newPage({ deviceScaleFactor: 1 });
@@ -23,5 +23,12 @@ await p.setContent(`<body style="margin:0">
     <div>Het<br>Wisselschema</div>
   </div></body>`);
 await p.screenshot({ path: `${MAP}/logo.png`, omitBackground: true });
+
+// Voor op het beginscherm. Zonder ronde hoeken: iOS en Android ronden zelf af.
+for (const n of [180, 192, 512]) {
+  await p.setViewportSize({ width: n, height: n });
+  await p.setContent(`<body style="margin:0">${ICOON_SVG.replace('<svg ', `<svg width="${n}" height="${n}" style="display:block" `).replace(' rx="14"', '')}</body>`);
+  await p.screenshot({ path: `build/iconen/${n}.png` });
+}
 await b.close();
 console.log(`${MAP}/icon.png en logo.png gemaakt`);
