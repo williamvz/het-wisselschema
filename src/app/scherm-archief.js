@@ -45,7 +45,7 @@ function archiefKaart(a, open) {
   const uitslag = !goals.length ? '' : wij > zij ? 'winst' : wij < zij ? 'verlies' : 'gelijk';
   const doos = vouwkaart(`archief:${a.id}`, h('span', { class: 'vouw-kop' },
     h('b', {}, a.tegenstander || 'Onbekende tegenstander', goals.length ? h('span', { class: `uitslag ${uitslag}` }, `${wij}-${zij}`) : null),
-    h('small', {}, `${datumTekst(a.datum)} · ${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam} · ${a.periodes}×${a.periodeMin} min`)), { open });
+    h('small', {}, `${datumTekst(a.datum)} · ${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam} · ${a.periodes}×${a.periodeMin} min${a.duurSec < a.periodes * a.periodeMin * 60 ? `, gestopt na ${minutenTekst(a.duurSec)}` : ''}`)), { open });
   const kaart = doos.lastChild;
   if (goals.length) {
     const naam = (id) => voornaam((a.statistieken.find((x) => x.spelerId === id) || {}).naam);

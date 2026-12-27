@@ -2,7 +2,7 @@
 // waar het langs de lijn om draait: "wissel gedaan" en "speler eruit".
 
 import { h, icoon, toonSheet, bevestig, melding, mmss, minutenTekst, tril, voornaam } from './ui.js';
-import { S, wijzig, wedstrijdSpelers, spelerMetId, plan, klokStand, klokStart, klokPauze, klokZet, herplanNu, bevestigWissel, rondAf, kanTerug, draaiTerug, noteerGoal, schrapGoal, echteWissel, ruilLive, zonderWissels, gespeeldTot } from './store.js';
+import { S, wijzig, wedstrijdSpelers, spelerMetId, plan, klokStand, klokStart, klokPauze, klokZet, herplanNu, bevestigWissel, rondAf, kanTerug, draaiTerug, noteerGoal, schrapGoal, echteWissel, ruilLive, zonderWissels, gespeeldTot, speelduur } from './store.js';
 import { getFormation } from '../lib/formations.js';
 import { totaleSpeeltijd } from '../lib/schedule.js';
 import { maakSleepbaar } from './slepen.js';
@@ -219,8 +219,10 @@ export function schermLive(ganaar) {
   wrap.appendChild(afrondenOnderaan);
 
   function afronden() {
+    const duur = speelduur(w);
     bevestig('Wedstrijd afronden?',
-      'De gespeelde minuten worden bijgeschreven in het seizoenssaldo en de wedstrijd gaat naar het archief.',
+      (duur < totaal ? `De klok staat op ${minutenTekst(duur)} van de ${minutenTekst(totaal)}. Alleen die tijd telt mee. Klopt dat niet, stel de klok dan eerst bij. ` : '')
+      + 'De gespeelde minuten worden bijgeschreven in het seizoenssaldo en de wedstrijd gaat naar het archief.',
       () => { rondAf(); ganaar('archief'); meldMetHerstel('Wedstrijd opgeslagen'); }, { knop: 'Afronden' });
   }
 

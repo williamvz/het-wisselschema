@@ -581,6 +581,11 @@ export function metCorrectie(stats, correctie) {
     .sort((a, b) => b.speelSec - a.speelSec);
 }
 
+/** Alleen wat tot `tSec` gespeeld is: latere blokken vallen weg, het lopende blok stopt daar. */
+export const kapAf = (blokken, tSec) => blokken
+  .filter((b) => b.vanSec < tSec)
+  .map((b) => (b.totSec > tSec ? { ...b, totSec: tSec } : b));
+
 export function statistieken(blokken, spelers, formatie) {
   const keeperSlots = new Set(formatie.slots.filter((s) => s.role === 'K').map((s) => s.id));
   const totaal = blokken.reduce((s, b) => s + (b.totSec - b.vanSec), 0);

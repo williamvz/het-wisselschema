@@ -20,6 +20,8 @@ Een nieuw uiterlijk, gemaakt voor één hand op een telefoon.
   de bank zitten en hoe lang ieder ongeveer speelt.
 - **Hersteld**: "Twee: ook halverwege" sprong bij een tik meteen terug naar
   "Eén: bij de rust".
+- **Hersteld**: stopt een wedstrijd eerder, dan komen alleen de gespeelde
+  minuten in het archief en het seizoenssaldo, niet meer het hele schema.
 - Speeltijd in het live-scherm toont wat er echt gespeeld is naast wat er
   gepland staat. Bij "Speler kan niet verder" stond eerder de geplande tijd.
 - Instellingen staan nu achter het tandwiel, of onder je account.
