@@ -5,7 +5,7 @@
 // teamgegevens van de server; dan neemt samenwerken.js het bewaren van het
 // team over, en houdt deze module alleen bij wat er in het geheugen staat.
 
-import { planWedstrijd, herplan, wisselUitgevoerd, maakBlokken, totaleSpeeltijd, ruilNu, ruilInBlok, herverdeelEerlijk } from '../lib/schedule.js';
+import { planWedstrijd, herplan, wisselUitgevoerd, maakBlokken, totaleSpeeltijd, ruilNu, ruilInBlok, herverdeelEerlijk, statistieken, metCorrectie, kapAf } from '../lib/schedule.js';
 import { FORMATIONS, getFormation, formationsForSize } from '../lib/formations.js';
 import { voegSamen } from '../lib/samenvoegen.js';
 
@@ -16,7 +16,11 @@ export function uid(pre = 'x') {
   return `${pre}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 }
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+/** Vandaag op de kalender hier. Niet in UTC: dan is het na middernacht nog gisteren. */
+export const vandaag = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 export function nieuweSpeler(naam = '') {
   return { id: uid('s'), naam, nummer: '', keeper: false, posities: [], sterkte: 3, saldoSec: 0, actief: true };
@@ -265,6 +269,14 @@ const momenten = [];
 // vorige draai je die niet meer terug vanuit de nieuwe.
 const actueel = (m) => m.wedstrijdId === (S.wedstrijd?.id ?? null);
 export function kanTerug() { return momenten.length > 0 && actueel(momenten[momenten.length - 1]); }
+/**
+ * Een knop bij een melding die precies deze stap terugdraait, en niets anders:
+ * gebeurde er daarna nog iets, dan doet hij niets.
+ */
+export function herstelStap() {
+  const m = momenten[momenten.length - 1];
+  return () => momenten[momenten.length - 1] === m && kanTerug() && draaiTerug();
+}
 export function draaiTerug() {
   const m = momenten.pop();
   if (!m) return false;
@@ -474,6 +486,15 @@ export function schrapGoal(id) {
   }, { terugdraaibaar: true });
 }
 
+/** Hoeveel een speler tot `t` echt in het veld stond, inclusief wat je zelf corrigeerde. */
+export function gespeeldTot(p, spelerId, t, w = S.wedstrijd) {
+  let sec = ((w && w.correctie) || {})[spelerId] || 0;
+  for (const b of p.blokken) {
+    if (Object.values(b.opstelling).includes(spelerId)) sec += Math.max(0, Math.min(t, b.totSec) - b.vanSec);
+  }
+  return Math.max(0, sec);
+}
+
 // --------------------------------------------------------------------- klok
 export function klokStand(w = S.wedstrijd) {
   if (!w) return 0;
@@ -519,23 +540,35 @@ export function periodeGrens(w, t = klokStand(w)) {
 }
 
 // ---------------------------------------------------------------- archiveren
-/** Sluit de wedstrijd af en verwerk de speeltijd in het seizoenssaldo. */
+/**
+ * Tot waar er gespeeld is, voor het archief. Wie de klok nooit heeft
+ * gestart, volgde het schema op papier: dan telt de hele wedstrijd.
+ */
+export function speelduur(w = S.wedstrijd) {
+  return Math.round(klokStand(w)) || totaleSpeeltijd(w);
+}
+
+/** Sluit de wedstrijd af en verwerk de gespeelde tijd in het seizoenssaldo. */
 export function rondAf() {
   wijzig((s) => {
     const w = s.wedstrijd;
     if (!w) return;
-    const p = planWedstrijd(w, wedstrijdSpelers(w));
+    const spelers = wedstrijdSpelers(w);
+    const duur = speelduur(w);
+    // Eerder gestopt? Dan tellen de minuten die nog gepland stonden niet mee.
+    const blokken = kapAf(planWedstrijd(w, spelers).blokken, duur);
+    const gespeeld = metCorrectie(statistieken(blokken, spelers.filter((q) => w.selectie.includes(q.id)), getFormation(w.formationId)), w.correctie);
     const gasten = new Set((w.gasten || []).map((g) => g.id));
-    const gemiddeld = p.statistieken.reduce((a, x) => a + x.speelSec, 0) / (p.statistieken.length || 1);
-    for (const st of p.statistieken) {
+    const gemiddeld = gespeeld.reduce((a, x) => a + x.speelSec, 0) / (gespeeld.length || 1);
+    for (const st of gespeeld) {
       const speler = s.team.spelers.find((q) => q.id === st.spelerId);
       if (speler) speler.saldoSec = Math.round((speler.saldoSec || 0) + (st.speelSec - gemiddeld));
     }
     s.archief.unshift({
       id: w.id, datum: w.datum, tegenstander: w.tegenstander, thuis: w.thuis,
       formationId: w.formationId, periodes: w.periodes, periodeMin: w.periodeMin,
-      statistieken: p.statistieken.map((st) => (gasten.has(st.spelerId) ? { ...st, gast: true } : st)),
-      blokken: w.blokken, selectie: w.selectie,
+      statistieken: gespeeld.map((st) => (gasten.has(st.spelerId) ? { ...st, gast: true } : st)),
+      blokken, selectie: w.selectie, duurSec: duur,
       doelpunten: w.doelpunten || [],
     });
     s.archief = s.archief.slice(0, 60);

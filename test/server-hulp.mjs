@@ -4,7 +4,7 @@ import { rm, mkdir, writeFile } from 'node:fs/promises';
 import { once } from 'node:events';
 
 export const INRICHTCODE = 'TEST-CODE';
-export const EXE = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+export const EXE = process.env.CHROMIUM || '/opt/pw-browsers/chromium';
 
 /** `schoon: false` start op de gegevens die er al staan (een herstart). */
 export async function startServer({ poort, map, oud = null, env = {}, schoon = true }) {

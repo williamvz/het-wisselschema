@@ -1,15 +1,16 @@
 // De romp: kopbalk, schermkeuze, navigatie en het opstarten.
 
-import { h, icoon, leegmaken, toonSheet, sluitSheet, melding, houdSchermAan, minutenTekst, voornaam } from './ui.js';
-import { S, wijzig, abonneer, laadLokaal, plan, klokStand, leesDeelLink, nieuweSpeler, nieuweWedstrijd, bewaarNu, echteWissel } from './store.js';
+import { h, icoon, leegmaken, toonSheet, sluitSheet, melding, houdSchermAan, minutenTekst, voornaam, wekGeluid, volgToetsenbord } from './ui.js';
+import { S, wijzig, abonneer, laadLokaal, leesDeelLink, nieuweSpeler, nieuweWedstrijd, bewaarNu } from './store.js';
 import { getFormation } from '../lib/formations.js';
 import { account, herstelAccount, verbind, wek, duwBijAfsluiten } from './samenwerken.js';
-import { kopbalk } from './kop.js';
+import { kopbalk, verversPil } from './kop.js';
 import { schermTeam } from './scherm-team.js';
 import { schermOpzet } from './scherm-opzet.js';
 import { schermSchema } from './scherm-schema.js';
-import { schermLive, tikLive, actiefBlokIndex } from './scherm-live.js';
-import { schermArchief } from './scherm-archief.js';
+import { schermLive, tikLive } from './scherm-live.js';
+import { bewaakKlok, klokKort } from './klok.js';
+import { schermArchief, schermInstellingen } from './scherm-archief.js';
 import { schermVerbinden, schermInloggen, schermInrichten, schermSessieVerlopen, schermGeenTeam } from './scherm-inloggen.js';
 import { schermBeheer, vergeetBeheer } from './scherm-beheer.js';
 
@@ -26,6 +27,7 @@ const BEHEER = { id: 'beheer', naam: 'Club', ico: 'club' };
 
 let wortel = null;
 let wasBinnen = false;
+let vorigScherm = null;
 
 /** Mag je het team zien? Niet zolang je moet inloggen, of na een verlopen sessie. */
 const binnen = () => !account.sessieVerlopen && !['verbinden', 'inloggen', 'inrichten'].includes(account.modus);
@@ -38,21 +40,15 @@ export function ganaar(scherm) {
     if (scherm === 'opzet' && !s.wedstrijd) s.ui.lijst = true;
     s.ui.scherm = scherm;
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function wisselStaatOpen() {
-  const w = S.wedstrijd;
-  if (!w || !w.blokken || w.status !== 'bezig') return false;
-  const p = plan();
-  const i = actiefBlokIndex(p.blokken);
-  return klokStand() >= p.blokken[i].totSec && echteWissel(p.wissels[i]);
+  window.scrollTo(0, 0); // meteen: soepel scrollen botst met het nieuwe scherm
 }
 
 export function render() {
   const thema = S.instellingen.thema || 'auto';
   document.documentElement.dataset.thema = thema === 'auto' ? '' : thema;
 
+  // Wat je opzij had gescrold (het raster, de opstellingen) blijft zo staan.
+  const opzij = [...wortel.querySelectorAll('[data-scroll]')].map((el) => [el.dataset.scroll, el.scrollLeft]);
   leegmaken(wortel);
 
   // Nog niet (of niet meer) binnen: een scherm zonder kopbalk en navigatie.
@@ -74,17 +70,28 @@ export function render() {
   const beheerder = account.modus === 'team' && !!account.gebruiker?.beheerder;
   if (scherm === 'beheer' && !beheerder) scherm = 'team';
 
-  for (const deel of kopbalk(scherm)) wortel.appendChild(deel);
+  for (const deel of kopbalk(scherm, ganaar)) wortel.appendChild(deel);
 
   const inhoud =
     scherm === 'beheer' ? schermBeheer(ganaar)
     : zonderTeam ? schermGeenTeam()
-    : scherm === 'team' ? schermTeam()
+    : scherm === 'team' ? schermTeam(ganaar)
     : scherm === 'opzet' ? schermOpzet(ganaar)
     : scherm === 'schema' ? schermSchema(ganaar)
-    : scherm === 'live' ? schermLive(ganaar, render)
+    : scherm === 'live' ? schermLive(ganaar)
+    : scherm === 'instellingen' ? schermInstellingen()
     : schermArchief();
+  inhoud.classList.add('scherm');
+  if (scherm !== vorigScherm) inhoud.classList.add('nieuw');
   wortel.appendChild(inhoud);
+  if (scherm === vorigScherm) {
+    for (const [naam, links] of opzij) {
+      const el = links && wortel.querySelector(`[data-scroll="${naam}"]`);
+      if (el) el.scrollLeft = links;
+    }
+  }
+  vorigScherm = scherm;
+  document.documentElement.dataset.scherm = scherm;
 
   // Zonder team valt er als trainer niets te doen; een beheerder kan wel naar de club.
   const tabs = [...(zonderTeam ? [] : SCHERMEN), ...(beheerder ? [BEHEER] : [])];
@@ -94,7 +101,7 @@ export function render() {
     return;
   }
 
-  const open = !zonderTeam && wisselStaatOpen();
+  const open = !zonderTeam && !!klokKort()?.wissel;
   const nav = h('nav', { class: 'nav niet-printen', 'aria-label': 'Hoofdnavigatie' });
   for (const s of tabs) {
     if (s === BEHEER && tabs.length > 1) nav.appendChild(h('i', { class: 'scheiding', 'aria-hidden': 'true' }));
@@ -192,8 +199,17 @@ export async function start() {
   wortel = document.getElementById('app');
   laadLokaal();
   herstelAccount(); // wie eerder inlogde, ziet meteen zijn team - ook zonder bereik
+  // iOS gooit een app in de achtergrond zomaar weg. Kom je terug terwijl de
+  // wedstrijd loopt, dan wil je de klok zien, niet je spelerslijst.
+  if (S.wedstrijd?.status === 'bezig') S.ui.scherm = 'live';
   abonneer(render);
   render();
+  volgToetsenbord();
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* oude browser */ }
+  // Een lege luisteraar: zonder doet iOS niets met :active, en voelt een knop dood.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  document.addEventListener('click', () => { if (S.instellingen.geluid && S.wedstrijd?.status === 'bezig') wekGeluid(); }, { capture: true });
+  bewaarOffline();
 
   // Eerst weten of er een server is: een gedeeld schema overnemen kan pas
   // als duidelijk is in welk team het terechtkomt.
@@ -201,7 +217,13 @@ export async function start() {
   else verbind();
   await verwerkDeelLink();
 
-  setInterval(() => { if (S.ui.scherm === 'live' && S.wedstrijd && binnen()) tikLive(); }, 250);
+  const tik = () => {
+    if (!S.wedstrijd || !binnen()) return;
+    bewaakKlok(ganaar);
+    if (S.ui.scherm === 'live') tikLive();
+    verversPil();
+  };
+  setInterval(tik, 250);
 
   // Terugkomen uit de achtergrond: de klok loopt door op wandkloktijd, dus
   // even bijwerken zodat het scherm meteen weer klopt. En wat de anderen
@@ -211,7 +233,7 @@ export async function start() {
     if (!document.hidden) {
       wek();
       if (!binnen()) return;
-      tikLive();
+      tik();
       houdSchermAan(S.instellingen.schermAan && S.ui.scherm === 'live' && !!S.wedstrijd?.klok?.loopt);
     }
   });
@@ -220,4 +242,17 @@ export async function start() {
   window.addEventListener('beforeunload', (e) => {
     if (S.wedstrijd?.klok?.loopt) { bewaarNu(); e.preventDefault(); e.returnValue = ''; }
   });
+}
+
+/**
+ * Staat de app op een server, dan bewaart de browser een kopie, zodat hij ook
+ * zonder bereik start. Als los bestand is dat niet nodig (en kan het niet).
+ */
+async function bewaarOffline() {
+  if (!/^https?:$/.test(location.protocol) || !('serviceWorker' in navigator)) return;
+  try {
+    // Alleen waar sw.js echt naast de app staat (de server van de club).
+    await navigator.serviceWorker.register('sw.js');
+    document.querySelector('link[rel=manifest]')?.setAttribute('href', 'manifest.json');
+  } catch (e) { /* geen sw.js of geen https: dan werkt alles als voorheen */ }
 }

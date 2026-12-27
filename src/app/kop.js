@@ -2,10 +2,11 @@
 // wie er verder meekijkt, en een stip die zegt of alles verstuurd is - dat
 // wil je weten voordat je na de wedstrijd je telefoon wegstopt.
 
-import { h, toonSheet, bevestig, melding, initialen, teamInitialen, datumTekst } from './ui.js';
+import { h, icoon, toonSheet, bevestig, melding, initialen, teamInitialen, datumTekst } from './ui.js';
 import { S, herteken } from './store.js';
 import { account, kiesTeam, uitloggen, vernieuwIk, wijzigWachtwoord } from './samenwerken.js';
 import { getFormation } from '../lib/formations.js';
+import { klokKort } from './klok.js';
 
 const hostVan = (adres) => { try { return new URL(adres).host; } catch (e) { return adres || ''; } };
 
@@ -28,13 +29,35 @@ export function verbindingsStaat() {
   return { klasse: 'uit', tekst: 'Verbinden…' };
 }
 
-export function kopbalk(scherm) {
+/** Loopt er een wedstrijd, dan zie je op elk scherm hoe laat het is. Eén tik en je bent er. */
+function klokPil(ganaar) {
+  const stand = klokKort();
+  if (!stand) return null;
+  const pil = h('button', { class: 'klokpil', id: 'klokpil', onclick: () => ganaar('live') });
+  vulPil(pil, stand);
+  return pil;
+}
+function vulPil(pil, { tijd, loopt, wissel }) {
+  const tekst = wissel ? 'Wissel!' : tijd;
+  if (pil.textContent !== tekst) pil.replaceChildren(h('i', {}), tekst);
+  pil.className = `klokpil${wissel ? ' wissel' : loopt ? ' loopt' : ''}`;
+  pil.setAttribute('aria-label', wissel ? 'Er moet gewisseld worden. Naar de wedstrijd' : `Klok ${tijd}. Naar de wedstrijd`);
+}
+export function verversPil() {
+  const pil = document.getElementById('klokpil');
+  const stand = pil && klokKort();
+  if (stand) vulPil(pil, stand);
+}
+
+export function kopbalk(scherm, ganaar) {
   const beheer = scherm === 'beheer';
-  const kop = h('header', { class: `kop${beheer ? ' beheerkop' : ''}` }, h('div', { class: 'merk', 'aria-hidden': 'true' }, 'W'));
+  const kop = h('header', { class: `kop${beheer ? ' beheerkop' : ''}` }, h('div', { class: 'merk', 'aria-hidden': 'true' }, h('i', {})));
   const titel = [h('strong', {}, S.team.naam), h('small', {}, ondertitel())];
 
   if (account.modus !== 'team') {
-    kop.appendChild(h('div', { class: 'titel' }, ...titel));
+    kop.append(...[h('div', { class: 'titel' }, ...titel), klokPil(ganaar),
+      h('button', { class: 'accountknop', 'aria-label': 'Instellingen', 'aria-current': scherm === 'instellingen' ? 'page' : null,
+        onclick: () => ganaar('instellingen') }, icoon('tandwiel', 19))].filter(Boolean));
     return [kop];
   }
 
@@ -46,6 +69,9 @@ export function kopbalk(scherm) {
       onclick: () => teamSheet() }, ...titel)
     : h('div', { class: 'titel' }, ...titel));
 
+  const pil = beheer || !account.teamId ? null : klokPil(ganaar);
+  if (pil) kop.appendChild(pil);
+
   if (account.aanwezig.length && !beheer) {
     const namen = account.aanwezig.map((a) => a.naam);
     kop.appendChild(h('div', { class: 'aanwezig', title: `Kijkt nu mee: ${namen.join(', ')}`,
@@ -55,7 +81,7 @@ export function kopbalk(scherm) {
 
   const staat = verbindingsStaat();
   kop.appendChild(h('button', { class: 'accountknop', 'aria-label': `${account.gebruiker?.naam || 'Account'}. ${staat.tekst}`,
-    title: staat.tekst, onclick: () => accountSheet() },
+    title: staat.tekst, onclick: () => accountSheet(ganaar) },
     initialen(account.gebruiker?.naam), h('i', { class: `stip ${staat.klasse}` })));
 
   const uit = [kop];
@@ -76,7 +102,6 @@ function teamSheet() {
       const open = t.id === account.teamId;
       const leden = (t.leden || []).map((l) => l.naam).join(', ');
       return h('button', { class: 'spelerrij', 'aria-current': open ? 'true' : null,
-        style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
         onclick: () => { sluit(); if (!open) { kiesTeam(t.id); melding(`${t.naam} geopend`); } } },
         h('div', { class: 'bal' }, teamInitialen(t.naam)),
         h('div', { class: 'naam' }, t.naam, h('small', {}, leden || 'nog geen trainers')),
@@ -96,7 +121,7 @@ function teamSheet() {
 }
 
 // ----------------------------------------------------------------- account
-function accountSheet() {
+function accountSheet(ganaar) {
   const g = account.gebruiker || {};
   toonSheet(g.naam || 'Account', (c, sluit) => {
     c.appendChild(h('p', { class: 'uitleg' }, `Ingelogd als ${g.gebruikersnaam} op ${hostVan(account.server)}.`));
@@ -116,6 +141,7 @@ function accountSheet() {
         h('div', { class: 'kop2' }, 'Kijkt nu mee', h('small', {}, account.aanwezig.map((a) => a.naam).join(', ')))));
     }
     c.appendChild(h('div', { class: 'knoprij', style: { marginTop: '14px', flexDirection: 'column' } },
+      account.teamId ? h('button', { class: 'knop', onclick: () => { sluit(); ganaar('instellingen'); } }, 'Instellingen') : null,
       h('button', { class: 'knop', onclick: () => { sluit(); wachtwoordSheet(); } }, 'Wachtwoord wijzigen'),
       h('button', { class: 'knop gevaar', onclick: () => {
         sluit();

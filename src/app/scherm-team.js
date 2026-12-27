@@ -1,46 +1,60 @@
 // Scherm: het team. Spelers toevoegen, plakken of uploaden.
 
 import { h, icoon, toonSheet, bevestig, melding, saldoTekst, initialen, downloadBestand } from './ui.js';
+import { meldMetHerstel } from './herstel.js';
+import { nieuweWedstrijdSheet } from './scherm-opzet.js';
 import { S, wijzig, nieuweSpeler, uid, exporteer, neemOver, lokaleGegevens, metServer, metWedstrijden } from './store.js';
 
 const ROLNAAM = { V: 'Verdediging', M: 'Middenveld', A: 'Aanval' };
 
-export function schermTeam() {
+export function schermTeam(ganaar) {
   const spelers = S.team.spelers;
   const wrap = h('div', {});
 
-  wrap.appendChild(h('div', { class: 'kaart' },
-    h('label', { class: 'veld', style: { marginBottom: '0' } },
-      h('span', {}, 'Teamnaam'),
-      h('input', { type: 'text', value: S.team.naam, placeholder: 'JO9-1',
-        onchange: (e) => wijzig((s) => { s.team.naam = e.target.value.trim() || 'Mijn team'; }) }))));
+  if (!spelers.length) {
+    wrap.appendChild(h('div', { class: 'kaart welkom' },
+      h('div', { class: 'leeg-ico' }, icoon('team', 32)),
+      h('h2', {}, 'Iedereen even veel spelen'),
+      h('p', {}, 'Nog geen spelers. Zet je team erin; de app verdeelt de speeltijd en zegt tijdens de wedstrijd wanneer je wisselt.'),
+      h('button', { class: 'knop primair groot breed', onclick: () => plakSheet() }, 'Namen plakken'),
+      h('button', { class: 'knop breed', onclick: () => bewerkSpeler(null) }, icoon('plus', 18), 'Eén voor één toevoegen'),
+      h('button', { class: 'knop stil breed', onclick: voorbeeldTeam }, 'Eerst rondkijken met een Voorbeeldteam')));
+    wrap.appendChild(teamnaamKaart());
+    wrap.appendChild(h('button', { class: 'knop stil breed', onclick: bestandSheet }, 'Uit een bestand of back-up'));
+    return wrap;
+  }
+
+  // De volgende stap, zolang er nog nooit een wedstrijd was.
+  if (!S.wedstrijden.length && !S.archief.length) {
+    wrap.appendChild(h('button', { class: 'volgende', onclick: () => { ganaar('opzet'); nieuweWedstrijdSheet(ganaar); } },
+      h('span', {}, h('b', {}, 'Je team staat klaar'), h('small', {}, 'Plan je eerste wedstrijd')), h('i', { 'aria-hidden': 'true' }, '›')));
+  }
 
   const lijst = h('div', { class: 'kaart' });
   lijst.appendChild(h('div', { class: 'kaart-kop' },
-    h('h2', {}, `Spelers`),
+    h('h2', {}, 'Spelers'),
     h('span', { class: 'mini' }, `${spelers.length} in de selectie`)));
-
-  if (!spelers.length) {
-    lijst.appendChild(h('div', { class: 'leeg' },
-      h('p', {}, 'Nog geen spelers.'),
-      h('div', { class: 'knoprij', style: { justifyContent: 'center' } },
-        h('button', { class: 'knop primair', onclick: () => plakSheet() }, 'Namen plakken'),
-        h('button', { class: 'knop', onclick: voorbeeldTeam }, 'Voorbeeldteam'))));
-  } else {
-    for (const p of spelers) lijst.appendChild(spelerRij(p));
-  }
-  wrap.appendChild(lijst);
-
-  wrap.appendChild(h('div', { class: 'knoprij' },
+  for (const p of spelers) lijst.appendChild(spelerRij(p));
+  lijst.appendChild(h('div', { class: 'knoprij', style: { marginTop: '12px' } },
     h('button', { class: 'knop primair', onclick: () => bewerkSpeler(null) }, icoon('plus', 18), 'Speler'),
     h('button', { class: 'knop', onclick: () => plakSheet() }, 'Plakken'),
     h('button', { class: 'knop', onclick: bestandSheet }, 'Bestand')));
+  wrap.appendChild(lijst);
 
-  if (spelers.length) {
+  if (spelers.some((p) => p.saldoSec)) {
     wrap.appendChild(h('div', { class: 'tussenkop' }, 'Speeltijd over het seizoen'));
     wrap.appendChild(saldoKaart());
   }
+  wrap.appendChild(teamnaamKaart());
   return wrap;
+}
+
+function teamnaamKaart() {
+  return h('div', { class: 'kaart' },
+    h('label', { class: 'veld', style: { marginBottom: '0' } },
+      h('span', {}, 'Teamnaam'),
+      h('input', { type: 'text', value: S.team.naam, placeholder: 'JO9-1', autocomplete: 'off', enterkeyhint: 'done',
+        onchange: (e) => wijzig((s) => { s.team.naam = e.target.value.trim() || 'Mijn team'; }) })));
 }
 
 function spelerRij(p) {
@@ -54,7 +68,7 @@ function spelerRij(p) {
     onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bewerkSpeler(p); } } },
     h('div', { class: 'bal' }, p.nummer || initialen(p.naam)),
     h('div', { class: 'naam' }, p.naam,
-      merk.length ? h('small', {}, ...merk.map((m, i) => [i ? ' ' : '', m]).flat()) : h('small', {}, 'geen voorkeur')),
+      merk.length ? h('small', {}, ...merk.map((m, i) => [i ? ' ' : '', m]).flat()) : h('small', {}, 'speelt overal')),
     h('span', { class: `saldo ${saldo > 2 ? 'plus' : saldo < -2 ? 'min' : ''}` }, saldo === 0 ? '' : `${saldoTekst(p.saldoSec)} min`));
 }
 
@@ -91,7 +105,8 @@ function saldoKaart() {
 export function bewerkSpeler(bestaand) {
   const p = bestaand ? { ...bestaand } : nieuweSpeler();
   toonSheet(bestaand ? p.naam || 'Speler' : 'Nieuwe speler', (c, sluit) => {
-    const naamVeld = h('input', { type: 'text', value: p.naam, placeholder: 'Voornaam', autocomplete: 'off' });
+    const naamVeld = h('input', { type: 'text', value: p.naam, placeholder: 'Voornaam', autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done',
+      onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); bewaar(); } } });
     const nrVeld = h('input', { type: 'text', value: p.nummer, placeholder: '7', inputmode: 'numeric' });
 
     c.appendChild(h('div', { class: 'rij2' },
@@ -113,7 +128,7 @@ export function bewerkSpeler(bestaand) {
           const aan = !(p.posities || []).includes(r);
           p.posities = aan ? [...(p.posities || []), r] : (p.posities || []).filter((x) => x !== r);
           knop.setAttribute('aria-pressed', String(aan));
-        } }, h('i', { class: 'dot' }), naam);
+        } }, h('i', { class: 'vinkje' }), naam);
       posRij.appendChild(knop);
     }
     c.appendChild(posRij);
@@ -132,23 +147,29 @@ export function bewerkSpeler(bestaand) {
         sluit();
         bevestig('Speler verwijderen?', `${p.naam} verdwijnt uit het team.`, () => {
           wijzig((s) => { s.team.spelers = s.team.spelers.filter((q) => q.id !== p.id); }, { terugdraaibaar: true });
+          meldMetHerstel(`${p.naam} verwijderd`);
         }, { knop: 'Verwijderen', gevaar: true });
       } }, 'Verwijderen') : null,
-      h('button', { class: 'knop primair', style: { flex: '2' }, onclick: () => {
-        p.naam = naamVeld.value.trim();
-        p.nummer = nrVeld.value.trim();
-        if (!p.naam) { melding('Vul een naam in'); return; }
-        wijzig((s) => {
-          const i = s.team.spelers.findIndex((q) => q.id === p.id);
-          if (i < 0) { s.team.spelers.push(p); return; }
-          // Alleen wat hier is aangepast: een collega kan intussen iets
-          // anders aan deze speler hebben veranderd, of het saldo is bijgewerkt.
-          const aangepast = ['naam', 'nummer', 'keeper', 'posities', 'sterkte']
-            .filter((k) => JSON.stringify(p[k]) !== JSON.stringify(bestaand[k]));
-          for (const k of aangepast) s.team.spelers[i][k] = p[k];
-        });
-        sluit();
-      } }, 'Opslaan')));
+      // Een heel team intikken: na elke speler meteen een leeg formulier.
+      bestaand ? null : h('button', { class: 'knop', onclick: () => { if (bewaar()) { melding(`${p.naam} toegevoegd`); bewerkSpeler(null); } } }, 'Nog een'),
+      h('button', { class: 'knop primair', style: { flex: '2' }, onclick: () => bewaar() }, 'Opslaan')));
+
+    function bewaar() {
+      p.naam = naamVeld.value.trim();
+      p.nummer = nrVeld.value.trim();
+      if (!p.naam) { melding('Vul een naam in'); naamVeld.focus(); return false; }
+      wijzig((s) => {
+        const i = s.team.spelers.findIndex((q) => q.id === p.id);
+        if (i < 0) { s.team.spelers.push(p); return; }
+        // Alleen wat hier is aangepast: een collega kan intussen iets
+        // anders aan deze speler hebben veranderd, of het saldo is bijgewerkt.
+        const aangepast = ['naam', 'nummer', 'keeper', 'posities', 'sterkte']
+          .filter((k) => JSON.stringify(p[k]) !== JSON.stringify(bestaand[k]));
+        for (const k of aangepast) s.team.spelers[i][k] = p[k];
+      });
+      sluit();
+      return true;
+    }
   });
 }
 
@@ -195,7 +216,7 @@ function plakSheet() {
         if (!nieuw.length) { melding('Geen namen gevonden'); return; }
         wijzig((s) => { s.team.spelers.push(...nieuw); }, { terugdraaibaar: true });
         sluit();
-        melding(`${nieuw.length} speler${nieuw.length === 1 ? '' : 's'} toegevoegd`);
+        meldMetHerstel(`${nieuw.length} speler${nieuw.length === 1 ? '' : 's'} toegevoegd`);
       } }, 'Toevoegen')));
   });
 }
@@ -257,5 +278,5 @@ function voorbeeldTeam() {
     s.team.spelers = leesSpelers(
       'Daan, 1, keeper\nSem, 4, keeper\nLuuk, 2, V\nNoud, 6, M\nTijn, 8, M\nBram, 9, A\nFinn, 11, A');
   }, { terugdraaibaar: true });
-  melding('Voorbeeldteam geladen - pas het gerust aan');
+  melding('Voorbeeldteam geladen');
 }

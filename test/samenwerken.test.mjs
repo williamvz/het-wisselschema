@@ -66,7 +66,7 @@ test('twee trainers houden samen een wedstrijd bij, ook als er even geen bereik 
   await W.getByRole('button', { name: 'Maak het wisselschema' }).click();
   await W.waitForSelector('table.schema');
   await W.getByRole('button', { name: 'Wedstrijd starten' }).click();
-  await W.getByRole('button', { name: '▶ Aftrap' }).click();
+  await W.getByRole('button', { name: 'Aftrap' }).click();
 
   // --- Dennis ziet dezelfde klok lopen
   await naarLive(D);
@@ -82,20 +82,20 @@ test('twee trainers houden samen een wedstrijd bij, ook als er even geen bereik 
   assert.ok(Math.abs(kw - kd) <= 1, `de klokken lopen gelijk (${kw} en ${kd})`);
 
   // --- Dennis scoort; William ziet het
-  await D.getByRole('button', { name: '⚽ Goal' }).click();
+  await D.getByRole('button', { name: 'Goal', exact: true }).click();
   await wachtOpStand(W, 'Stand 1 tegen 0');
 
   // --- tegelijk tikken: niets gaat verloren
   await Promise.all([
     W.getByRole('button', { name: 'Tegengoal' }).click(),
-    D.getByRole('button', { name: '⚽ Goal' }).click(),
+    D.getByRole('button', { name: 'Goal', exact: true }).click(),
   ]);
   await wachtOpStand(W, 'Stand 2 tegen 1');
   await wachtOpStand(D, 'Stand 2 tegen 1');
 
   // --- Dennis heeft even geen bereik
   await dennis.ctx.setOffline(true);
-  await D.getByRole('button', { name: '⚽ Goal' }).click();
+  await D.getByRole('button', { name: 'Goal', exact: true }).click();
   await wachtOpStand(D, 'Stand 3 tegen 1');
   await D.waitForSelector('.accountknop .stip.uit', { timeout: 8000 });
   // intussen haalt William een speler eruit
@@ -116,7 +116,7 @@ test('twee trainers houden samen een wedstrijd bij, ook als er even geen bereik 
   assert.equal(await opVeld(D), await opVeld(W), 'dezelfde opstelling op beide telefoons');
 
   // --- de klok stilzetten ziet de ander ook
-  await W.getByRole('button', { name: '⏸ Pauze' }).click();
+  await W.getByRole('button', { name: 'Pauze' }).click();
   await D.waitForSelector('.klok.pauze', { timeout: 6000 });
 
   assert.deepEqual(fouten, [], 'geen fouten in de console');
@@ -141,7 +141,7 @@ test('ongedaan maken draait alleen je eigen stap terug', async (t) => {
   await W.locator('.sheet').getByRole('button', { name: 'Opslaan' }).click();
   await W.getByRole('button', { name: 'Maak het wisselschema' }).click();
   await W.getByRole('button', { name: 'Wedstrijd starten' }).click();
-  await W.getByRole('button', { name: '▶ Aftrap' }).click();
+  await W.getByRole('button', { name: 'Aftrap' }).click();
   await naarLive(D);
   await D.waitForSelector('.scorekaart', { timeout: 6000 });
 
@@ -151,7 +151,7 @@ test('ongedaan maken draait alleen je eigen stap terug', async (t) => {
   await W.locator('.overlay .spelerrij').first().click();
   await W.waitForSelector('.overlay .wissel');
   await W.getByRole('button', { name: 'Duidelijk' }).click();
-  await D.getByRole('button', { name: '⚽ Goal' }).click();
+  await D.getByRole('button', { name: 'Goal', exact: true }).click();
   await wachtOpStand(W, 'Stand 1 tegen 0');
   await W.getByRole('button', { name: 'Ongedaan' }).click();
 

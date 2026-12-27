@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
 const URL = pathToFileURL(resolve('index.html')).href;
-const EXE = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const EXE = process.env.CHROMIUM || '/opt/pw-browsers/chromium';
 
 async function open(browser) {
   const ctx = await browser.newContext({ viewport: { width: 414, height: 900 } });
@@ -61,7 +61,7 @@ test('de app start, bouwt een schema en overleeft een uitval', async (t) => {
   await pagina.waitForSelector('.klok');
   assert.equal(await pagina.locator('.klok').textContent(), '15:00', 'de klok telt af vanaf de hele periode');
 
-  await pagina.getByRole('button', { name: '▶ Aftrap' }).click();
+  await pagina.getByRole('button', { name: 'Aftrap' }).click();
   // De klok telt af: van 15:00 naar 14:59 en verder.
   await pagina.waitForFunction(() => /^14:\d\d$/.test(document.querySelector('.klok').textContent), null, { timeout: 5000 });
   // En groot daaronder: over hoeveel tijd de volgende wissel is, en wie erin en eruit gaat.
@@ -74,8 +74,8 @@ test('de app start, bouwt een schema en overleeft een uitval', async (t) => {
 
   // --- score bijhouden
   const veldVoorGoal = (await pagina.locator('svg.veld .naam').allTextContents()).map((x) => x.trim());
-  await pagina.getByRole('button', { name: '⚽ Goal' }).click();
-  await pagina.getByRole('button', { name: '⚽ Goal' }).click();
+  await pagina.getByRole('button', { name: 'Goal', exact: true }).click();
+  await pagina.getByRole('button', { name: 'Goal', exact: true }).click();
   await pagina.getByRole('button', { name: 'Tegengoal' }).click();
   await pagina.waitForTimeout(100);
   assert.equal(await pagina.locator('.stand').getAttribute('aria-label'), 'Stand 2 tegen 1');
@@ -109,9 +109,9 @@ test('de app start, bouwt een schema en overleeft een uitval', async (t) => {
   // --- afronden
   await pagina.getByRole('button', { name: 'Wedstrijd afronden' }).click();
   await pagina.locator('.overlay').getByRole('button', { name: 'Afronden' }).click();
-  await pagina.waitForSelector('text=Instellingen');
+  await pagina.waitForSelector('text=Speeltijd ·');
   assert.ok((await pagina.locator('#app').textContent()).includes('Speeltijd'), 'archief toont de speeltijd');
-  assert.ok((await pagina.locator('#app').textContent()).includes('2-0 · '), 'archief toont de eindstand');
+  assert.ok((await pagina.locator('#app').textContent()).includes('2-0'), 'archief toont de eindstand');
   assert.ok(await pagina.locator('#app .saldo.plus').count() >= 6, 'wie in het veld stond heeft een plus');
 
   assert.deepEqual(fouten, [], 'geen fouten in de console');
@@ -197,7 +197,7 @@ test('een lopende wedstrijd wordt niet per ongeluk gewist vanuit het opzetscherm
   await pagina.getByRole('button', { name: 'Maak het wisselschema' }).click();
   await pagina.waitForSelector('table.schema');
   await pagina.getByRole('button', { name: 'Wedstrijd starten' }).click();
-  await pagina.getByRole('button', { name: '▶ Aftrap' }).click();
+  await pagina.getByRole('button', { name: 'Aftrap' }).click();
   await pagina.waitForTimeout(900);
 
   // terug naar de opzet en een speler uitvinken
@@ -332,16 +332,16 @@ test('zonder bank geen wissels: geen wisselmomenten, geen aftellen naar een wiss
   await pagina.waitForSelector('table.schema');
   assert.equal(await pagina.locator('table.schema thead th').count(), 4 + 2, 'één blok per periode');
   await pagina.getByRole('button', { name: 'Wedstrijd starten' }).click();
-  await pagina.getByRole('button', { name: '▶ Aftrap' }).click();
-  assert.match(await pagina.locator('.tot-wissel').textContent(), /tot de rust/);
+  await pagina.getByRole('button', { name: 'Aftrap' }).click();
+  assert.ok(await pagina.locator('.tot-wissel').isHidden(), 'geen blok over de volgende wissel');
 
   // Naar het begin van periode 2: het moment waarop anders "Wisselen" kwam.
   await pagina.getByRole('button', { name: 'Bijstellen' }).click();
   await pagina.locator('.sheet').getByRole('button', { name: 'periode 2' }).click();
   await pagina.waitForTimeout(800);
-  assert.equal(await pagina.getByText('Wisselen').count(), 0, 'geen wisselalarm');
+  assert.equal(await pagina.getByText('Nu wisselen').count(), 0, 'geen wisselalarm');
   assert.equal(await pagina.getByRole('button', { name: 'Wissel uitgevoerd' }).count(), 0);
-  assert.match(await pagina.locator('.tot-wissel').textContent(), /tot de rust/);
+  assert.ok(await pagina.locator('.tot-wissel').isHidden(), 'geen blok over de volgende wissel');
   assert.equal(await pagina.locator('nav .punt').count(), 0, 'geen stip bij Live');
   assert.deepEqual(fouten, []);
 });
@@ -353,7 +353,7 @@ test('tijdens de wedstrijd wisselen door te slepen: bankspeler erin, en terug te
   await klaarzetten(pagina);
   await pagina.getByRole('button', { name: 'Maak het wisselschema' }).click();
   await pagina.getByRole('button', { name: 'Wedstrijd starten' }).click();
-  await pagina.getByRole('button', { name: '▶ Aftrap' }).click();
+  await pagina.getByRole('button', { name: 'Aftrap' }).click();
   // Een paar minuten verder: twee minuten minder op de klok die aftelt.
   for (let i = 0; i < 2; i++) {
     await pagina.getByRole('button', { name: 'Bijstellen' }).click();
@@ -393,25 +393,28 @@ test('gespeelde minuten corrigeren: per speler een minuut erbij of eraf, zichtba
   await pagina.waitForSelector('table.schema');
 
   const totaalVan = async (naam) => (await pagina.locator('table.schema tbody tr', { hasText: naam }).locator('td.tot').textContent()).trim();
-  const voor = await totaalVan('Daan');
+  // Iemand die het minst speelt: twee minuten erbij maakt de verdeling dan niet
+  // scheef, en het schema blijft staan. Wie dat is, verschilt per keer.
+  const WIE = (await pagina.locator('table.schema tbody tr').last().locator('td.sp').textContent()).trim();
+  const voor = await totaalVan(WIE);
   const voorMin = parseInt(voor, 10);
 
   await pagina.getByRole('button', { name: 'Minuten corrigeren' }).click();
   await pagina.locator('.sheet').waitFor();
-  await pagina.locator('.sheet').getByRole('button', { name: 'Daan een minuut meer' }).click();
-  await pagina.locator('.sheet').getByRole('button', { name: 'Daan een minuut meer' }).click();
-  assert.match(await pagina.locator('.sheet').textContent(), /\+2 min/, 'de correctie staat bij Daan');
+  await pagina.locator('.sheet').getByRole('button', { name: `${WIE} een minuut meer` }).click();
+  await pagina.locator('.sheet').getByRole('button', { name: `${WIE} een minuut meer` }).click();
+  assert.match(await pagina.locator('.sheet').textContent(), /\+2 min/, 'de correctie staat bij de speler');
   await pagina.locator('.overlay').click({ position: { x: 5, y: 5 } });
   await pagina.locator('.sheet').waitFor({ state: 'detached' });
 
-  assert.equal(parseInt(await totaalVan('Daan'), 10), voorMin + 2, 'twee minuten erbij in het totaal');
-  assert.match(await pagina.locator('.melding').allTextContents().then((x) => x.join(' ')), /Gespeelde tijd gecorrigeerd: Daan \+2 min/);
+  assert.equal(parseInt(await totaalVan(WIE), 10), voorMin + 2, 'twee minuten erbij in het totaal');
+  assert.match(await pagina.locator('.melding').allTextContents().then((x) => x.join(' ')), new RegExp(`Gespeelde tijd gecorrigeerd: ${WIE} \\+2 min`));
 
   // en terugdraaien kan door de minuten weer af te halen
   await pagina.getByRole('button', { name: 'Minuten corrigeren' }).click();
-  await pagina.locator('.sheet').getByRole('button', { name: 'Daan een minuut minder' }).click();
-  await pagina.locator('.sheet').getByRole('button', { name: 'Daan een minuut minder' }).click();
+  await pagina.locator('.sheet').getByRole('button', { name: `${WIE} een minuut minder` }).click();
+  await pagina.locator('.sheet').getByRole('button', { name: `${WIE} een minuut minder` }).click();
   await pagina.locator('.overlay').click({ position: { x: 5, y: 5 } });
-  assert.equal(parseInt(await totaalVan('Daan'), 10), voorMin);
+  assert.equal(parseInt(await totaalVan(WIE), 10), voorMin);
   assert.deepEqual(fouten, []);
 });

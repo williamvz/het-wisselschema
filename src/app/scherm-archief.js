@@ -1,7 +1,8 @@
 // Scherm: gespeelde wedstrijden en instellingen.
 
-import { h, toonSheet, bevestig, melding, datumTekst, minutenTekst, saldoTekst, voornaam, downloadBestand } from './ui.js';
-import { S, wijzig, exporteer, neemOver } from './store.js';
+import { h, icoon, bevestig, melding, datumTekst, minutenTekst, voornaam, downloadBestand, vouwkaart, piep, tril, kanTrillen } from './ui.js';
+import { meldMetHerstel } from './herstel.js';
+import { S, wijzig, vandaag, exporteer, neemOver } from './store.js';
 import { account, verbindMet } from './samenwerken.js';
 import { verbindingsStaat } from './kop.js';
 import { getFormation } from '../lib/formations.js';
@@ -13,30 +14,39 @@ export function schermArchief() {
 
   if (!S.archief.length) {
     wrap.appendChild(h('div', { class: 'kaart' }, h('div', { class: 'leeg' },
-      h('p', {}, 'Nog geen gespeelde wedstrijden.'),
-      h('p', { class: 'mini' }, 'Na het afronden van een wedstrijd komt hij hier te staan, en wordt de speeltijd bijgeschreven in het seizoenssaldo.'))));
-  } else {
-    for (const a of S.archief) wrap.appendChild(archiefKaart(a));
+      h('div', { class: 'leeg-ico' }, icoon('archief', 30)),
+      h('h2', {}, 'Nog geen gespeelde wedstrijden'),
+      h('p', {}, 'Rond je een wedstrijd af, dan staan hier de uitslag en de speeltijd van iedereen.'))));
+    return wrap;
   }
-
-  wrap.appendChild(h('div', { class: 'tussenkop' }, 'Instellingen'));
-  wrap.appendChild(instellingenKaart());
-  wrap.appendChild(h('div', { class: 'tussenkop' }, 'Samenwerken'));
-  wrap.appendChild(samenwerkKaart());
-  wrap.appendChild(overKaart());
+  const goals = S.archief.filter((a) => (a.doelpunten || []).length).map((a) => stand(a.doelpunten));
+  const tel = (fn) => goals.filter(fn).length;
+  wrap.appendChild(h('div', { class: 'cijfers' },
+    ...[[S.archief.length, 'gespeeld'], [tel((g) => g.wij > g.zij), 'gewonnen'], [tel((g) => g.wij === g.zij), 'gelijk'], [tel((g) => g.wij < g.zij), 'verloren']]
+      .map(([n, l]) => h('div', {}, h('b', {}, String(n)), h('small', {}, l)))));
+  // De laatste staat open; de rest is een tik verder.
+  S.archief.forEach((a, i) => wrap.appendChild(archiefKaart(a, i === 0)));
   return wrap;
 }
 
-function archiefKaart(a) {
-  const kaart = h('div', { class: 'kaart' });
-  kaart.appendChild(h('div', { class: 'kaart-kop' },
-    h('h3', {}, a.tegenstander || 'Onbekende tegenstander'),
-    h('span', { class: 'mini' }, datumTekst(a.datum))));
+/** Instellingen: achter het tandwiel (of je account) in de kopbalk. */
+export function schermInstellingen() {
+  return h('div', {},
+    h('div', { class: 'tussenkop eerste' }, 'Instellingen'),
+    instellingenKaart(),
+    h('div', { class: 'tussenkop' }, 'Samenwerken'),
+    samenwerkKaart(),
+    overKaart());
+}
+
+function archiefKaart(a, open) {
   const goals = a.doelpunten || [];
   const { wij, zij } = stand(goals);
-  kaart.appendChild(h('p', { class: 'uitleg' },
-    goals.length ? h('b', { style: { color: 'var(--tekst)' } }, `${wij}-${zij} · `) : null,
-    `${a.thuis ? 'Thuis' : 'Uit'} · ${getFormation(a.formationId).naam} · ${a.periodes}×${a.periodeMin} min`));
+  const uitslag = !goals.length ? '' : wij > zij ? 'winst' : wij < zij ? 'verlies' : 'gelijk';
+  const doos = vouwkaart(`archief:${a.id}`, h('span', { class: 'vouw-kop' },
+    h('b', {}, a.tegenstander || 'Onbekende tegenstander', goals.length ? h('span', { class: `uitslag ${uitslag}` }, `${wij}-${zij}`) : null),
+    h('small', {}, `${datumTekst(a.datum)} · ${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam} · ${a.periodes}×${a.periodeMin} min${a.duurSec < a.periodes * a.periodeMin * 60 ? `, gestopt na ${minutenTekst(a.duurSec)}` : ''}`)), { open });
+  const kaart = doos.lastChild;
   if (goals.length) {
     const naam = (id) => voornaam((a.statistieken.find((x) => x.spelerId === id) || {}).naam);
     kaart.appendChild(h('div', { class: 'tussenkop', style: { marginTop: '10px' } }, 'Doelpunten'));
@@ -56,35 +66,36 @@ function archiefKaart(a) {
 
   const max = Math.max(1, ...a.statistieken.map((s) => s.speelSec));
   for (const st of a.statistieken) {
-    kaart.appendChild(h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', padding: '2px 0' } },
-      h('span', { title: st.gast ? `${st.naam} (gastspeler)` : null, style: { width: '76px', fontSize: '.82rem', fontWeight: '600', overflow: 'hidden',
-        textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontStyle: st.gast ? 'italic' : null } }, voornaam(st.naam)),
-      h('div', { style: { flex: '1', height: '14px', background: 'var(--vlak-2)', borderRadius: '4px', overflow: 'hidden' } },
-        h('i', { style: { display: 'block', height: '100%', width: `${(st.speelSec / max) * 100}%`,
-          background: 'var(--accent)', borderRadius: '4px' } })),
-      h('span', { class: 'saldo', style: { width: '46px', textAlign: 'right' } }, minutenTekst(st.speelSec)),
-      pm ? plusMinLabel(pm[st.spelerId]) : null,
-      h('span', { style: { width: '24px', flex: 'none' } }, st.keeperSec ? h('span', { class: 'vlag K' }, 'K') : null)));
+    kaart.appendChild(h('div', { class: 'tijdrij speelt' },
+      h('span', { class: 'wie', title: st.gast ? `${st.naam} (gastspeler)` : null, style: { fontStyle: st.gast ? 'italic' : null } }, voornaam(st.naam)),
+      h('div', { class: 'staaf' }, h('i', { class: 'vol', style: { width: `${(st.speelSec / max) * 100}%` } })),
+      st.keeperSec ? h('span', { class: 'vlag K' }, 'K') : null,
+      h('span', { class: 'saldo' }, minutenTekst(st.speelSec)),
+      pm ? plusMinLabel(pm[st.spelerId]) : null));
   }
 
   kaart.appendChild(h('button', { class: 'knop stil klein', style: { marginTop: '8px' },
     onclick: () => bevestig('Uit het archief halen?',
       'De wedstrijd verdwijnt uit de lijst. Het seizoenssaldo verandert hier niet van.',
-      () => wijzig((s) => { s.archief = s.archief.filter((x) => x.id !== a.id); }, { terugdraaibaar: true }),
+      () => { wijzig((s) => { s.archief = s.archief.filter((x) => x.id !== a.id); }, { terugdraaibaar: true }); meldMetHerstel('Uit het archief gehaald'); },
       { knop: 'Verwijderen', gevaar: true }) }, 'Verwijderen'));
-  return kaart;
+  return doos;
 }
 
 function instellingenKaart() {
   const kaart = h('div', { class: 'kaart' });
-  const schakelaar = (sleutel, titel, uitleg) => {
+  const schakelaar = (sleutel, titel, uitleg, proef = null) => {
     const knop = h('button', { class: 'schakel', 'aria-pressed': String(!!S.instellingen[sleutel]), 'aria-label': titel,
-      onclick: () => wijzig((s) => { s.instellingen[sleutel] = !s.instellingen[sleutel]; }) }, h('i', {}));
+      onclick: () => {
+        wijzig((s) => { s.instellingen[sleutel] = !s.instellingen[sleutel]; });
+        if (S.instellingen[sleutel] && proef) proef(); // meteen horen of voelen wat je aanzet
+      } }, h('i', {}));
     return h('div', { class: 'strook' }, h('div', { class: 'kop2' }, titel, h('small', {}, uitleg)), knop);
   };
 
-  kaart.appendChild(schakelaar('geluid', 'Geluidssignaal', 'Piept bij een wisselmoment'));
-  kaart.appendChild(schakelaar('trillen', 'Trillen', 'Handig als je telefoon in je jaszak zit'));
+  kaart.appendChild(schakelaar('geluid', 'Geluidssignaal', 'Piept als je moet wisselen, en bij het eind van een periode', () => piep({ aantal: 3 })));
+  // Een iPhone laat trillen vanuit de browser niet toe; dan ook geen schakelaar die niets doet.
+  if (kanTrillen) kaart.appendChild(schakelaar('trillen', 'Trillen', 'Handig als je telefoon in je jaszak zit', () => tril()));
   kaart.appendChild(schakelaar('schermAan', 'Scherm aan houden', 'Tijdens de wedstrijd gaat je scherm niet uit'));
 
   kaart.appendChild(h('div', { class: 'strook' },
@@ -98,7 +109,7 @@ function instellingenKaart() {
   kaart.appendChild(h('div', { class: 'tussenkop' }, 'Gegevens'));
   kaart.appendChild(h('div', { class: 'knoprij' },
     h('button', { class: 'knop klein', onclick: () => {
-      downloadBestand(`wisselschema-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exporteer(), null, 2));
+      downloadBestand(`wisselschema-backup-${vandaag()}.json`, JSON.stringify(exporteer(), null, 2));
       melding('Back-up gedownload');
     } }, 'Back-up downloaden'),
     h('button', { class: 'knop klein stil gevaar', onclick: () => bevestig(gedeeld ? 'Teamgegevens wissen?' : 'Alles wissen?',

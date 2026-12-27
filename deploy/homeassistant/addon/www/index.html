@@ -6,68 +6,57 @@
 <title>Het Wisselschema</title>
 <meta name="description" content="Maakt en bewaakt het wisselschema van een jeugdvoetbalteam. Werkt offline, zonder account.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#10794a" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c1310" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0c5133" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a2e1e" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Wisselschema">
+<meta name="format-detection" content="telephone=no">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2310794a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%2240%22%20height%3D%2244%22%20rx%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2232%22%20x2%3D%2252%22%20y2%3D%2232%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2220%22%20r%3D%224%22%20fill%3D%22%23fbbf24%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2244%22%20r%3D%224%22%20fill%3D%22%23fbbf24%22%2F%3E%3C%2Fsvg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2310794a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%2240%22%20height%3D%2244%22%20rx%3D%224%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2212%22%20y1%3D%2232%22%20x2%3D%2252%22%20y2%3D%2232%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%227%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2220%22%20r%3D%224%22%20fill%3D%22%23fbbf24%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2244%22%20r%3D%224%22%20fill%3D%22%23fbbf24%22%2F%3E%3C%2Fsvg%3E">
-<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Het%20Wisselschema%22%2C%22short_name%22%3A%22Wisselschema%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f4f2%22%2C%22theme_color%22%3A%22%2310794a%22%2C%22lang%22%3A%22nl%22%2C%22description%22%3A%22Maakt%20en%20bewaakt%20het%20wisselschema%20van%20een%20jeugdvoetbalteam.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%252064%252064%2522%253E%253Crect%2520width%253D%252264%2522%2520height%253D%252264%2522%2520rx%253D%252214%2522%2520fill%253D%2522%252310794a%2522%252F%253E%253Crect%2520x%253D%252212%2522%2520y%253D%252210%2522%2520width%253D%252240%2522%2520height%253D%252244%2522%2520rx%253D%25224%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%25223%2522%252F%253E%253Cline%2520x1%253D%252212%2522%2520y1%253D%252232%2522%2520x2%253D%252252%2522%2520y2%253D%252232%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%25223%2522%252F%253E%253Ccircle%2520cx%253D%252232%2522%2520cy%253D%252232%2522%2520r%253D%25227%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%25223%2522%252F%253E%253Ccircle%2520cx%253D%252222%2522%2520cy%253D%252220%2522%2520r%253D%25224%2522%2520fill%253D%2522%2523fbbf24%2522%252F%253E%253Ccircle%2520cx%253D%252242%2522%2520cy%253D%252244%2522%2520r%253D%25224%2522%2520fill%253D%2522%2523fbbf24%2522%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAPbElEQVR4nOzdCVQT1xoH8BvIDiTsGHADRFoFcYH2lRaQqrg8rXXt4quofUr1uaKe1mrVttandWvVWrGnVn3WhVrrUtH6UMQK7oIKuCCKCrIHSAghCZB3ezzt6bO5I8nMxGH4fifH4/FOJjL5M3PvnTv3Cl0XDEEAWOKAACCAcAAiCAcggnAAIggHIIJwACIIByCCcAAiCAcggnAAIggHIIJwACIIByCCcAAiCAcggnAAIggHIIJwACIIByCCcAAiCAcggnAAIggHIBKiZyQ6MGxUj5gwv0B3ucLTSSkTSRD4nd5kqNTVqus12cV39l1NP3P3GnoWBHZ+qEkhkb/38vCJLw5p5+KOQMuUaKq+PXfkm7OHNYZ6ZEd2Dcf7r749PXqks1iGgPXqjPr16ftWpe1B9uIojQpC7HMSS5Pjl/4jPE7sKELAJvjQRQWG9W7f9Uje2cbmJsQ+e1RIlVLn41PX9u3SCwHa4oIjjk9dgw8pYh/r4RA6OCZPWNrNpxMCDAlp578nfomDgPXvjvUP2DQ68YWOzyPAqL916rbu9emIZeyGY0Bw+JiefRFgwfiIgWxfqdnt5/goLp56g/SC7Kyi/KzifLVOg8Dv3J0UvfyC+nQIjgroQbHZkoETTt3JQqxhMRwjQqNCVQGkUtzPM3P/l7iHBwFLDuVk4D9Hh8WsHzmL1EPY06/L0O6RP+dmInaweFl5J2Igqai2oe7Vr2ZDMp4KH6L+m+ZoDXrSBu+ExyHWsBUORweHyM4hpNLEA1/dLH+AQAvkld2f89MGUik+yAKBALGDrXAEevhJhJb7u1Lyzu2/dhqBFvvxWjru+LJY5CyR+burEDvYCodK4UEq2pTxEwJW2px5iFTkSz7UNLFVIVUpiPfVCiofIWClwqoSUpGq1YXDy9mNVFSqVSNgpaLaClKRj4Kt+9ssVkgt/ruh0YSATUiHDt+gQOyAkWCACMIBiCAcgAjCAYie2QBjG4S6NPT31EW46v3lJj+pyWgWFOlF+Trx2Wr5sXKnRwYYY8aw1hGOYGfD4qCKOK//G14rQ2ali7G7i/H1dnWfBgu2PVSuueuuNrWmuHNcK7isxHroUiIePJGMJ4gdzFM61RwIf+grgaYyY7gejjdUtbt7FStE5pZs/LyLKeXFh2EKPQJM4HQ4urs0LH++wtGa/6OftHFtt3KpQzMCtHE6HMuDKxRCq7/mHgrDTP9qBGjjbjiGeGsj3W28QEzppPaBygdt3A1HfIdaZCul0PyGrxYBejgaDmfHplfcaNUrh3jVIUAPR3sFgp2NuHWKaAhxMSBAD0fPHD6SRkSPxNGsFNrjgVIe42g4vMR0w4F5SxjYSVvG0cvKHR3duVwazehuPdxtoYWjZ47cOnGzmVad46ZW3GSGe860cPTw1ZiEeVpaJ4/MajkC9HD3d4vmt5tRDfMH0cXdcGwrUhqabHyWK79OlFrhhAA93A1Hvk6S9MAV2WT+DR8jVDho4/QRXHbHM7XC6ovLolueGVDhYAKnw2E2CxKuqfA1ouVv2V6kTLoPk1gyg+vnXk2TY9+znb4vUpif1rLVN6HEXO95eT4IMKQVjLjEtYfZee2+feg6P7Aq1lMn/UueK42Oh0qd195zL7NmjLFMJIkODHuh4/N+Sk9fpWc7F3eV8reHTktqq0o0v72Kaisu3L9xuuBqQ6MRtUmtZjjuda10fLafUNDcQ2HoLDP5Sk3GZkFxg6hAJ75pTXcqDsGosJh+XfvEEibUCvJqj19//peT+VdSb1/efy29TNu2xhC1srHajWaHK7Uy/ELWc5HI5sW+NSVymFQotuqNrwb1xq+P4sZvzjy47lQyxTw7PNMmBvJLhKKEyNfmxIx1ldk+tyu+DOE9TIgYvPrU3m/OHjY18f+uHv87A3CV4vSMDR8PmkQnGX9wk7t8NuSfadO+YG9WDO7geTh6+QXhZHT16oAY1V3lf+pfX4b5dkG8xudwDA955VjCKne5ArHA28UN73xot5cQf/E2HHHBEd+99YFYyOKQDqlIvGPcwkHPvYh4ip8V0lBVwPZxH7ZwDsbi2sqckrvqes3jlqqPixs+2YT6BrZkIjb8Ed+9/cGATYk5pfcQ7/AwHN7ObskTPn5qe7XOqP/xanpyVlpmYY7FDSI7h4ztFTumZ6yccokx/EF7J3wcu3FWeR3fekH4Fg6xo3D/xE+p1wjDJ4mkzEObMw5Sr4qFQ4NfS45ufS9yOG4J43YKaUt8jtk9fvHgpPlGfrVv+VbnSOz7Bm5KUGxw/n5e+Jopn5/c3cL10mobdCtP7uqzZvKVotsUm/Vu33V2zBjEL7wKh0Iinx41kmKDH7LT/v7N+9V6qx+Gw28ZlDT/wPVfKbaZETVKIeXVCCNehWNO37FOYimp9FBOxpTk1U3NNj6Aj7tEJ+5eQZEPZ4lsZvQoxCP8CQfuAMWVA1JpVlH+5L2fI9oSkldTXF8SXnqNpW6VZ4I/4RjXZwDueLBYZGg0jf/+M0Zqi3gn8buWk26s4JMHn1am4k84BgSHk4o2ntlPMT20tYpqKjZlHCCV9u8ajviCJ+HAt0xf8Q+1WFSqUa9J24sYtfLErkqd5RkiogJ64OY04gWehCMmMMyRMAX49kvH9CaGn7jHO9x+8ZjFIolQFBUQhnjB3hl3EAhIv+J0DO0eSSoq06jZ+MTS2ipS0bDukQYWRhY6sLYiE4m9wyFyFB6evALZ0Vr21199QvwLg/ALtX7w5A8ggnAAIggHIIJwACIIByCCcAAiCAcgsnc/B75lNXLrIsS0N3v3wzfeLBa9f2hzXlkhYlqoKmD50CkWi3Zc/OWH7DTEtP2Tlons2zFv73A0m81n7l1HTJOLpaRweCvctpw7jJjWn3yf78D1X9n4GWnOoGcDnlxW0u5k1RsbLBaNDx9IPULYBvg+HymL+LZLesFVxAs8CQe+Wp3Iv2yxyMvZlXrsoA1mx4zxdFJaLDp280KzmServfCnQnr0xnlS0czo0aTv0gYecsWs6NGk0qN55xBf8CccB6+fKSfMn+Eklm57ewEjy3rjnewYt1BCeJCuoq7mUG4G4gv+hKPeZFiVtodU+rJ/6KbRiYi2pLHzIv1DSKXLU3eSVpxvjXjVz7H1fMp9dSmpdEzPvlvGznN0sPFHxs1I/PaRPaJJGzyoLsONWMQjvAoHrgku++8Oig3G9Iw9MnmlUmr1RB1uMpdjCavw2ym2WXx0K2+qoo/xrYd039X0X25eoNjgxU7dLiRuJjVE/0ogEMRHDLqQmNS7fVeKzQ7nZh7MOYP4hYfd5+/uWZlfUUSxgbez28ZRs3+dufGd8IEUj9LjIrxB5qxNX4yYQd3YuVX+MCF5NeIdHj5lrzM2vPWfT9Knr6d4+g0Laee/fuRM/BecpLtVj6p0mrI6NW6M4Bx4OCkDPXwDPf1Qyz7uzR1LGR/DzAX8nJ+joLJ40u4Ve+OXtmTjv84t2XJmsxl/UCG5Ftyq8fau7PFbFyfs+neDicX5ZfHOx+38FH8Q4ik+37LHNcS4zXNxxxRiQYmmCu+coluWB3g+nuN6yd3oDTOuPSpAjMI7xLvFO0e8xv/BPqVadb9Ncz48skVdr0G04Xrrgp+T8A5Jj0PySZuYwbixuenrjIM7Lx2f03fs1Jdft3Z668dwewTvZN2p5DojTG/NO1qD/pNftuNvd+BzLwzp9lK/rn0Ukqev2aMx1KfeupSSd+7YzfM6wpARi55zMgQ6Gf2kJrGD+VGDqFAvyq6VNiN7P9JIRxsKx2M4IrgXFb/w3/sF9cF30fyUniqFx2+v35fUeKSpLNGoi2rKzxbmnsy/YtX+fSSmRH/1iHZaN/GTXen1TYL0KvmqAo/rWilqDdpcOP7sRP5l0hAhGyiFTbP91e92rJYRhgbIHc2DvXWDvOoOl7ssu+15T2/L1c2e2nQ4GGWe2rl6uv/TpyLFN2te86mTOzQnXFNpmhgYYsIeeDSBGTP9q+cGqFu+fX+v+qQeJQKBvccMWwXCwYAYD93CLlZPK4XzsahLJeIwCAcDlgZV2DazSnyHGlxTQVwF4aDrVQ9diMLGOzhKoXlaZysuRnYG4aBrhIpWx+sw7zrEVRAOukKcaY3kCHI2cfbKAuGgxQGZO8rpzn3bUcbRAesQDlraS00KId1BxR24Gg7oBKOltpHTvVg0wZmDFhwOQxPde2kP9SwuREcHhIOuHC2tR/iNzYJCCAdfpVTQWsv4TLVMy9VrE4SDrj3FigYaVdLtDxl7/J9xEA66yo3CLffdkE3OVUtTyl0QV0E4GLCqwOOaxuqah6bRYVZuO8RhEA4GNDQ7jM/2rTRaUXVoNpsnXVXdref0eB8IBzOKG0SDz3e4oW1Ru0NjErx5pX16FdeXkoRwMKZQLx52seOW+664dUqx2fEK+eALHdM4nwwEPaTMwn1iC295f1XoNshb95JbfZCTsb3MJBaY8XnlXr3oYo0stdKptYwuRhAONjwyiLY+dMUv1MrBZQUQQTgAEYQDEEE4ABFbFVIzYRZ30vSu4KlIh87M2oT5bJ05avTEcbMq8hxtgIRiYrtqvRaxg61wUMynE6oKQMBKPXwDSUVl2qc/g2kbtsJRVkf8H78XORwBK1EctDItW0++sBWOvNJCI2EW8NigXmMppwIGTxjXZ0BMl54Wi/BBzi0tROxgKxx6kyHtThapdMXQhDDfLgi0QE+/LqT1wrDU25dNTXSfjSBhsSlLMdOem9wlddraRXHj7bxoWeuCD87SQRNTp66jmIEo5QaLy7sIXBcMQexwEkuz52+lnhhaY6g/fSf7SN7Zohqrn1LnsQBP335BffoG9aKemApXRXutfpe9yZNZDAf2j/C4DSNnIcCOafvW7r5yArGG3R7SnZeOH8rhz8pFnPJzbiaryUB26D6fvPfzrKJ8BBh18cHNSXtWIpaxHg5jU+PobYvZa261QTml98ZsW8JeI+UP9rjxpq7XDNw89xS5ZQta7viti3Ffz61tsMesHo7SqCDEPhzzvVkncdsssnMIArZaeXLX7J82NDbbaT4PO4XjsdMFV/dcOenn6hns3REBaxzOzcCXkhT7LlrLblOWBN9jjA4MGxAcEejp6+Gk9JArZEyvKN6q4a6LSl1tlU5zp7L4xO1L+JfqkaYK2d2zCQdoFWAkGCCCcAAiCAcggnAAIggHIIJwACIIByCCcAAiCAcggnAAIggHIIJwACIIByCCcAAiCAcggnAAIggHIIJwACIIByCCcAAiCAcggnAAIggHIPofAAAA//95JeP/AAAABklEQVQDAFTpC9w4r1+AAAAAAElFTkSuQmCC">
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Het%20Wisselschema%22%2C%22short_name%22%3A%22Wisselschema%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f2f5f1%22%2C%22theme_color%22%3A%22%230c5133%22%2C%22lang%22%3A%22nl%22%2C%22description%22%3A%22Maakt%20en%20bewaakt%20het%20wisselschema%20van%20een%20jeugdvoetbalteam.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%252064%252064%2522%253E%253Crect%2520width%253D%252264%2522%2520height%253D%252264%2522%2520rx%253D%252214%2522%2520fill%253D%2522%252310794a%2522%252F%253E%253Crect%2520x%253D%252212%2522%2520y%253D%252210%2522%2520width%253D%252240%2522%2520height%253D%252244%2522%2520rx%253D%25224%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%25223%2522%252F%253E%253Cline%2520x1%253D%252212%2522%2520y1%253D%252232%2522%2520x2%253D%252252%2522%2520y2%253D%252232%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%25223%2522%252F%253E%253Ccircle%2520cx%253D%252232%2522%2520cy%253D%252232%2522%2520r%253D%25227%2522%2520fill%253D%2522none%2522%2520stroke%253D%2522%2523fff%2522%2520stroke-width%253D%25223%2522%252F%253E%253Ccircle%2520cx%253D%252222%2522%2520cy%253D%252220%2522%2520r%253D%25224%2522%2520fill%253D%2522%2523fbbf24%2522%252F%253E%253Ccircle%2520cx%253D%252242%2522%2520cy%253D%252244%2522%2520r%253D%25224%2522%2520fill%253D%2522%2523fbbf24%2522%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
 <style>/* ------------------------------------------------------------------ tokens */
 :root {
-  --bg: #f1f4f2;
-  --vlak: #ffffff;
-  --vlak-2: #f7f9f8;
-  --rand: #dde4e0;
-  --tekst: #0f1714;
-  --zacht: #5b6b63;
-  --accent: #10794a;
-  --accent-fel: #15a163;
-  --accent-zacht: #e3f3ea;
-  --waarschuwing: #b45309;
-  --waarschuwing-zacht: #fef3c7;
-  --alarm: #be123c;
-  --alarm-zacht: #ffe4e9;
-  --rol-K: #d97706;
-  --rol-V: #2563eb;
-  --rol-M: #7c3aed;
-  --rol-A: #e11d48;
-  --bank: #94a3b8;
-  --schaduw: 0 1px 2px rgba(12, 30, 22, .06), 0 6px 20px rgba(12, 30, 22, .07);
-  --r: 16px;
-  --r-s: 10px;
-  --veld-1: #2f9e5e;
-  --veld-2: #2a8d54;
+  --bg: #f2f5f1; --vlak: #ffffff; --vlak-2: #f3f6f3; --rand: #dbe3dd; --tekst: #101a15; --zacht: #55655c;
+  --accent: #0f7547; --accent-fel: #15a163; --accent-zacht: #dff2e6; --op-accent: #ffffff;
+  --bord-1: #0c5133; --bord-2: #0f6b42; --kop: #0c5133;
+  --waarschuwing: #a14a06; --waarschuwing-zacht: #fdf0cd;
+  --alarm: #be123c; --alarm-zacht: #ffe6ea;
+  --rol-K: #c96a04; --rol-V: #2563eb; --rol-M: #7c3aed; --rol-A: #e11d48; --bank: #8393a4;
+  --schaduw: 0 1px 2px rgba(12, 30, 22, .05), 0 4px 16px rgba(12, 30, 22, .06);
+  --veld-1: #2f9e5e; --veld-2: #2a9156;
+  --r: 18px; --r-s: 11px;
+  --nav: calc(62px + env(safe-area-inset-bottom));
+  --toetsenbord: 0px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-thema="licht"]) {
-    --bg: #0c1310; --vlak: #151e19; --vlak-2: #1b2620; --rand: #2a3830;
-    --tekst: #e9f1ec; --zacht: #94a89d;
-    --accent: #2fbd74; --accent-fel: #3ad484; --accent-zacht: #16301f;
-    --waarschuwing: #fbbf24; --waarschuwing-zacht: #34240a;
-    --alarm: #fb7185; --alarm-zacht: #3b0d18;
-    --rol-K: #f0a532; --rol-V: #5b91f5; --rol-M: #a17cf0; --rol-A: #f4506f;
-    --bank: #64748b;
-    --schaduw: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
-    --veld-1: #1f6b41; --veld-2: #1b5d39;
+  --bg: #0b1210; --vlak: #141d18; --vlak-2: #1c2721; --rand: #2b3931; --tekst: #e9f1ec; --zacht: #9db0a5;
+  --accent: #3ccb80; --accent-fel: #3ad484; --accent-zacht: #15321f; --op-accent: #04190d;
+  --bord-1: #0a2e1e; --bord-2: #0f4a2f; --kop: #0a2e1e;
+  --waarschuwing: #fbbf24; --waarschuwing-zacht: #34240a;
+  --alarm: #fb7185; --alarm-zacht: #3f101c;
+  --rol-K: #d98416; --rol-V: #4a82ee; --rol-M: #8f66ea; --rol-A: #e8395d; --bank: #6d7f90;
+  --schaduw: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
+  --veld-1: #1f6b41; --veld-2: #1b5f3a;
   }
 }
 :root[data-thema="donker"] {
-  --bg: #0c1310; --vlak: #151e19; --vlak-2: #1b2620; --rand: #2a3830;
-  --tekst: #e9f1ec; --zacht: #94a89d;
-  --accent: #2fbd74; --accent-fel: #3ad484; --accent-zacht: #16301f;
+  --bg: #0b1210; --vlak: #141d18; --vlak-2: #1c2721; --rand: #2b3931; --tekst: #e9f1ec; --zacht: #9db0a5;
+  --accent: #3ccb80; --accent-fel: #3ad484; --accent-zacht: #15321f; --op-accent: #04190d;
+  --bord-1: #0a2e1e; --bord-2: #0f4a2f; --kop: #0a2e1e;
   --waarschuwing: #fbbf24; --waarschuwing-zacht: #34240a;
-  --alarm: #fb7185; --alarm-zacht: #3b0d18;
-  --rol-K: #f0a532; --rol-V: #5b91f5; --rol-M: #a17cf0; --rol-A: #f4506f;
-  --bank: #64748b;
-  --schaduw: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
-  --veld-1: #1f6b41; --veld-2: #1b5d39;
+  --alarm: #fb7185; --alarm-zacht: #3f101c;
+  --rol-K: #d98416; --rol-V: #4a82ee; --rol-M: #8f66ea; --rol-A: #e8395d; --bank: #6d7f90;
+  --schaduw: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
+  --veld-1: #1f6b41; --veld-2: #1b5f3a;
 }
 
-/* ------------------------------------------------------------------ basis */
+/* ------------------------------------------------------------------ basis*/
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 html, body { margin: 0; padding: 0; }
 body {
   background: var(--bg); color: var(--tekst);
@@ -75,6 +64,13 @@ body {
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: contain;
 }
+/* Achter de statusbalk van de iPhone: die schrijft altijd in het wit. */
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--kop); z-index: 45; }
+/* Geen dubbeltik-zoom: wie snel twee keer op Goal tikt, wil geen vergrootglas. */
+button, summary, label, .spelerrij, .segment, .nav { touch-action: manipulation; }
+button, summary, .nav, .kop, .chip, .scorebord { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.scherm.nieuw { animation: binnen .16s ease-out; }
+@keyframes binnen { from { opacity: 0; transform: translateY(5px); } }
 h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.02em; }
 h1 { font-size: 1.35rem; font-weight: 700; }
 h2 { font-size: 1.1rem; font-weight: 700; }
@@ -86,45 +82,59 @@ input, select, textarea { font: inherit; color: inherit; }
 /* Als app op het beginscherm loopt de pagina tot onder de statusbalk en de
    homebalk (viewport-fit=cover): de veilige randen houden we zelf vrij. */
 #app { max-width: 720px; margin: 0 auto;
-  padding: 0 max(16px, env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+  padding: 0 max(16px, env(safe-area-inset-right)) calc(var(--nav) + 24px) max(16px, env(safe-area-inset-left)); }
 
-/* ------------------------------------------------------------------ header */
+/* ------------------------------------------------------------------ header*/
 .kop {
   position: sticky; top: 0; z-index: 40;
-  display: flex; align-items: center; gap: 10px;
-  padding: calc(12px + env(safe-area-inset-top)) 0 10px; margin-bottom: 4px;
-  background: linear-gradient(var(--bg) 78%, transparent);
+  display: flex; align-items: center; gap: 10px; min-height: 58px;
+  padding: calc(8px + env(safe-area-inset-top)) 0 8px; margin-bottom: 14px;
+  color: #fff; background: var(--kop);
+  /* tot aan de rand van het scherm, ook als de app smaller is */
+  box-shadow: 0 0 0 100vmax var(--kop); clip-path: inset(0 -100vmax);
 }
-.kop .titel { flex: 1; min-width: 0; }
-.kop .titel small { display: block; color: var(--zacht); font-size: .78rem; font-weight: 500; }
-.kop .titel strong { display: block; font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.merk { width: 34px; height: 34px; border-radius: 10px; flex: none;
-  background: linear-gradient(140deg, var(--accent-fel), var(--accent));
-  display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .9rem; }
+.kop .titel { flex: 1; min-width: 0; color: inherit; }
+.kop .titel small, .kop .titel strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kop .titel small { opacity: .8; font-size: .78rem; font-weight: 500; }
+.kop .titel strong { font-size: 1.12rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+/* Het merk: een middencirkel. */
+.merk { width: 34px; height: 34px; border-radius: 10px; flex: none; display: grid; place-items: center;
+  background: linear-gradient(#fff, #fff) center / 100% 2px no-repeat, var(--accent-fel); }
+.merk i { width: 44%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff; background: var(--accent-fel); }
 /* Clubbeheer heeft een eigen kleur: zo zie je meteen dat je niet in je team zit. */
-.kop.beheerkop .merk { background: var(--rol-M); }
+.kop.beheerkop { --kop: #43218b; }
+.klokpil { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 99px;
+  background: rgba(255,255,255,.16); color: #fff; font-weight: 750; font-size: .95rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+.klokpil i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); }
+.klokpil.loopt i { background: #5cf0a0; }
+.klokpil.wissel { background: #fff; color: var(--rol-A); animation: klop 1s ease-in-out infinite; }
+.klokpil.wissel i { background: currentColor; }
+@keyframes klop { 50% { transform: scale(1.06); } }
+/* Op het live-scherm staat de klok er al groot; het klokje komt pas als die uit beeld is. */
+[data-scherm="live"]:not(.bord-uit-beeld) .klokpil { display: none; }
 
 /* ------------------------------------------------------------------ account */
 .teamknop { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; border-radius: 8px; }
-.teamknop strong::after { content: ' ▾'; font-size: .7em; color: var(--zacht); }
+.teamknop strong::after { content: ' ▾'; font-size: .7em; opacity: .75; }
 .teamknop:focus-visible { outline: 2px solid var(--accent-fel); outline-offset: 2px; }
 .aanwezig { display: flex; padding-left: 6px; flex: none; }
 .aanwezig span { width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--accent-zacht); color: var(--accent); border: 2px solid var(--bg); font-size: .66rem; font-weight: 800; }
-.accountknop { position: relative; width: 38px; height: 38px; flex: none; border-radius: 50%; cursor: pointer;
-  border: 1px solid var(--rand); background: var(--vlak); font-weight: 750; font-size: .78rem; color: var(--tekst); }
+  background: #d9f5e4; color: #0c5133; border: 2px solid var(--kop); font-size: .66rem; font-weight: 800; }
+.accountknop { position: relative; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; flex: none; border-radius: 50%; cursor: pointer;
+  border: 0; background: rgba(255,255,255,.16); font-weight: 750; font-size: .78rem; color: #fff; }
+.accountknop[aria-current] { background: #fff; color: var(--kop); }
 .stip { position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; border-radius: 50%;
-  border: 2px solid var(--bg); background: var(--bank); }
+  border: 2px solid var(--kop); background: var(--bank); }
 .stip.los { position: static; display: inline-block; flex: none; border-color: var(--vlak); }
-.stip.ok { background: var(--accent-fel); }
-.stip.bezig { background: var(--waarschuwing); }
+.stip.ok { background: #3ad484; }
+.stip.bezig { background: #fbbf24; }
 .stip.fout { background: var(--alarm); }
 .balk-melding { align-items: center; }
 .balk-melding .knop { flex: none; }
 
 .inlog { max-width: 420px; margin: 0 auto; padding: max(6vh, calc(24px + env(safe-area-inset-top))) 0 calc(40px + env(safe-area-inset-bottom)); }
-.inlog > .merk { width: 56px; height: 56px; border-radius: 16px; font-size: 1.4rem; margin: 0 auto 12px; }
+.inlog > .merk { width: 60px; height: 60px; border-radius: 17px; margin: 0 auto 14px; background-size: 100% 3px, auto; }
+.inlog > .merk i { border-width: 3px; }
 .inlog > h1 { text-align: center; margin-bottom: 6px; }
 .inlog > .uitleg { text-align: center; margin: 0 8px 18px; }
 .inlog label.veld small { display: block; margin-top: 5px; line-height: 1.35; }
@@ -141,7 +151,44 @@ input, select, textarea { font: inherit; color: inherit; }
 .kaart-kop { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .kaart-kop h2, .kaart-kop h3 { flex: 1; margin: 0; }
 .uitleg { color: var(--zacht); font-size: .84rem; margin: -4px 0 10px; }
-.leeg { color: var(--zacht); text-align: center; padding: 26px 12px; font-size: .9rem; }
+.leeg { color: var(--zacht); text-align: center; padding: 26px 12px; font-size: .94rem; }
+.leeg h2, .welkom h2 { color: var(--tekst); margin-bottom: 6px; }
+.leeg .knop { margin-top: 8px; }
+.leeg-ico { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px; display: grid; place-items: center;
+  background: var(--accent-zacht); color: var(--accent); }
+.welkom { text-align: center; padding: 28px 18px 14px; }
+.welkom p { color: var(--zacht); max-width: 34ch; margin: 0 auto 18px; }
+.welkom .knop { margin-top: 8px; }
+.volgende { display: flex; align-items: center; width: 100%; margin-bottom: 12px; padding: 14px 16px; border: 0; border-radius: var(--r);
+  background: linear-gradient(120deg, var(--bord-1), var(--bord-2)); color: #fff; text-align: left; cursor: pointer; }
+.volgende span { flex: 1; }
+.volgende b, .volgende small { display: block; }
+.volgende small { opacity: .85; font-size: .86rem; }
+.volgende i { font-style: normal; font-size: 1.6rem; line-height: 1; }
+
+/* kaart die open en dicht kan */
+.vouw { padding: 0; }
+.vouw > summary { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 11px 14px; cursor: pointer; list-style: none; border-radius: var(--r); }
+.vouw > summary::-webkit-details-marker { display: none; }
+.vouw > summary::after { content: ''; width: 9px; height: 9px; margin: -5px 4px 0 0; flex: none; border: solid var(--zacht); border-width: 0 2px 2px 0;
+  transform: rotate(45deg); transition: transform .16s; }
+.vouw[open] > summary::after { transform: translateY(5px) rotate(225deg); }
+.vouw-inhoud { padding: 2px 14px 14px; }
+.vouw-kop { flex: 1; min-width: 0; }
+.vouw-kop b { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: -.01em; }
+.vouw-kop small { display: block; color: var(--zacht); font-size: .82rem; }
+
+/* de knop waar je voor komt: altijd onder je duim */
+.actiebalk { position: sticky; bottom: calc(var(--nav) - 1px); z-index: 30; display: flex; gap: 8px; margin: 14px -4px 0; padding: 10px 4px;
+  background: linear-gradient(transparent, var(--bg) 30%); }
+
+.cijfers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.cijfers > div { padding: 10px 4px; border-radius: var(--r-s); background: var(--vlak); border: 1px solid var(--rand); text-align: center; }
+.cijfers b { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.cijfers small { color: var(--zacht); font-size: .74rem; }
+.uitslag { font-size: .84rem; font-weight: 800; font-variant-numeric: tabular-nums; padding: 1px 8px; border-radius: 7px; background: var(--vlak-2); }
+.uitslag.winst { background: var(--accent-zacht); color: var(--accent); }
+.uitslag.verlies { background: var(--alarm-zacht); color: var(--alarm); }
 
 /* ------------------------------------------------------------------ knoppen */
 .knop {
@@ -151,42 +198,57 @@ input, select, textarea { font: inherit; color: inherit; }
   font-weight: 600; font-size: .95rem; cursor: pointer;
   transition: transform .06s ease, background .12s ease, border-color .12s ease;
 }
-.knop:active { transform: scale(.975); }
+.knop:active, .chip:active, .cel:active, .nav button:active, .segment button:active { transform: scale(.96); }
 .knop:disabled { opacity: .45; cursor: default; }
-.knop.primair { background: var(--accent); border-color: var(--accent); color: #fff; }
+.knop.primair { background: var(--accent); border-color: var(--accent); color: var(--op-accent); }
 .knop.gevaar { background: var(--alarm-zacht); border-color: transparent; color: var(--alarm); }
 .knop.stil { background: transparent; border-color: transparent; color: var(--zacht); }
 .knop.breed { width: 100%; }
-.knop.groot { min-height: 58px; font-size: 1.05rem; border-radius: 14px; }
-.knop.klein { min-height: 36px; padding: 0 11px; font-size: .84rem; border-radius: 9px; }
+.knop.groot { min-height: 56px; font-size: 1.05rem; border-radius: 14px; }
+.knop.klein { min-height: 40px; padding: 0 12px; font-size: .84rem; border-radius: 9px; }
 .knoprij { display: flex; gap: 8px; flex-wrap: wrap; }
 .knoprij > .knop { flex: 1 1 auto; }
 
 /* ------------------------------------------------------------------ velden */
-label.veld { display: block; margin-bottom: 12px; }
-label.veld > span { display: block; font-size: .8rem; font-weight: 600; color: var(--zacht); margin-bottom: 5px; }
+.veld { min-width: 0; }
+label.veld, div.veld { display: block; margin-bottom: 12px; }
+label.veld > span, div.veld > span { display: block; font-size: .8rem; font-weight: 600; color: var(--zacht); margin-bottom: 5px; }
 input[readonly] { color: var(--zacht); }
 input[type=text], input[type=password], input[type=date], input[type=time], input[type=number], select, textarea {
   width: 100%; min-height: 46px; padding: 10px 12px;
   background: var(--vlak-2); border: 1px solid var(--rand); border-radius: 11px;
 }
+/* iOS geeft datum en tijd een eigen maat en laat ze uit hun vak steken */
+input[type=date], input[type=time] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; }
+input::-webkit-date-and-time-value { text-align: left; }
+select { -webkit-appearance: none; appearance: none; padding-right: 34px; cursor: pointer;
+  background: var(--vlak-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8a81' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 9px center / 18px no-repeat; }
 textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
-input:focus, select:focus, textarea:focus, .knop:focus-visible, .chip:focus-visible {
+input:focus, select:focus, textarea:focus, button:focus-visible, summary:focus-visible, .spelerrij:focus-visible {
   outline: 2px solid var(--accent-fel); outline-offset: 1px;
 }
-.rij2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rij2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .rij3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
 /* keuzeknoppen (segmented) */
 .segment { display: flex; gap: 4px; background: var(--vlak-2); border: 1px solid var(--rand);
   border-radius: 12px; padding: 4px; }
-.segment button { flex: 1; min-height: 38px; border: 0; border-radius: 9px; background: transparent;
+.segment button { flex: 1; min-width: 0; min-height: 42px; padding: 0 4px; border: 0; border-radius: 9px; background: transparent;
   font-weight: 600; font-size: .88rem; cursor: pointer; color: var(--zacht); }
-.segment button[aria-pressed="true"] { background: var(--vlak); color: var(--tekst); box-shadow: var(--schaduw); }
+.segment button[aria-pressed="true"] { background: var(--accent); color: var(--op-accent); }
+.blokkiezer { margin-bottom: 12px; overflow-x: auto; scrollbar-width: none; scroll-margin-top: calc(66px + env(safe-area-inset-top)); }
+.blokkiezer button { flex: 1 0 58px; line-height: 1.15; padding: 5px 4px; }
+.blokkiezer small { display: block; font-size: .68rem; opacity: .8; font-weight: 500; }
+.opstellingen { display: flex; gap: 10px; overflow-x: auto; margin: 0 -14px; padding: 2px 14px 4px; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 14px; }
+.opstelling { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 8px 6px; scroll-snap-align: start; cursor: pointer;
+  border: 0; border-radius: 13px; background: var(--vlak-2); box-shadow: inset 0 0 0 1px var(--rand); font-weight: 600; font-size: .8rem; max-width: 96px; }
+.opstelling[aria-pressed="true"] { background: var(--accent-zacht); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); }
+.opstelling .veld { width: 62px; }
+.vooruitblik { margin: 12px 0 0; padding: 9px 12px; border-radius: var(--r-s); background: var(--vlak-2); font-size: .86rem; font-weight: 600; color: var(--zacht); }
 
 /* ------------------------------------------------------------------ chips */
 .chip {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 42px;
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
   padding: 0 13px; border-radius: 11px; cursor: pointer;
   background: var(--vlak-2); border: 1px solid var(--rand);
   font-weight: 600; font-size: .9rem; user-select: none;
@@ -195,6 +257,11 @@ input:focus, select:focus, textarea:focus, .knop:focus-visible, .chip:focus-visi
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bank); flex: none; }
 .chip[aria-pressed="true"] .dot { background: var(--accent); }
 .chip.gast { border-style: dashed; }
+.chip .vinkje { width: 18px; height: 18px; flex: none; margin-left: -3px; border-radius: 6px; border: 2px solid var(--bank); display: grid; place-items: center; }
+.chip[aria-pressed="true"] .vinkje { background: var(--accent); border-color: var(--accent); }
+.chip[aria-pressed="true"] .vinkje::after { content: ''; width: 4px; height: 8px; margin-top: -2px; border: solid var(--op-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.chip[aria-pressed="false"] { color: var(--zacht); }
+.chip.eruit { opacity: .55; }
 .chiprij { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .vlag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: .68rem;
@@ -206,14 +273,19 @@ input:focus, select:focus, textarea:focus, .knop:focus-visible, .chip:focus-visi
 
 /* ------------------------------------------------------------------ spelerlijst */
 .spelerrij {
-  display: flex; align-items: center; gap: 11px; padding: 10px 4px;
+  display: flex; align-items: center; gap: 11px; min-height: 58px; padding: 8px 4px;
   border-bottom: 1px solid var(--rand); cursor: pointer;
 }
+button.spelerrij { width: 100%; text-align: left; background: none; border-width: 0 0 1px; }
 .spelerrij:last-child { border-bottom: 0; }
+.spelerrij:active { background: var(--vlak-2); }
+.spelerrij > svg { color: var(--zacht); flex: none; margin-right: 4px; }
 .bal {
   width: 38px; height: 38px; border-radius: 11px; flex: none; display: grid; place-items: center;
-  background: var(--vlak-2); border: 1px solid var(--rand); font-weight: 700; font-size: .85rem;
+  background: var(--vlak-2); border: 1px solid var(--rand); font-weight: 700; font-size: .8rem;
 }
+.bal.K, .bal.V, .bal.M, .bal.A { color: #fff; border-color: transparent; }
+.bal.K { background: var(--rol-K); } .bal.V { background: var(--rol-V); } .bal.M { background: var(--rol-M); } .bal.A { background: var(--rol-A); }
 .spelerrij .naam { flex: 1; min-width: 0; font-weight: 600; }
 .spelerrij .naam small { display: block; font-weight: 500; font-size: .76rem; color: var(--zacht);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -221,16 +293,19 @@ input:focus, select:focus, textarea:focus, .knop:focus-visible, .chip:focus-visi
 .saldo.plus { color: var(--rol-V); }
 .saldo.min { color: var(--waarschuwing); }
 
-/* ------------------------------------------------------------------ veld (svg) */
-.veld { width: 100%; display: block; border-radius: var(--r-s); overflow: hidden; }
+/* ------------------------------------------------------------------ veld (svg)*/
+svg.veld { width: 100%; height: auto; display: block; border-radius: var(--r-s); overflow: hidden; scroll-margin-top: calc(66px + env(safe-area-inset-top)); }
 .veld .gras-a { fill: var(--veld-1); }
 .veld .gras-b { fill: var(--veld-2); }
-.veld .lijn { fill: none; stroke: rgba(255,255,255,.5); stroke-width: .7; }
-.veld .naam { font-size: 4.4px; font-weight: 650; fill: #fff; text-anchor: middle;
-  paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: .9px; }
-.veld .nr { font-size: 6.2px; font-weight: 800; text-anchor: middle; dominant-baseline: central; fill: #fff; }
-.veld .pion { stroke: rgba(255,255,255,.85); stroke-width: .8; }
-.veld .pos { font-size: 3.4px; fill: rgba(255,255,255,.75); text-anchor: middle; font-weight: 600; }
+.veld .lijn { fill: none; stroke: rgba(255,255,255,.42); stroke-width: .6; }
+.veld .doel { fill: rgba(255,255,255,.7); }
+.veld .raak { fill: transparent; }
+.veld .naam { font-size: 5px; font-weight: 700; fill: #fff; text-anchor: middle;
+  paint-order: stroke; stroke: rgba(3, 32, 17, .6); stroke-width: 1.1px; stroke-linejoin: round; }
+.veld .nr { font-size: 6.6px; font-weight: 800; text-anchor: middle; dominant-baseline: central; fill: #fff; }
+.veld .pion { stroke: #fff; stroke-width: .9; }
+.veld .pos { font-size: 3.5px; fill: rgba(255,255,255,.88); font-weight: 700; }
+.mini-veld .stipje { stroke: #fff; stroke-width: 1.4; }
 
 /* ------------------------------------------------------------------ schema-tabel */
 .schema-wrap { overflow-x: auto; margin: 0 -14px; padding: 0 14px; overscroll-behavior-x: contain;
@@ -250,13 +325,18 @@ table.schema td.sp { text-align: left; font-weight: 600; white-space: nowrap; pa
 table.schema td.tot { text-align: right; font-variant-numeric: tabular-nums; color: var(--zacht);
   font-weight: 650; padding-left: 6px; white-space: nowrap; }
 .cel {
-  display: block; width: 100%; min-height: 40px; border-radius: 9px; border: 0; cursor: pointer;
+  display: block; width: 100%; min-height: 42px; border-radius: 9px; border: 0; cursor: pointer;
   font-weight: 750; font-size: .78rem; color: #fff; letter-spacing: .01em;
 }
 .cel.K { background: var(--rol-K); } .cel.V { background: var(--rol-V); }
 .cel.M { background: var(--rol-M); } .cel.A { background: var(--rol-A); }
 .cel.bank { background: var(--vlak-2); color: var(--bank); border: 1px dashed var(--rand); font-weight: 600; }
 .cel.weg { background: transparent; color: var(--rand); border: 1px dashed var(--rand); }
+.cel.gespeeld { opacity: .62; }
+.kolomkop { width: 100%; min-height: 38px; padding: 2px; border: 0; border-radius: 9px; background: none; color: inherit; font-weight: 700; font-size: .78rem; line-height: 1.15; cursor: pointer; }
+.kolomkop small { display: block; font-weight: 500; opacity: .8; }
+.kolomkop[aria-pressed="true"] { background: var(--accent-zacht); color: var(--accent); }
+.kolomkop.nu::after { content: ''; display: block; width: 6px; height: 6px; margin: 1px auto 0; border-radius: 50%; background: var(--rol-A); }
 .cel.vast { box-shadow: inset 0 0 0 2px var(--tekst); }
 
 /* ------------------------------------------------------------------ wisselkaart */
@@ -281,78 +361,139 @@ table.schema td.tot { text-align: right; font-variant-numeric: tabular-nums; col
 .melding.info { background: var(--vlak-2); color: var(--zacht); }
 .melding.goed { background: var(--accent-zacht); color: var(--accent); }
 
-/* ------------------------------------------------------------------ live */
-.klok-kaart { text-align: center; padding: 18px 14px 14px; }
-.klok { font-size: 3.6rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.035em;
-  line-height: 1; margin: 2px 0 4px; }
-.klok.pauze { color: var(--zacht); }
-.kwartlabel { font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--zacht); }
-.balk { height: 9px; border-radius: 99px; background: var(--vlak-2); overflow: hidden; margin: 12px 0 8px;
-  border: 1px solid var(--rand); }
-.balk > i { display: block; height: 100%; background: var(--accent); transition: width .3s linear; }
-.balk.bijna > i { background: var(--waarschuwing); }
-.balk.nu > i { background: var(--alarm); }
-.tot-wissel { font-size: .88rem; color: var(--zacht); font-weight: 600; }
-.tot-wissel b { color: var(--tekst); font-variant-numeric: tabular-nums; }
+/* ------------------------------------------------------------------ live*/
+.scorebord { margin: -15px -16px 12px; padding: 5px 16px 14px; color: #fff; border-radius: 0 0 24px 24px;
+  background: linear-gradient(var(--kop), var(--bord-2)); box-shadow: var(--schaduw); }
+.bord-kop { display: flex; align-items: center; justify-content: space-between; min-height: 40px; }
+.kwartlabel { font-size: .84rem; font-weight: 650; opacity: .9; }
+.kwartlabel::first-letter { text-transform: uppercase; }
+.bordknop { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-right: -8px; padding: 0 8px; border: 0; background: none;
+  color: inherit; font-weight: 650; font-size: .84rem; opacity: .9; cursor: pointer; }
+.stand { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: end; text-align: center; }
+.kant small { display: block; font-size: .8rem; font-weight: 600; opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kant b { display: block; font-size: clamp(2.5rem, 12.5vw, 3.3rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.klok { font-size: clamp(2.7rem, 14vw, 3.9rem); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.045em;
+  line-height: 1.1; min-width: 4.1ch; cursor: pointer; }
+.klok.pauze { opacity: .72; }
+.stand .knop { width: 100%; min-height: 58px; margin-top: 8px; padding: 0 4px; border: 0; font-weight: 750; border-radius: 15px; font-size: clamp(.84rem, 4vw, 1rem); }
+.scoreknop { background: rgba(255,255,255,.16); color: #fff; }
+.scoreknop:active { background: rgba(255,255,255,.34); }
+.startknop { background: #fff; color: #0c5133; }
+.startknop.loopt { background: rgba(255,255,255,.16); color: #fff; }
+.verloop { display: flex; gap: 5px; margin-top: 14px; }
+.verloop > i { position: relative; flex: 1; height: 7px; border-radius: 9px; background: rgba(255,255,255,.2); }
+.verloop b { display: block; width: 0; height: 100%; border-radius: inherit; background: #6bf0a6; }
+.verloop u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 3px; background: #ffd257; }
+.goals { display: flex; gap: 6px; margin: 10px -16px -4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.goalchip { flex: none; min-height: 36px; padding: 0 11px; border: 0; border-radius: 99px; cursor: pointer;
+  background: rgba(255,255,255,.14); color: #fff; font-size: .8rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.goalchip.zij { background: rgba(0,0,0,.22); }
 
-.scorekaart { padding: 12px 14px 14px; }
-.stand { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 10px; }
-.stand > div { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
-.stand b { font-size: 2.8rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-.stand small { font-size: .74rem; font-weight: 700; color: var(--zacht); text-transform: uppercase; letter-spacing: .06em;
-  max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.stand .streep { font-size: 2rem; color: var(--zacht); font-weight: 700; }
-.scoreknoppen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.scoreknop { min-height: 84px; font-size: 1.25rem; font-weight: 800; border-radius: 16px; }
-.scoreknop.wij { background: var(--accent); border-color: var(--accent); color: #fff; }
-.scoreknop.zij { background: var(--alarm-zacht); border-color: transparent; color: var(--alarm); }
-.goalchip { min-height: 34px; font-size: .82rem; font-variant-numeric: tabular-nums; }
-.goalchip.wij { color: var(--accent); }
-.goalchip.zij { color: var(--alarm); }
+.tot-wissel { margin-bottom: 12px; padding: 0 4px; font-size: .86rem; color: var(--zacht); font-weight: 600; text-align: center; }
+.tot-wissel.groot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 14px; text-align: left;
+  border-radius: var(--r); background: var(--vlak); border: 1px solid var(--rand); color: var(--accent); box-shadow: var(--schaduw); }
+.tot-wissel .label { font-size: .84rem; font-weight: 650; color: var(--zacht); }
+.tot-wissel .tijd { font-size: 1.9rem; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.tot-wissel .wie { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 12px; font-size: 1rem; font-weight: 700; }
+.wie .erin { color: var(--accent); }
+.wie .uit { color: var(--alarm); }
+.wie .plekken { flex-basis: 100%; text-align: right; font-size: .8rem; font-weight: 600; color: var(--zacht); }
+.tot-wissel.bijna { background: var(--waarschuwing-zacht); border-color: transparent; color: var(--waarschuwing); }
+.tot-wissel.bijna .label { color: inherit; }
 
-.alarmkaart { border: 2px solid var(--accent); background: var(--accent-zacht); animation: pulse 1.6s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { border-color: var(--accent); } 50% { border-color: transparent; } }
-@media (prefers-reduced-motion: reduce) { .alarmkaart { animation: none; } .knop:active { transform: none; } }
+.alarmkaart { border: 2px solid var(--rol-A); animation: pulse 1.6s ease-in-out infinite; }
+.alarmkaart h2, .eindkaart h2 { font-size: 1.4rem; text-align: center; }
+.eindkaart { text-align: center; }
+.alarmkaart .beweging { min-height: 46px; margin-top: 6px; padding: 6px 12px; border-radius: var(--r-s); background: var(--vlak-2); font-size: 1.12rem; }
+.alarmkaart .beweging span:last-child { margin-left: auto; font-size: .92rem; }
+.alarmkaart .beweging.uit { background: var(--alarm-zacht); }
+.alarmkaart .beweging.erin { background: var(--accent-zacht); }
+.alarmkaart .knop { margin-top: 12px; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--rol-A) 22%, transparent); } }
+#flits { position: fixed; inset: 0; z-index: 95; pointer-events: none; background: #fff; opacity: 0; animation: flits .5s ease-out 2; }
+@keyframes flits { 25% { opacity: .75; } }
+
+.bankrij { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.bankrij .tussenkop { margin: 0 2px 0 0; }
+.tip { margin: 10px 0 0; }
+
+/* hoe lang iedereen speelt: gespeeld (vol) en gepland (licht) */
+.tijdrij { display: flex; align-items: center; gap: 8px; padding: 4px 0; --staaf: var(--bank); }
+.tijdrij.speelt { --staaf: var(--accent); }
+.tijdrij .wie { width: 76px; flex: none; font-size: .86rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tijdrij .saldo { flex: none; min-width: 52px; text-align: right; }
+.tijdrij .saldo b { color: var(--tekst); }
+.staaf { position: relative; flex: 1; height: 14px; border-radius: 5px; background: var(--vlak-2); overflow: hidden; }
+.staaf i { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--staaf); opacity: .3; }
+.staaf i.vol { opacity: 1; }
+
+.gereedschap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.gereedschap button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 12px 4px 10px; min-height: 76px;
+  border: 1px solid var(--rand); border-radius: 14px; background: var(--vlak); color: var(--tekst); font-size: .78rem; font-weight: 600; line-height: 1.2; cursor: pointer; }
+.gereedschap svg { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* ------------------------------------------------------------------ navigatie */
 .nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   display: flex; justify-content: center; gap: 2px;
-  padding: 6px max(8px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-  background: color-mix(in srgb, var(--vlak) 96%, transparent);
-  backdrop-filter: blur(16px); border-top: 1px solid var(--rand);
+  height: var(--nav);
+  padding: 5px max(6px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  background: var(--vlak); border-top: 1px solid var(--rand);
 }
 .nav button {
-  flex: 1; max-width: 120px; border: 0; background: transparent; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 5px 2px; border-radius: 11px; color: var(--zacht); font-size: .66rem; font-weight: 650;
+  flex: 1; min-width: 0; max-width: 120px; border: 0; background: transparent; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: 0; border-radius: 13px; color: var(--zacht); font-size: .7rem; letter-spacing: -.01em; font-weight: 650;
 }
 .nav button[aria-current="page"] { color: var(--accent); background: var(--accent-zacht); }
-.nav button svg { width: 21px; height: 21px; }
+.nav button svg { width: 23px; height: 23px; }
 .nav button.beheertab[aria-current="page"] { color: var(--rol-M); background: color-mix(in srgb, var(--rol-M) 14%, transparent); }
 .nav .scheiding { flex: none; width: 1px; margin: 8px 3px; background: var(--rand); }
 .nav button .punt { position: absolute; margin: -2px 0 0 18px; width: 7px; height: 7px;
   border-radius: 50%; background: var(--alarm); }
 
-/* ------------------------------------------------------------------ sheet */
-.overlay { position: fixed; inset: 0; z-index: 60; background: rgba(8, 18, 14, .45);
-  display: flex; align-items: flex-end; justify-content: center; }
+/* ------------------------------------------------------------------ sheet*/
+.overlay { position: fixed; inset: 0; z-index: 60; background: rgba(6, 16, 12, .5);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--toetsenbord); animation: verschijn .16s; }
+@keyframes verschijn { from { background: transparent; } }
 .sheet {
-  background: var(--vlak); width: 100%; max-width: 720px; max-height: calc(100dvh - env(safe-area-inset-top) - 24px); overflow-y: auto;
-  border-radius: 20px 20px 0 0; padding: 8px max(16px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
-  box-shadow: 0 -8px 40px rgba(0,0,0,.25); animation: omhoog .22s cubic-bezier(.2,.8,.3,1);
+  background: var(--vlak); width: 100%; max-width: 720px; overflow-y: auto; overscroll-behavior: contain;
+  max-height: calc(100dvh - env(safe-area-inset-top) - 24px - var(--toetsenbord));
+  border-radius: 24px 24px 0 0; box-shadow: 0 -8px 40px rgba(0,0,0,.25);
+  animation: omhoog .2s cubic-bezier(.2,.8,.3,1); transition: transform .18s ease-out;
 }
-@keyframes omhoog { from { transform: translateY(18px); opacity: .5; } }
-.greep { width: 38px; height: 4px; border-radius: 99px; background: var(--rand); margin: 6px auto 12px; }
+@keyframes omhoog { from { transform: translateY(40px); } }
+.sheet-kop { position: sticky; top: 0; z-index: 2; padding: 8px 60px 10px max(16px, env(safe-area-inset-left)); min-height: 56px; background: var(--vlak); touch-action: none; cursor: grab; }
+.sheet-kop h2 { font-size: 1.25rem; }
+.greep { width: 38px; height: 5px; border-radius: 99px; background: var(--rand); margin: 0 auto 10px; transform: translateX(22px); }
+.sheet-sluit { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: var(--vlak-2); color: var(--zacht); cursor: pointer; }
+.sheet-inhoud { padding: 4px max(16px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
 @media (min-width: 640px) {
   .overlay { align-items: center; }
-  .sheet { border-radius: 20px; max-height: 84vh; }
+  .sheet { border-radius: 24px; max-width: 520px; max-height: 84vh; }
+  .greep { visibility: hidden; margin-bottom: 0; }
 }
+
+#toast { position: fixed; left: 50%; bottom: calc(var(--nav) + 12px + var(--toetsenbord)); z-index: 70; display: flex; align-items: center; gap: 4px;
+  width: max-content; max-width: min(92vw, 480px); padding: 0 16px; border-radius: 14px; background: var(--tekst); color: var(--bg);
+  font-size: .92rem; font-weight: 600; box-shadow: 0 8px 30px rgba(0,0,0,.28);
+  opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity .2s, transform .2s, visibility .2s; pointer-events: none; }
+#toast span { padding: 12px 0; }
+#toast.zichtbaar { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+#toast button { min-height: 46px; margin-right: -12px; padding: 0 14px; border: 0; background: none; color: #58dc97; font-weight: 750; cursor: pointer; pointer-events: auto; }
+:root[data-thema="donker"] #toast button { color: #0f7547; }
+@media (prefers-color-scheme: dark) { :root:not([data-thema="licht"]) #toast button { color: #0f7547; } }
+/* staat er een actieknop onderin, dan komt een melding erboven */
+body:has(.actiebalk) #toast { bottom: calc(var(--nav) + 84px + var(--toetsenbord)); }
+body:has(.overlay) #toast { bottom: calc(20px + env(safe-area-inset-bottom) + var(--toetsenbord)); }
 
 /* ------------------------------------------------------------------ overig */
 .mini { font-size: .78rem; color: var(--zacht); }
-.tussenkop { font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
-  color: var(--zacht); margin: 16px 0 7px; }
+.tussenkop { font-size: .86rem; font-weight: 700; color: var(--zacht); margin: 18px 0 8px; }
+.tussenkop.eerste { margin-top: 4px; }
 .strook { display: flex; gap: 10px; align-items: center; justify-content: space-between;
   padding: 11px 0; border-bottom: 1px solid var(--rand); }
 .strook:last-child { border-bottom: 0; }
@@ -372,7 +513,7 @@ table.schema td.tot { text-align: right; font-variant-numeric: tabular-nums; col
 
 /* ------------------------------------------------------------------ printen */
 @media print {
-  .nav, .kop, .knoprij, .niet-printen { display: none !important; }
+  .nav, .kop, .knoprij, .actiebalk, .blokkiezer, .tip, .niet-printen { display: none !important; }
   body { background: #fff; color: #000; }
   #app { max-width: none; padding: 0; }
   .kaart { border: 1px solid #bbb; box-shadow: none; break-inside: avoid; margin-bottom: 8px; }
@@ -380,12 +521,19 @@ table.schema td.tot { text-align: right; font-variant-numeric: tabular-nums; col
 }
 
 /* ---- de lijst wedstrijden */
-.wedstrijdrij { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 14px;
+.wedstrijdrij { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px 10px 10px;
   text-align: left; font: inherit; color: inherit; cursor: pointer; }
-.wedstrijdrij .naam { flex: 1; min-width: 0; font-weight: 600; }
-.wedstrijdrij .naam small { display: block; font-weight: 500; font-size: .76rem; color: var(--zacht); margin-top: 2px; }
-.wedstrijdrij[aria-current="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
-.wedstrijdrij .pijl { color: var(--zacht); font-size: 1.3rem; line-height: 1; }
+.wedstrijdrij:active { background: var(--vlak-2); }
+.wedstrijdrij .naam { flex: 1; min-width: 0; font-weight: 650; font-size: 1.02rem; }
+.wedstrijdrij .naam small { display: block; font-weight: 500; font-size: .82rem; color: var(--zacht); margin-top: 1px; }
+.wedstrijdrij .naam .vlag { margin-top: 5px; }
+.wedstrijdrij[aria-current="true"] { border-color: var(--accent); }
+.wedstrijdrij .pijl { color: var(--zacht); font-size: 1.4rem; line-height: 1; }
+.datumblok { width: 58px; flex: none; padding: 7px 2px; border-radius: 12px; background: var(--vlak-2); text-align: center; line-height: 1.15; }
+.datumblok b { display: block; font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.datumblok small { font-size: .7rem; font-weight: 600; color: var(--zacht); }
+.datumblok.nu { background: var(--accent); color: var(--op-accent); }
+.datumblok.nu small { color: inherit; }
 .vlag.live { background: var(--alarm); color: #fff; border-color: transparent; }
 .terugrij { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 10px; }
 .terugrij .knop { padding-left: 4px; }
@@ -396,32 +544,17 @@ table.schema td.tot { text-align: right; font-variant-numeric: tabular-nums; col
 
 /* ---- slepen om te ruilen (slepen.js) */
 .sleepbaar [data-speler] { touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.sleepbaar [data-speler].vastgehouden { transform: scale(1.06); }
+.sleepbaar :not(g)[data-speler].vastgehouden { transform: scale(1.06); }
+.sleepbaar g.vastgehouden .pion { stroke-width: 2.4; }
 .sleepbaar .veld [data-speler] { cursor: grab; }
 .sleepbal { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none;
-  margin: -46px 0 0 -30px; min-width: 60px; padding: 8px 12px; border-radius: 999px; text-align: center;
-  background: var(--accent); color: #fff; font-weight: 700; font-size: .9rem; box-shadow: var(--schaduw); }
+  margin: -58px 0 0 -34px; min-width: 68px; padding: 10px 14px; border-radius: 999px; text-align: center;
+  background: var(--tekst); color: var(--bg); font-weight: 700; font-size: .95rem; box-shadow: var(--schaduw); }
 .bezig-met-slepen .gesleept { opacity: .35; }
 .chip.sleepdoel { outline: 3px solid var(--accent); outline-offset: 2px; }
 .veld .sleepdoel .pion { stroke: #fff; stroke-width: 2.4; }
 .veld .sleepdoel { filter: drop-shadow(0 0 3px rgba(255,255,255,.9)); }
 
-/* ---- de volgende wissel, groot onder de klok */
-.tot-wissel.groot { margin-top: 4px; padding: 10px 12px 12px; border-radius: 14px;
-  background: var(--accent-zacht); color: var(--accent); }
-.tot-wissel.groot .label { font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.tot-wissel.groot .tijd { font-size: 2.4rem; font-weight: 800; line-height: 1.1; color: inherit;
-  font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-.tot-wissel.groot .wie { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 12px;
-  margin-top: 4px; font-size: .92rem; font-weight: 700; color: var(--tekst); }
-.tot-wissel.groot .wie .erin { color: var(--accent); }
-.tot-wissel.groot .wie .uit { color: var(--alarm); }
-.tot-wissel.groot.bijna { background: color-mix(in srgb, var(--waarschuwing) 16%, transparent); color: var(--waarschuwing); }
-.tot-wissel.groot.nu { background: var(--alarm); color: #fff; }
-.tot-wissel.groot.nu .label { font-size: 1.2rem; }
-.tot-wissel.groot.nu .wie, .tot-wissel.groot.nu .wie span { color: #fff; }
-.tot-wissel.groot .plekken { margin-top: 4px; font-size: .8rem; font-weight: 600; color: var(--zacht); }
-.tot-wissel.groot.nu .plekken { color: #fff; }
 .schema .cel.sleepdoel { outline: 3px solid var(--accent); outline-offset: 1px; }</style>
 </head>
 <body>
@@ -440,16 +573,17 @@ function __mod(naam) {
 __defs["app/main.js"] = function () {
 // De romp: kopbalk, schermkeuze, navigatie en het opstarten.
 
-const { h, icoon, leegmaken, toonSheet, sluitSheet, melding, houdSchermAan, minutenTekst, voornaam } = __mod("app/ui.js");
-const { S, wijzig, abonneer, laadLokaal, plan, klokStand, leesDeelLink, nieuweSpeler, nieuweWedstrijd, bewaarNu, echteWissel } = __mod("app/store.js");
+const { h, icoon, leegmaken, toonSheet, sluitSheet, melding, houdSchermAan, minutenTekst, voornaam, wekGeluid, volgToetsenbord } = __mod("app/ui.js");
+const { S, wijzig, abonneer, laadLokaal, leesDeelLink, nieuweSpeler, nieuweWedstrijd, bewaarNu } = __mod("app/store.js");
 const { getFormation } = __mod("lib/formations.js");
 const { account, herstelAccount, verbind, wek, duwBijAfsluiten } = __mod("app/samenwerken.js");
-const { kopbalk } = __mod("app/kop.js");
+const { kopbalk, verversPil } = __mod("app/kop.js");
 const { schermTeam } = __mod("app/scherm-team.js");
 const { schermOpzet } = __mod("app/scherm-opzet.js");
 const { schermSchema } = __mod("app/scherm-schema.js");
-const { schermLive, tikLive, actiefBlokIndex } = __mod("app/scherm-live.js");
-const { schermArchief } = __mod("app/scherm-archief.js");
+const { schermLive, tikLive } = __mod("app/scherm-live.js");
+const { bewaakKlok, klokKort } = __mod("app/klok.js");
+const { schermArchief, schermInstellingen } = __mod("app/scherm-archief.js");
 const { schermVerbinden, schermInloggen, schermInrichten, schermSessieVerlopen, schermGeenTeam } = __mod("app/scherm-inloggen.js");
 const { schermBeheer, vergeetBeheer } = __mod("app/scherm-beheer.js");
 
@@ -466,6 +600,7 @@ const BEHEER = { id: 'beheer', naam: 'Club', ico: 'club' };
 
 let wortel = null;
 let wasBinnen = false;
+let vorigScherm = null;
 
 /** Mag je het team zien? Niet zolang je moet inloggen, of na een verlopen sessie. */
 const binnen = () => !account.sessieVerlopen && !['verbinden', 'inloggen', 'inrichten'].includes(account.modus);
@@ -478,21 +613,15 @@ function ganaar(scherm) {
     if (scherm === 'opzet' && !s.wedstrijd) s.ui.lijst = true;
     s.ui.scherm = scherm;
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function wisselStaatOpen() {
-  const w = S.wedstrijd;
-  if (!w || !w.blokken || w.status !== 'bezig') return false;
-  const p = plan();
-  const i = actiefBlokIndex(p.blokken);
-  return klokStand() >= p.blokken[i].totSec && echteWissel(p.wissels[i]);
+  window.scrollTo(0, 0); // meteen: soepel scrollen botst met het nieuwe scherm
 }
 
 function render() {
   const thema = S.instellingen.thema || 'auto';
   document.documentElement.dataset.thema = thema === 'auto' ? '' : thema;
 
+  // Wat je opzij had gescrold (het raster, de opstellingen) blijft zo staan.
+  const opzij = [...wortel.querySelectorAll('[data-scroll]')].map((el) => [el.dataset.scroll, el.scrollLeft]);
   leegmaken(wortel);
 
   // Nog niet (of niet meer) binnen: een scherm zonder kopbalk en navigatie.
@@ -514,17 +643,28 @@ function render() {
   const beheerder = account.modus === 'team' && !!account.gebruiker?.beheerder;
   if (scherm === 'beheer' && !beheerder) scherm = 'team';
 
-  for (const deel of kopbalk(scherm)) wortel.appendChild(deel);
+  for (const deel of kopbalk(scherm, ganaar)) wortel.appendChild(deel);
 
   const inhoud =
     scherm === 'beheer' ? schermBeheer(ganaar)
     : zonderTeam ? schermGeenTeam()
-    : scherm === 'team' ? schermTeam()
+    : scherm === 'team' ? schermTeam(ganaar)
     : scherm === 'opzet' ? schermOpzet(ganaar)
     : scherm === 'schema' ? schermSchema(ganaar)
-    : scherm === 'live' ? schermLive(ganaar, render)
+    : scherm === 'live' ? schermLive(ganaar)
+    : scherm === 'instellingen' ? schermInstellingen()
     : schermArchief();
+  inhoud.classList.add('scherm');
+  if (scherm !== vorigScherm) inhoud.classList.add('nieuw');
   wortel.appendChild(inhoud);
+  if (scherm === vorigScherm) {
+    for (const [naam, links] of opzij) {
+      const el = links && wortel.querySelector(`[data-scroll="${naam}"]`);
+      if (el) el.scrollLeft = links;
+    }
+  }
+  vorigScherm = scherm;
+  document.documentElement.dataset.scherm = scherm;
 
   // Zonder team valt er als trainer niets te doen; een beheerder kan wel naar de club.
   const tabs = [...(zonderTeam ? [] : SCHERMEN), ...(beheerder ? [BEHEER] : [])];
@@ -534,7 +674,7 @@ function render() {
     return;
   }
 
-  const open = !zonderTeam && wisselStaatOpen();
+  const open = !zonderTeam && !!klokKort()?.wissel;
   const nav = h('nav', { class: 'nav niet-printen', 'aria-label': 'Hoofdnavigatie' });
   for (const s of tabs) {
     if (s === BEHEER && tabs.length > 1) nav.appendChild(h('i', { class: 'scheiding', 'aria-hidden': 'true' }));
@@ -632,8 +772,17 @@ async function start() {
   wortel = document.getElementById('app');
   laadLokaal();
   herstelAccount(); // wie eerder inlogde, ziet meteen zijn team - ook zonder bereik
+  // iOS gooit een app in de achtergrond zomaar weg. Kom je terug terwijl de
+  // wedstrijd loopt, dan wil je de klok zien, niet je spelerslijst.
+  if (S.wedstrijd?.status === 'bezig') S.ui.scherm = 'live';
   abonneer(render);
   render();
+  volgToetsenbord();
+  try { history.scrollRestoration = 'manual'; } catch (e) { /* oude browser */ }
+  // Een lege luisteraar: zonder doet iOS niets met :active, en voelt een knop dood.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+  document.addEventListener('click', () => { if (S.instellingen.geluid && S.wedstrijd?.status === 'bezig') wekGeluid(); }, { capture: true });
+  bewaarOffline();
 
   // Eerst weten of er een server is: een gedeeld schema overnemen kan pas
   // als duidelijk is in welk team het terechtkomt.
@@ -641,7 +790,13 @@ async function start() {
   else verbind();
   await verwerkDeelLink();
 
-  setInterval(() => { if (S.ui.scherm === 'live' && S.wedstrijd && binnen()) tikLive(); }, 250);
+  const tik = () => {
+    if (!S.wedstrijd || !binnen()) return;
+    bewaakKlok(ganaar);
+    if (S.ui.scherm === 'live') tikLive();
+    verversPil();
+  };
+  setInterval(tik, 250);
 
   // Terugkomen uit de achtergrond: de klok loopt door op wandkloktijd, dus
   // even bijwerken zodat het scherm meteen weer klopt. En wat de anderen
@@ -651,7 +806,7 @@ async function start() {
     if (!document.hidden) {
       wek();
       if (!binnen()) return;
-      tikLive();
+      tik();
       houdSchermAan(S.instellingen.schermAan && S.ui.scherm === 'live' && !!S.wedstrijd?.klok?.loopt);
     }
   });
@@ -660,6 +815,19 @@ async function start() {
   window.addEventListener('beforeunload', (e) => {
     if (S.wedstrijd?.klok?.loopt) { bewaarNu(); e.preventDefault(); e.returnValue = ''; }
   });
+}
+
+/**
+ * Staat de app op een server, dan bewaart de browser een kopie, zodat hij ook
+ * zonder bereik start. Als los bestand is dat niet nodig (en kan het niet).
+ */
+async function bewaarOffline() {
+  if (!/^https?:$/.test(location.protocol) || !('serviceWorker' in navigator)) return;
+  try {
+    // Alleen waar sw.js echt naast de app staat (de server van de club).
+    await navigator.serviceWorker.register('sw.js');
+    document.querySelector('link[rel=manifest]')?.setAttribute('href', 'manifest.json');
+  } catch (e) { /* geen sw.js of geen https: dan werkt alles als voorheen */ }
 }
 
 return { ganaar, render, start };
@@ -749,6 +917,16 @@ const PADEN = {
   plus: 'M12 5v14M5 12h14',
   deel: 'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3m0 0L8 7m4-4 4 4',
   vernieuw: 'M20 11a8 8 0 1 0-.6 3M20 5v6h-6',
+  start: 'M8 5.5v13a.6.6 0 0 0 .92.5l10-6.5a.6.6 0 0 0 0-1l-10-6.5A.6.6 0 0 0 8 5.5Z',
+  pauze: 'M8.5 5.5v13M15.5 5.5v13',
+  bal: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5.2-3.6 2.6 1.4 4.2h4.4l1.4-4.2L12 8.2ZM12 3v5.2M20.6 9.3l-5 1.5M17.3 19.3 14.2 15M6.7 19.3 9.8 15M3.4 9.3l5 1.5',
+  medisch: 'M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4Z',
+  erbij: 'M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm9-3v6m-3-3h6',
+  print: 'M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-2M7 14h10v6H7v-6Z',
+  klok: 'M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4l2.5 1.5M9.5 2.5h5',
+  vink: 'M5 12.5l4.5 4.5L19 7.5',
+  sluit: 'M6 6l12 12M18 6 6 18',
+  ruil: 'M7 4 3.5 7.5 7 11M4 7.5h12M17 13l3.5 3.5L17 20M20 16.5H8',
   fluit: 'M12 3v4m0 0a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm-2.5 7h5',
 };
 function icoon(naam, grootte = 21) {
@@ -759,6 +937,35 @@ function icoon(naam, grootte = 21) {
 
 // ------------------------------------------------------------------ sheets
 let openSheet = null;
+
+// De terugknop (Android) en de terugveeg (iOS) sluiten een open sheet, in
+// plaats van de app te verlaten. Daarvoor krijgt een open sheet een eigen stap
+// in de geschiedenis. Vaak volgt op het sluiten meteen een nieuwe sheet; dan
+// blijft die stap staan, vandaar het korte wachten.
+let terugOnderweg = false;
+const inSheetStap = () => !!(history.state && history.state.sheet);
+function stapErbij() {
+  try { if (!inSheetStap() && !terugOnderweg) history.pushState({ sheet: true }, ''); } catch (e) { /* dan zonder */ }
+}
+function stapEraf() {
+  setTimeout(() => {
+    if (openSheet || terugOnderweg || !inSheetStap()) return;
+    terugOnderweg = true;
+    history.back();
+  }, 60);
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => {
+    if (terugOnderweg) {
+      terugOnderweg = false;
+      if (openSheet) stapErbij(); // intussen ging er alweer een open
+      return;
+    }
+    if (openSheet && !inSheetStap()) sluitSheet();
+  });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') sluitSheet(); });
+}
+
 function sluitSheet() {
   if (openSheet) {
     // Laat geen invoerveld gefocust achter: iOS Safari biedt dan na het
@@ -766,23 +973,72 @@ function sluitSheet() {
     const actief = document.activeElement;
     if (actief && openSheet.contains(actief) && typeof actief.blur === 'function') actief.blur();
     openSheet.remove(); openSheet = null; document.body.style.overflow = '';
+    stapEraf();
   }
 }
-function toonSheet(titel, bouwInhoud, { breed = false } = {}) {
+function toonSheet(titel, bouwInhoud) {
   sluitSheet();
   const paneel = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': titel });
   const overlay = h('div', { class: 'overlay', onclick: (e) => { if (e.target === overlay) sluitSheet(); } }, paneel);
-  paneel.appendChild(h('div', { class: 'greep' }));
-  if (titel) paneel.appendChild(h('h2', { style: { marginBottom: '12px' } }, titel));
-  const inhoud = h('div', {});
+  const kop = h('div', { class: 'sheet-kop' },
+    h('div', { class: 'greep' }),
+    titel ? h('h2', {}, titel) : null,
+    h('button', { class: 'sheet-sluit', type: 'button', 'aria-label': 'Venster dicht', onclick: () => sluitSheet() }, icoon('sluit', 18)));
+  paneel.appendChild(kop);
+  const inhoud = h('div', { class: 'sheet-inhoud' });
   paneel.appendChild(inhoud);
   bouwInhoud(inhoud, sluitSheet);
+  veegDicht(kop, paneel);
   document.body.appendChild(overlay);
   document.body.style.overflow = 'hidden';
   openSheet = overlay;
-  const eerste = paneel.querySelector('input, button, select, textarea');
+  stapErbij();
+  const eerste = inhoud.querySelector('input, button, select, textarea');
   if (eerste && !('ontouchstart' in window)) setTimeout(() => eerste.focus(), 30);
   return sluitSheet;
+}
+
+/** Aan de greep of de titel naar beneden vegen sluit de sheet. */
+function veegDicht(kop, paneel) {
+  kop.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    const begin = { y: e.clientY, t: performance.now() };
+    let dy = 0;
+    try { kop.setPointerCapture(e.pointerId); } catch (err) { /* dan zonder */ }
+    paneel.style.transition = 'none';
+    const beweeg = (ev) => {
+      dy = Math.max(0, ev.clientY - begin.y);
+      paneel.style.transform = `translateY(${dy}px)`;
+    };
+    const klaar = (ev) => {
+      kop.removeEventListener('pointermove', beweeg);
+      kop.removeEventListener('pointerup', klaar);
+      kop.removeEventListener('pointercancel', klaar);
+      const snel = dy / Math.max(1, performance.now() - begin.t) > 0.6;
+      if (ev.type === 'pointerup' && (dy > 110 || (snel && dy > 30))) { sluitSheet(); return; }
+      paneel.style.transition = '';
+      paneel.style.transform = '';
+    };
+    kop.addEventListener('pointermove', beweeg);
+    kop.addEventListener('pointerup', klaar);
+    kop.addEventListener('pointercancel', klaar);
+  });
+}
+
+/**
+ * Het toetsenbord schuift op een telefoon over de pagina heen. Een sheet staat
+ * onderaan en zou eronder verdwijnen; `--toetsenbord` tilt hem erboven.
+ */
+function volgToetsenbord() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const meet = () => {
+    // Ingezoomd zegt de hoogte niets over het toetsenbord.
+    const hoog = vv.scale > 1.05 ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty('--toetsenbord', `${hoog > 80 ? Math.round(hoog) : 0}px`);
+  };
+  vv.addEventListener('resize', meet);
+  vv.addEventListener('scroll', meet);
 }
 
 function bevestig(titel, tekst, opBevestigd, { knop = 'Ja, doen', gevaar = false } = {}) {
@@ -796,45 +1052,72 @@ function bevestig(titel, tekst, opBevestigd, { knop = 'Ja, doen', gevaar = false
 
 // ------------------------------------------------------------------ melding
 let toastTimer = null;
-function melding(tekst) {
+/** Kort bericht onderin. `actie`: { tekst, fn }, een knop erbij (bv. Herstel). */
+function melding(tekst, { actie = null } = {}) {
   let el = document.getElementById('toast');
   if (!el) {
-    el = h('div', { id: 'toast', style: {
-      position: 'fixed', left: '50%', bottom: 'calc(86px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)', zIndex: '70',
-      background: 'var(--tekst)', color: 'var(--bg)', padding: '11px 18px', borderRadius: '11px',
-      fontSize: '.88rem', fontWeight: '600', boxShadow: 'var(--schaduw)', maxWidth: '86vw', textAlign: 'center',
-      pointerEvents: 'none', // anders blijft de onzichtbare balk tikken opvangen
-    } });
+    el = h('div', { id: 'toast', class: 'niet-printen', role: 'status', 'aria-live': 'polite' });
     document.body.appendChild(el);
   }
-  el.textContent = tekst;
-  el.style.transition = '';
-  el.style.opacity = '1';
+  const weg = () => { clearTimeout(toastTimer); el.classList.remove('zichtbaar'); };
+  el.replaceChildren(h('span', {}, tekst),
+    ...(actie ? [h('button', { type: 'button', onclick: () => { weg(); actie.fn(); } }, actie.tekst)] : []));
+  el.classList.add('zichtbaar');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.style.transition = 'opacity .4s'; el.style.opacity = '0'; }, 2600);
+  toastTimer = setTimeout(weg, actie ? 5000 : 2600);
 }
 
 // ------------------------------------------------------------------ signalen
 let audioCtx = null;
-function piep({ aantal = 2, hoog = 880 } = {}) {
+/**
+ * iOS (en Chrome) laten pas geluid toe na een aanraking, en een wisselsignaal
+ * komt van een klok, niet van een vinger. Daarom bij een tik alvast
+ * klaarzetten; na een telefoontje of vergrendelen zet een volgende tik het weer aan.
+ */
+function wekGeluid() {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state !== 'running') audioCtx.resume()?.catch?.(() => {});
+  } catch (e) { /* geluid is een extraatje, geen voorwaarde */ }
+}
+function piep({ aantal = 2, hoog = 880 } = {}) {
+  try {
+    wekGeluid();
     for (let i = 0; i < aantal; i++) {
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       const t = audioCtx.currentTime + i * 0.26;
-      o.frequency.value = hoog; o.type = 'sine';
+      o.frequency.value = hoog; o.type = 'triangle';
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.32, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
       o.connect(g); g.connect(audioCtx.destination);
       o.start(t); o.stop(t + 0.22);
     }
   } catch (e) { /* geluid is een extraatje, geen voorwaarde */ }
 }
+const kanTrillen = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 function tril(patroon = [120, 60, 120]) {
-  try { if (navigator.vibrate) navigator.vibrate(patroon); } catch (e) { /* niet overal beschikbaar */ }
+  try { if (kanTrillen) navigator.vibrate(patroon); } catch (e) { /* niet overal beschikbaar */ }
+}
+/** Een iPhone kan niet trillen vanuit de browser: het scherm licht daarom ook even op. */
+function flits() {
+  document.getElementById('flits')?.remove();
+  const el = h('div', { id: 'flits', 'aria-hidden': 'true', onanimationend: () => el.remove() });
+  document.body.appendChild(el);
+}
+
+/**
+ * Een kaart die open en dicht kan. Het scherm wordt bij elke wijziging opnieuw
+ * opgebouwd; `sleutel` onthoudt of hij open stond.
+ */
+const vouwStand = new Map();
+function vouwkaart(sleutel, kop, { open = false, klasse = '' } = {}, ...inhoud) {
+  if (!vouwStand.has(sleutel)) vouwStand.set(sleutel, open);
+  const el = h('details', { class: `kaart vouw ${klasse}`, open: vouwStand.get(sleutel) },
+    h('summary', {}, kop), h('div', { class: 'vouw-inhoud' }, ...inhoud));
+  el.addEventListener('toggle', () => vouwStand.set(sleutel, el.open));
+  return el;
 }
 
 // -------------------------------------------------------- scherm aan houden
@@ -867,7 +1150,7 @@ async function kopieer(tekst) {
   }
 }
 
-return { h, svgEl, initialen, teamInitialen, icoon, sluitSheet, toonSheet, bevestig, melding, piep, tril, houdSchermAan, downloadBestand, kopieer, leegmaken, mmss, minuten, minutenTekst, saldoTekst, voornaam, datumTekst };
+return { h, svgEl, initialen, teamInitialen, icoon, sluitSheet, toonSheet, volgToetsenbord, bevestig, melding, wekGeluid, piep, tril, flits, vouwkaart, houdSchermAan, downloadBestand, kopieer, leegmaken, mmss, minuten, minutenTekst, saldoTekst, voornaam, datumTekst, kanTrillen };
 };
 __defs["app/store.js"] = function () {
 // Toestand, opslag en tijd.
@@ -877,7 +1160,7 @@ __defs["app/store.js"] = function () {
 // teamgegevens van de server; dan neemt samenwerken.js het bewaren van het
 // team over, en houdt deze module alleen bij wat er in het geheugen staat.
 
-const { planWedstrijd, herplan, wisselUitgevoerd, maakBlokken, totaleSpeeltijd, ruilNu, ruilInBlok, herverdeelEerlijk } = __mod("lib/schedule.js");
+const { planWedstrijd, herplan, wisselUitgevoerd, maakBlokken, totaleSpeeltijd, ruilNu, ruilInBlok, herverdeelEerlijk, statistieken, metCorrectie, kapAf } = __mod("lib/schedule.js");
 const { FORMATIONS, getFormation, formationsForSize } = __mod("lib/formations.js");
 const { voegSamen } = __mod("lib/samenvoegen.js");
 
@@ -888,7 +1171,11 @@ function uid(pre = 'x') {
   return `${pre}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 }
 
-const vandaag = () => new Date().toISOString().slice(0, 10);
+/** Vandaag op de kalender hier. Niet in UTC: dan is het na middernacht nog gisteren. */
+const vandaag = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
 
 function nieuweSpeler(naam = '') {
   return { id: uid('s'), naam, nummer: '', keeper: false, posities: [], sterkte: 3, saldoSec: 0, actief: true };
@@ -1137,6 +1424,14 @@ const momenten = [];
 // vorige draai je die niet meer terug vanuit de nieuwe.
 const actueel = (m) => m.wedstrijdId === (S.wedstrijd?.id ?? null);
 function kanTerug() { return momenten.length > 0 && actueel(momenten[momenten.length - 1]); }
+/**
+ * Een knop bij een melding die precies deze stap terugdraait, en niets anders:
+ * gebeurde er daarna nog iets, dan doet hij niets.
+ */
+function herstelStap() {
+  const m = momenten[momenten.length - 1];
+  return () => momenten[momenten.length - 1] === m && kanTerug() && draaiTerug();
+}
 function draaiTerug() {
   const m = momenten.pop();
   if (!m) return false;
@@ -1346,6 +1641,15 @@ function schrapGoal(id) {
   }, { terugdraaibaar: true });
 }
 
+/** Hoeveel een speler tot `t` echt in het veld stond, inclusief wat je zelf corrigeerde. */
+function gespeeldTot(p, spelerId, t, w = S.wedstrijd) {
+  let sec = ((w && w.correctie) || {})[spelerId] || 0;
+  for (const b of p.blokken) {
+    if (Object.values(b.opstelling).includes(spelerId)) sec += Math.max(0, Math.min(t, b.totSec) - b.vanSec);
+  }
+  return Math.max(0, sec);
+}
+
 // --------------------------------------------------------------------- klok
 function klokStand(w = S.wedstrijd) {
   if (!w) return 0;
@@ -1391,23 +1695,35 @@ function periodeGrens(w, t = klokStand(w)) {
 }
 
 // ---------------------------------------------------------------- archiveren
-/** Sluit de wedstrijd af en verwerk de speeltijd in het seizoenssaldo. */
+/**
+ * Tot waar er gespeeld is, voor het archief. Wie de klok nooit heeft
+ * gestart, volgde het schema op papier: dan telt de hele wedstrijd.
+ */
+function speelduur(w = S.wedstrijd) {
+  return Math.round(klokStand(w)) || totaleSpeeltijd(w);
+}
+
+/** Sluit de wedstrijd af en verwerk de gespeelde tijd in het seizoenssaldo. */
 function rondAf() {
   wijzig((s) => {
     const w = s.wedstrijd;
     if (!w) return;
-    const p = planWedstrijd(w, wedstrijdSpelers(w));
+    const spelers = wedstrijdSpelers(w);
+    const duur = speelduur(w);
+    // Eerder gestopt? Dan tellen de minuten die nog gepland stonden niet mee.
+    const blokken = kapAf(planWedstrijd(w, spelers).blokken, duur);
+    const gespeeld = metCorrectie(statistieken(blokken, spelers.filter((q) => w.selectie.includes(q.id)), getFormation(w.formationId)), w.correctie);
     const gasten = new Set((w.gasten || []).map((g) => g.id));
-    const gemiddeld = p.statistieken.reduce((a, x) => a + x.speelSec, 0) / (p.statistieken.length || 1);
-    for (const st of p.statistieken) {
+    const gemiddeld = gespeeld.reduce((a, x) => a + x.speelSec, 0) / (gespeeld.length || 1);
+    for (const st of gespeeld) {
       const speler = s.team.spelers.find((q) => q.id === st.spelerId);
       if (speler) speler.saldoSec = Math.round((speler.saldoSec || 0) + (st.speelSec - gemiddeld));
     }
     s.archief.unshift({
       id: w.id, datum: w.datum, tegenstander: w.tegenstander, thuis: w.thuis,
       formationId: w.formationId, periodes: w.periodes, periodeMin: w.periodeMin,
-      statistieken: p.statistieken.map((st) => (gasten.has(st.spelerId) ? { ...st, gast: true } : st)),
-      blokken: w.blokken, selectie: w.selectie,
+      statistieken: gespeeld.map((st) => (gasten.has(st.spelerId) ? { ...st, gast: true } : st)),
+      blokken, selectie: w.selectie, duurSec: duur,
       doelpunten: w.doelpunten || [],
     });
     s.archief = s.archief.slice(0, 60);
@@ -1468,7 +1784,7 @@ function vanBase64Url(t) {
 
 
 
-return { uid, nieuweSpeler, nieuweGast, wedstrijdSpelers, nieuweWedstrijd, openWedstrijd, metWedstrijden, abonneer, stempel, zetKlokVerschil, klokVerschil, herteken, wijzig, teamDeel, laadTeamDeel, kanTerug, draaiTerug, gebruikTeamOpslag, lokaleGegevens, metServer, bewaarNu, exporteer, neemOver, laadLokaal, plan, leginSchema, genereer, herplanNu, ruilLive, ruilBlok, herverdeel, zetCorrectie, bewusteAfwijkingen, bevestigWissel, zonderWissels, noteerGoal, schrapGoal, klokStand, klokStart, klokPauze, klokAutoPauze, klokZet, periodeGrens, rondAf, deelLink, leesDeelLink, SLEUTEL, VERSIE, spelerMetId, S, wanneer, nu, echteWissel, FORMATIONS, getFormation, formationsForSize, totaleSpeeltijd };
+return { uid, nieuweSpeler, nieuweGast, wedstrijdSpelers, nieuweWedstrijd, openWedstrijd, metWedstrijden, abonneer, stempel, zetKlokVerschil, klokVerschil, herteken, wijzig, teamDeel, laadTeamDeel, kanTerug, herstelStap, draaiTerug, gebruikTeamOpslag, lokaleGegevens, metServer, bewaarNu, exporteer, neemOver, laadLokaal, plan, leginSchema, genereer, herplanNu, ruilLive, ruilBlok, herverdeel, zetCorrectie, bewusteAfwijkingen, bevestigWissel, zonderWissels, noteerGoal, schrapGoal, gespeeldTot, klokStand, klokStart, klokPauze, klokAutoPauze, klokZet, periodeGrens, speelduur, rondAf, deelLink, leesDeelLink, SLEUTEL, VERSIE, vandaag, spelerMetId, S, wanneer, nu, echteWissel, FORMATIONS, getFormation, formationsForSize, totaleSpeeltijd };
 };
 __defs["lib/schedule.js"] = function () {
 // De wisselschema-motor.
@@ -2054,6 +2370,11 @@ function metCorrectie(stats, correctie) {
     .sort((a, b) => b.speelSec - a.speelSec);
 }
 
+/** Alleen wat tot `tSec` gespeeld is: latere blokken vallen weg, het lopende blok stopt daar. */
+const kapAf = (blokken, tSec) => blokken
+  .filter((b) => b.vanSec < tSec)
+  .map((b) => (b.totSec > tSec ? { ...b, totSec: tSec } : b));
+
 function statistieken(blokken, spelers, formatie) {
   const keeperSlots = new Set(formatie.slots.filter((s) => s.role === 'K').map((s) => s.id));
   const totaal = blokken.reduce((s, b) => s + (b.totSec - b.vanSec), 0);
@@ -2112,7 +2433,7 @@ function wisselLijst(blokken, spelers, formatie) {
 function maakWaarschuwingen({ match, blokken, spelers, formatie, stats, capaciteit, zonderKeeper }) {
   const bewust = match.bewust || {};
   const w = [];
-  const kwart = (b) => `kwart ${b.periode + 1}`;
+  const kwart = (b) => `periode ${b.periode + 1}`;
 
   for (const i of zonderKeeper) {
     w.push({ ernst: 'hoog', tekst: `Geen echte keeper beschikbaar in ${kwart(blokken[i])} - er staat nu een veldspeler op doel.` });
@@ -2323,7 +2644,7 @@ function blokOp(blokken, tSec) {
   return blokken.length - 1;
 }
 
-return { mulberry32, blokId, venster, beschikbaarIn, totaleSpeeltijd, maakBlokken, splitsOp, vergrendelTot, verlegGrens, planWedstrijd, metCorrectie, statistieken, wisselLijst, herplan, ruilInBlok, ruilNu, herverdeelEerlijk, wisselUitgevoerd, blokOp, STANDAARD_OPTIES };
+return { mulberry32, blokId, venster, beschikbaarIn, totaleSpeeltijd, maakBlokken, splitsOp, vergrendelTot, verlegGrens, planWedstrijd, metCorrectie, statistieken, wisselLijst, herplan, ruilInBlok, ruilNu, herverdeelEerlijk, wisselUitgevoerd, blokOp, STANDAARD_OPTIES, kapAf };
 };
 __defs["lib/hungarian.js"] = function () {
 // Hongaars algoritme (Kuhn-Munkres, O(n^3) variant met potentialen).
@@ -3389,10 +3710,11 @@ __defs["app/kop.js"] = function () {
 // wie er verder meekijkt, en een stip die zegt of alles verstuurd is - dat
 // wil je weten voordat je na de wedstrijd je telefoon wegstopt.
 
-const { h, toonSheet, bevestig, melding, initialen, teamInitialen, datumTekst } = __mod("app/ui.js");
+const { h, icoon, toonSheet, bevestig, melding, initialen, teamInitialen, datumTekst } = __mod("app/ui.js");
 const { S, herteken } = __mod("app/store.js");
 const { account, kiesTeam, uitloggen, vernieuwIk, wijzigWachtwoord } = __mod("app/samenwerken.js");
 const { getFormation } = __mod("lib/formations.js");
+const { klokKort } = __mod("app/klok.js");
 
 const hostVan = (adres) => { try { return new URL(adres).host; } catch (e) { return adres || ''; } };
 
@@ -3415,13 +3737,35 @@ function verbindingsStaat() {
   return { klasse: 'uit', tekst: 'Verbinden…' };
 }
 
-function kopbalk(scherm) {
+/** Loopt er een wedstrijd, dan zie je op elk scherm hoe laat het is. Eén tik en je bent er. */
+function klokPil(ganaar) {
+  const stand = klokKort();
+  if (!stand) return null;
+  const pil = h('button', { class: 'klokpil', id: 'klokpil', onclick: () => ganaar('live') });
+  vulPil(pil, stand);
+  return pil;
+}
+function vulPil(pil, { tijd, loopt, wissel }) {
+  const tekst = wissel ? 'Wissel!' : tijd;
+  if (pil.textContent !== tekst) pil.replaceChildren(h('i', {}), tekst);
+  pil.className = `klokpil${wissel ? ' wissel' : loopt ? ' loopt' : ''}`;
+  pil.setAttribute('aria-label', wissel ? 'Er moet gewisseld worden. Naar de wedstrijd' : `Klok ${tijd}. Naar de wedstrijd`);
+}
+function verversPil() {
+  const pil = document.getElementById('klokpil');
+  const stand = pil && klokKort();
+  if (stand) vulPil(pil, stand);
+}
+
+function kopbalk(scherm, ganaar) {
   const beheer = scherm === 'beheer';
-  const kop = h('header', { class: `kop${beheer ? ' beheerkop' : ''}` }, h('div', { class: 'merk', 'aria-hidden': 'true' }, 'W'));
+  const kop = h('header', { class: `kop${beheer ? ' beheerkop' : ''}` }, h('div', { class: 'merk', 'aria-hidden': 'true' }, h('i', {})));
   const titel = [h('strong', {}, S.team.naam), h('small', {}, ondertitel())];
 
   if (account.modus !== 'team') {
-    kop.appendChild(h('div', { class: 'titel' }, ...titel));
+    kop.append(...[h('div', { class: 'titel' }, ...titel), klokPil(ganaar),
+      h('button', { class: 'accountknop', 'aria-label': 'Instellingen', 'aria-current': scherm === 'instellingen' ? 'page' : null,
+        onclick: () => ganaar('instellingen') }, icoon('tandwiel', 19))].filter(Boolean));
     return [kop];
   }
 
@@ -3433,6 +3777,9 @@ function kopbalk(scherm) {
       onclick: () => teamSheet() }, ...titel)
     : h('div', { class: 'titel' }, ...titel));
 
+  const pil = beheer || !account.teamId ? null : klokPil(ganaar);
+  if (pil) kop.appendChild(pil);
+
   if (account.aanwezig.length && !beheer) {
     const namen = account.aanwezig.map((a) => a.naam);
     kop.appendChild(h('div', { class: 'aanwezig', title: `Kijkt nu mee: ${namen.join(', ')}`,
@@ -3442,7 +3789,7 @@ function kopbalk(scherm) {
 
   const staat = verbindingsStaat();
   kop.appendChild(h('button', { class: 'accountknop', 'aria-label': `${account.gebruiker?.naam || 'Account'}. ${staat.tekst}`,
-    title: staat.tekst, onclick: () => accountSheet() },
+    title: staat.tekst, onclick: () => accountSheet(ganaar) },
     initialen(account.gebruiker?.naam), h('i', { class: `stip ${staat.klasse}` })));
 
   const uit = [kop];
@@ -3463,7 +3810,6 @@ function teamSheet() {
       const open = t.id === account.teamId;
       const leden = (t.leden || []).map((l) => l.naam).join(', ');
       return h('button', { class: 'spelerrij', 'aria-current': open ? 'true' : null,
-        style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
         onclick: () => { sluit(); if (!open) { kiesTeam(t.id); melding(`${t.naam} geopend`); } } },
         h('div', { class: 'bal' }, teamInitialen(t.naam)),
         h('div', { class: 'naam' }, t.naam, h('small', {}, leden || 'nog geen trainers')),
@@ -3483,7 +3829,7 @@ function teamSheet() {
 }
 
 // ----------------------------------------------------------------- account
-function accountSheet() {
+function accountSheet(ganaar) {
   const g = account.gebruiker || {};
   toonSheet(g.naam || 'Account', (c, sluit) => {
     c.appendChild(h('p', { class: 'uitleg' }, `Ingelogd als ${g.gebruikersnaam} op ${hostVan(account.server)}.`));
@@ -3503,6 +3849,7 @@ function accountSheet() {
         h('div', { class: 'kop2' }, 'Kijkt nu mee', h('small', {}, account.aanwezig.map((a) => a.naam).join(', ')))));
     }
     c.appendChild(h('div', { class: 'knoprij', style: { marginTop: '14px', flexDirection: 'column' } },
+      account.teamId ? h('button', { class: 'knop', onclick: () => { sluit(); ganaar('instellingen'); } }, 'Instellingen') : null,
       h('button', { class: 'knop', onclick: () => { sluit(); wachtwoordSheet(); } }, 'Wachtwoord wijzigen'),
       h('button', { class: 'knop gevaar', onclick: () => {
         sluit();
@@ -3566,52 +3913,139 @@ function wachtwoordSheet() {
   });
 }
 
-return { verbindingsStaat, kopbalk };
+return { verbindingsStaat, verversPil, kopbalk };
+};
+__defs["app/klok.js"] = function () {
+// De klok bewaken, los van het scherm waar je staat: ook wie halverwege het
+// schema bekijkt, moet horen dat er gewisseld wordt.
+
+const { piep, tril, flits, melding, mmss } = __mod("app/ui.js");
+const { S, plan, klokStand, klokAutoPauze, periodeGrens, bevestigWissel, echteWissel } = __mod("app/store.js");
+const { totaleSpeeltijd } = __mod("lib/schedule.js");
+
+const gemeld = new Set();
+
+/** Het blok dat nu gespeeld wordt: het eerste dat nog niet is afgetekend. */
+function actiefBlokIndex(blokken) {
+  const i = blokken.findIndex((b) => !b.vast);
+  return i < 0 ? blokken.length - 1 : i;
+}
+
+function sein() {
+  if (S.instellingen.geluid) piep({ aantal: 3 });
+  if (S.instellingen.trillen) tril([180, 90, 180, 90, 260]);
+  flits();
+}
+
+/**
+ * Bewaakt de wedstrijd, op welk tabblad je ook staat: stopt de klok aan het
+ * eind van een periode, en geeft een signaal als er gewisseld moet worden.
+ */
+function bewaakKlok(ganaar) {
+  const w = S.wedstrijd;
+  if (!w || !w.blokken) return;
+  const totaal = totaleSpeeltijd(w);
+  let seinen = false;
+
+  // Automatisch stoppen aan het eind van een periode; de klok loopt in het
+  // echt ook niet door tijdens het limonadekwartier.
+  const grens = periodeGrens(w, klokStand(w));
+  if (grens !== null) {
+    klokAutoPauze(grens, grens >= totaal ? 'einde' : 'rust');
+    seinen = true;
+  }
+
+  const p = plan();
+  const idx = actiefBlokIndex(p.blokken);
+  const blok = p.blokken[idx];
+  const wissel = p.wissels[idx];
+  if (wissel && !blok.vast && klokStand() >= blok.totSec) {
+    if (!echteWissel(wissel)) {
+      // Een wisselmoment waarop niets verandert: stil afvinken, geen alarm.
+      bevestigWissel(idx, blok.totSec, { vanzelf: true });
+    } else if (!gemeld.has(`${w.id}:${blok.id}`)) {
+      gemeld.add(`${w.id}:${blok.id}`);
+      seinen = true;
+      if (S.ui.scherm !== 'live') melding('Tijd om te wisselen', { actie: { tekst: 'Bekijk', fn: () => ganaar('live') } });
+    }
+  }
+  if (seinen) sein();
+}
+
+/** Voor het klokje in de kopbalk: de tijd die nog over is in deze periode, en of er gewisseld moet worden. */
+function klokKort() {
+  const w = S.wedstrijd;
+  if (!w || !w.blokken || w.status !== 'bezig') return null;
+  const t = klokStand();
+  const p = plan();
+  const idx = actiefBlokIndex(p.blokken);
+  return { tijd: mmss(resterend(w, t)), loopt: !!w.klok.loopt, wissel: t >= p.blokken[idx].totSec && echteWissel(p.wissels[idx]) };
+}
+
+const periodeVan = (w, t) => Math.min(w.periodes - 1, Math.floor(t / (w.periodeMin * 60)));
+// Naar boven afgerond, zodat de klok bij de aftrap op 15:00 staat en niet op 14:59.
+const resterend = (w, t) => (t >= totaleSpeeltijd(w) ? 0 : Math.ceil((periodeVan(w, t) + 1) * w.periodeMin * 60 - t));
+
+return { actiefBlokIndex, bewaakKlok, klokKort, periodeVan, resterend };
 };
 __defs["app/scherm-team.js"] = function () {
 // Scherm: het team. Spelers toevoegen, plakken of uploaden.
 
 const { h, icoon, toonSheet, bevestig, melding, saldoTekst, initialen, downloadBestand } = __mod("app/ui.js");
+const { meldMetHerstel } = __mod("app/herstel.js");
+const { nieuweWedstrijdSheet } = __mod("app/scherm-opzet.js");
 const { S, wijzig, nieuweSpeler, uid, exporteer, neemOver, lokaleGegevens, metServer, metWedstrijden } = __mod("app/store.js");
 
 const ROLNAAM = { V: 'Verdediging', M: 'Middenveld', A: 'Aanval' };
 
-function schermTeam() {
+function schermTeam(ganaar) {
   const spelers = S.team.spelers;
   const wrap = h('div', {});
 
-  wrap.appendChild(h('div', { class: 'kaart' },
-    h('label', { class: 'veld', style: { marginBottom: '0' } },
-      h('span', {}, 'Teamnaam'),
-      h('input', { type: 'text', value: S.team.naam, placeholder: 'JO9-1',
-        onchange: (e) => wijzig((s) => { s.team.naam = e.target.value.trim() || 'Mijn team'; }) }))));
+  if (!spelers.length) {
+    wrap.appendChild(h('div', { class: 'kaart welkom' },
+      h('div', { class: 'leeg-ico' }, icoon('team', 32)),
+      h('h2', {}, 'Iedereen even veel spelen'),
+      h('p', {}, 'Nog geen spelers. Zet je team erin; de app verdeelt de speeltijd en zegt tijdens de wedstrijd wanneer je wisselt.'),
+      h('button', { class: 'knop primair groot breed', onclick: () => plakSheet() }, 'Namen plakken'),
+      h('button', { class: 'knop breed', onclick: () => bewerkSpeler(null) }, icoon('plus', 18), 'Eén voor één toevoegen'),
+      h('button', { class: 'knop stil breed', onclick: voorbeeldTeam }, 'Eerst rondkijken met een Voorbeeldteam')));
+    wrap.appendChild(teamnaamKaart());
+    wrap.appendChild(h('button', { class: 'knop stil breed', onclick: bestandSheet }, 'Uit een bestand of back-up'));
+    return wrap;
+  }
+
+  // De volgende stap, zolang er nog nooit een wedstrijd was.
+  if (!S.wedstrijden.length && !S.archief.length) {
+    wrap.appendChild(h('button', { class: 'volgende', onclick: () => { ganaar('opzet'); nieuweWedstrijdSheet(ganaar); } },
+      h('span', {}, h('b', {}, 'Je team staat klaar'), h('small', {}, 'Plan je eerste wedstrijd')), h('i', { 'aria-hidden': 'true' }, '›')));
+  }
 
   const lijst = h('div', { class: 'kaart' });
   lijst.appendChild(h('div', { class: 'kaart-kop' },
-    h('h2', {}, `Spelers`),
+    h('h2', {}, 'Spelers'),
     h('span', { class: 'mini' }, `${spelers.length} in de selectie`)));
-
-  if (!spelers.length) {
-    lijst.appendChild(h('div', { class: 'leeg' },
-      h('p', {}, 'Nog geen spelers.'),
-      h('div', { class: 'knoprij', style: { justifyContent: 'center' } },
-        h('button', { class: 'knop primair', onclick: () => plakSheet() }, 'Namen plakken'),
-        h('button', { class: 'knop', onclick: voorbeeldTeam }, 'Voorbeeldteam'))));
-  } else {
-    for (const p of spelers) lijst.appendChild(spelerRij(p));
-  }
-  wrap.appendChild(lijst);
-
-  wrap.appendChild(h('div', { class: 'knoprij' },
+  for (const p of spelers) lijst.appendChild(spelerRij(p));
+  lijst.appendChild(h('div', { class: 'knoprij', style: { marginTop: '12px' } },
     h('button', { class: 'knop primair', onclick: () => bewerkSpeler(null) }, icoon('plus', 18), 'Speler'),
     h('button', { class: 'knop', onclick: () => plakSheet() }, 'Plakken'),
     h('button', { class: 'knop', onclick: bestandSheet }, 'Bestand')));
+  wrap.appendChild(lijst);
 
-  if (spelers.length) {
+  if (spelers.some((p) => p.saldoSec)) {
     wrap.appendChild(h('div', { class: 'tussenkop' }, 'Speeltijd over het seizoen'));
     wrap.appendChild(saldoKaart());
   }
+  wrap.appendChild(teamnaamKaart());
   return wrap;
+}
+
+function teamnaamKaart() {
+  return h('div', { class: 'kaart' },
+    h('label', { class: 'veld', style: { marginBottom: '0' } },
+      h('span', {}, 'Teamnaam'),
+      h('input', { type: 'text', value: S.team.naam, placeholder: 'JO9-1', autocomplete: 'off', enterkeyhint: 'done',
+        onchange: (e) => wijzig((s) => { s.team.naam = e.target.value.trim() || 'Mijn team'; }) })));
 }
 
 function spelerRij(p) {
@@ -3625,7 +4059,7 @@ function spelerRij(p) {
     onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bewerkSpeler(p); } } },
     h('div', { class: 'bal' }, p.nummer || initialen(p.naam)),
     h('div', { class: 'naam' }, p.naam,
-      merk.length ? h('small', {}, ...merk.map((m, i) => [i ? ' ' : '', m]).flat()) : h('small', {}, 'geen voorkeur')),
+      merk.length ? h('small', {}, ...merk.map((m, i) => [i ? ' ' : '', m]).flat()) : h('small', {}, 'speelt overal')),
     h('span', { class: `saldo ${saldo > 2 ? 'plus' : saldo < -2 ? 'min' : ''}` }, saldo === 0 ? '' : `${saldoTekst(p.saldoSec)} min`));
 }
 
@@ -3662,7 +4096,8 @@ function saldoKaart() {
 function bewerkSpeler(bestaand) {
   const p = bestaand ? { ...bestaand } : nieuweSpeler();
   toonSheet(bestaand ? p.naam || 'Speler' : 'Nieuwe speler', (c, sluit) => {
-    const naamVeld = h('input', { type: 'text', value: p.naam, placeholder: 'Voornaam', autocomplete: 'off' });
+    const naamVeld = h('input', { type: 'text', value: p.naam, placeholder: 'Voornaam', autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'done',
+      onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); bewaar(); } } });
     const nrVeld = h('input', { type: 'text', value: p.nummer, placeholder: '7', inputmode: 'numeric' });
 
     c.appendChild(h('div', { class: 'rij2' },
@@ -3684,7 +4119,7 @@ function bewerkSpeler(bestaand) {
           const aan = !(p.posities || []).includes(r);
           p.posities = aan ? [...(p.posities || []), r] : (p.posities || []).filter((x) => x !== r);
           knop.setAttribute('aria-pressed', String(aan));
-        } }, h('i', { class: 'dot' }), naam);
+        } }, h('i', { class: 'vinkje' }), naam);
       posRij.appendChild(knop);
     }
     c.appendChild(posRij);
@@ -3703,23 +4138,29 @@ function bewerkSpeler(bestaand) {
         sluit();
         bevestig('Speler verwijderen?', `${p.naam} verdwijnt uit het team.`, () => {
           wijzig((s) => { s.team.spelers = s.team.spelers.filter((q) => q.id !== p.id); }, { terugdraaibaar: true });
+          meldMetHerstel(`${p.naam} verwijderd`);
         }, { knop: 'Verwijderen', gevaar: true });
       } }, 'Verwijderen') : null,
-      h('button', { class: 'knop primair', style: { flex: '2' }, onclick: () => {
-        p.naam = naamVeld.value.trim();
-        p.nummer = nrVeld.value.trim();
-        if (!p.naam) { melding('Vul een naam in'); return; }
-        wijzig((s) => {
-          const i = s.team.spelers.findIndex((q) => q.id === p.id);
-          if (i < 0) { s.team.spelers.push(p); return; }
-          // Alleen wat hier is aangepast: een collega kan intussen iets
-          // anders aan deze speler hebben veranderd, of het saldo is bijgewerkt.
-          const aangepast = ['naam', 'nummer', 'keeper', 'posities', 'sterkte']
-            .filter((k) => JSON.stringify(p[k]) !== JSON.stringify(bestaand[k]));
-          for (const k of aangepast) s.team.spelers[i][k] = p[k];
-        });
-        sluit();
-      } }, 'Opslaan')));
+      // Een heel team intikken: na elke speler meteen een leeg formulier.
+      bestaand ? null : h('button', { class: 'knop', onclick: () => { if (bewaar()) { melding(`${p.naam} toegevoegd`); bewerkSpeler(null); } } }, 'Nog een'),
+      h('button', { class: 'knop primair', style: { flex: '2' }, onclick: () => bewaar() }, 'Opslaan')));
+
+    function bewaar() {
+      p.naam = naamVeld.value.trim();
+      p.nummer = nrVeld.value.trim();
+      if (!p.naam) { melding('Vul een naam in'); naamVeld.focus(); return false; }
+      wijzig((s) => {
+        const i = s.team.spelers.findIndex((q) => q.id === p.id);
+        if (i < 0) { s.team.spelers.push(p); return; }
+        // Alleen wat hier is aangepast: een collega kan intussen iets
+        // anders aan deze speler hebben veranderd, of het saldo is bijgewerkt.
+        const aangepast = ['naam', 'nummer', 'keeper', 'posities', 'sterkte']
+          .filter((k) => JSON.stringify(p[k]) !== JSON.stringify(bestaand[k]));
+        for (const k of aangepast) s.team.spelers[i][k] = p[k];
+      });
+      sluit();
+      return true;
+    }
   });
 }
 
@@ -3766,7 +4207,7 @@ function plakSheet() {
         if (!nieuw.length) { melding('Geen namen gevonden'); return; }
         wijzig((s) => { s.team.spelers.push(...nieuw); }, { terugdraaibaar: true });
         sluit();
-        melding(`${nieuw.length} speler${nieuw.length === 1 ? '' : 's'} toegevoegd`);
+        meldMetHerstel(`${nieuw.length} speler${nieuw.length === 1 ? '' : 's'} toegevoegd`);
       } }, 'Toevoegen')));
   });
 }
@@ -3828,21 +4269,39 @@ function voorbeeldTeam() {
     s.team.spelers = leesSpelers(
       'Daan, 1, keeper\nSem, 4, keeper\nLuuk, 2, V\nNoud, 6, M\nTijn, 8, M\nBram, 9, A\nFinn, 11, A');
   }, { terugdraaibaar: true });
-  melding('Voorbeeldteam geladen - pas het gerust aan');
+  melding('Voorbeeldteam geladen');
 }
 
 return { schermTeam, bewerkSpeler, leesSpelers };
+};
+__defs["app/herstel.js"] = function () {
+// Een vergissing is langs de lijn zo gemaakt. Elke stap die je kunt
+// terugdraaien, krijgt daarom een knop in de melding zelf.
+
+const { melding } = __mod("app/ui.js");
+const { herstelStap } = __mod("app/store.js");
+
+/** Een melding met een knop die deze ene stap meteen weer terugdraait. */
+function meldMetHerstel(tekst) {
+  const herstel = herstelStap();
+  melding(tekst, { actie: { tekst: 'Herstel',
+    fn: () => melding(herstel() ? 'Teruggedraaid' : 'Dat kan niet meer: er is daarna iets anders veranderd') } });
+}
+
+return { meldMetHerstel };
 };
 __defs["app/scherm-opzet.js"] = function () {
 // Scherm: de wedstrijden. Een lijst van wat er gepland staat, en per
 // wedstrijd het klaarzetten: wie is er, hoe spelen we, hoe lang.
 
-const { h, icoon, melding, datumTekst, bevestig, toonSheet } = __mod("app/ui.js");
-const { S, wijzig, nieuweWedstrijd, nieuweGast, genereer, wanneer, zonderWissels } = __mod("app/store.js");
-const { FORMATIONS, SPEELVORMEN, formationsForSize, getFormation } = __mod("lib/formations.js");
+const { h, icoon, melding, datumTekst, bevestig, toonSheet, vouwkaart, minutenTekst } = __mod("app/ui.js");
+const { S, wijzig, nieuweWedstrijd, nieuweGast, genereer, wanneer, zonderWissels, vandaag } = __mod("app/store.js");
+const { SPEELVORMEN, formationsForSize, getFormation } = __mod("lib/formations.js");
+const { stand } = __mod("lib/score.js");
 const { tekenMiniVeld } = __mod("app/veld.js");
 const { account, wachtOpOpslaan } = __mod("app/samenwerken.js");
 const { verbindingsStaat } = __mod("app/kop.js");
+const { meldMetHerstel } = __mod("app/herstel.js");
 
 const PRESET_MIN = [10, 12.5, 15, 20, 25];
 
@@ -3881,10 +4340,12 @@ function schermOpzet(ganaar) {
       onclick: () => ganaar('live') }, 'Terug naar de wedstrijd'));
   }
 
-  // ---- tegenstander en datum
-  wrap.appendChild(h('div', { class: 'kaart' },
+  // ---- tegenstander en datum: net ingevuld bij het toevoegen, dus dichtgeklapt
+  wrap.appendChild(vouwkaart(`${w.id}:info`,
+    vouwKop(w.tegenstander || 'Tegenstander en datum', [datumTekst(w.datum), w.aanvang, w.thuis ? 'thuis' : 'uit'].filter(Boolean).join(' · ')),
+    { open: !w.tegenstander },
     h('label', { class: 'veld' }, h('span', {}, 'Tegenstander'),
-      h('input', { type: 'text', value: w.tegenstander, placeholder: 'SV Voorbeeld',
+      h('input', { type: 'text', value: w.tegenstander, placeholder: 'SV Voorbeeld', autocomplete: 'off', enterkeyhint: 'done',
         onchange: (e) => wijzig((s) => { s.wedstrijd.tegenstander = e.target.value.trim(); }) })),
     h('div', { class: 'rij2' },
       h('label', { class: 'veld' }, h('span', {}, 'Datum'),
@@ -3893,9 +4354,7 @@ function schermOpzet(ganaar) {
       h('label', { class: 'veld' }, h('span', {}, 'Aanvang'),
         h('input', { type: 'time', value: w.aanvang || '',
           onchange: (e) => wijzig((s) => { s.wedstrijd.aanvang = e.target.value; }) }))),
-    h('div', { class: 'segment' },
-      ...[[true, 'Thuis'], [false, 'Uit']].map(([v, l]) =>
-        h('button', { 'aria-pressed': String(w.thuis === v), onclick: () => wijzig((s) => { s.wedstrijd.thuis = v; }) }, l)))));
+    segment('Thuis of uit', [[true, 'Thuis'], [false, 'Uit']], w.thuis, (v) => wijzig((s) => { s.wedstrijd.thuis = v; }))));
 
   // ---- aanwezigheid
   const aanwezig = new Set(w.selectie);
@@ -3911,7 +4370,7 @@ function schermOpzet(ganaar) {
         m.selectie = aanwezig.has(p.id) ? m.selectie.filter((x) => x !== p.id) : [...m.selectie, p.id];
         delete m.beschikbaar[p.id];
       }) },
-      h('i', { class: 'dot' }), p.naam, p.keeper ? h('span', { class: 'vlag K' }, 'K') : null));
+      h('i', { class: 'vinkje' }), p.naam, p.keeper ? h('span', { class: 'vlag K' }, 'K') : null));
   }
   // Een gast doet alleen vandaag mee: wegtikken is weghalen.
   for (const g of gasten) {
@@ -3921,9 +4380,10 @@ function schermOpzet(ganaar) {
         m.selectie = m.selectie.filter((x) => x !== g.id);
         delete m.beschikbaar[g.id];
       }) },
-      h('i', { class: 'dot' }), g.naam, g.keeper ? h('span', { class: 'vlag K' }, 'K') : null, h('span', { class: 'mini' }, 'gast')));
+      h('i', { class: 'vinkje' }), g.naam, g.keeper ? h('span', { class: 'vlag K' }, 'K') : null, h('span', { class: 'mini' }, 'gast')));
   }
   kaartAanwezig.appendChild(rij);
+  kaartAanwezig.appendChild(h('p', { class: 'vooruitblik', role: 'status' }, vooruitblik(w)));
   kaartAanwezig.appendChild(h('div', { class: 'knoprij', style: { marginTop: '10px' } },
     h('button', { class: 'knop klein stil', onclick: () => zet((m) => { m.selectie = [...S.team.spelers, ...(m.gasten || [])].map((p) => p.id); }) }, 'Iedereen'),
     h('button', { class: 'knop klein stil', onclick: () => zet((m) => { m.selectie = []; m.gasten = []; }) }, 'Niemand'),
@@ -3933,98 +4393,106 @@ function schermOpzet(ganaar) {
     })) }, icoon('plus', 16), 'Gastspeler')));
   wrap.appendChild(kaartAanwezig);
 
-  // ---- speelvorm en opstelling
-  const kaartVorm = h('div', { class: 'kaart' });
-  kaartVorm.appendChild(h('h2', {}, 'Speelvorm'));
-  kaartVorm.appendChild(h('p', { class: 'uitleg' }, 'Hoeveel spelers staan er bij jullie op het veld?'));
-  kaartVorm.appendChild(h('div', { class: 'segment' },
-    ...SPEELVORMEN.map((n) => h('button', { 'aria-pressed': String(w.speelvorm === n),
-      onclick: () => zet((m) => { m.speelvorm = n; m.formationId = formationsForSize(n)[0].id; }) }, `${n}-tal`))));
-
-  kaartVorm.appendChild(h('div', { class: 'tussenkop' }, 'Opstelling'));
-  const opstellingen = h('div', { style: { display: 'flex', gap: '10px', overflowX: 'auto',
-    padding: '2px 0 6px', margin: '0 -4px', scrollSnapType: 'x mandatory' } });
-  for (const f of formationsForSize(w.speelvorm)) {
-    const gekozen = f.id === w.formationId;
-    opstellingen.appendChild(h('button', {
-      class: 'knop', 'aria-pressed': String(gekozen),
-      style: { flex: 'none', flexDirection: 'column', height: 'auto', padding: '8px', gap: '6px',
-        scrollSnapAlign: 'start', borderColor: gekozen ? 'var(--accent)' : 'var(--rand)',
-        borderWidth: gekozen ? '2px' : '1px', background: gekozen ? 'var(--accent-zacht)' : 'var(--vlak)' },
-      onclick: () => zet((m) => { m.formationId = f.id; }) },
-      tekenMiniVeld(f.id, 54),
-      h('span', { style: { fontSize: '.8rem' } }, f.naam)));
-  }
-  kaartVorm.appendChild(opstellingen);
+  // ---- hoe we spelen: meestal hetzelfde als vorige keer, dus dan dichtgeklapt
+  const formatie = getFormation(w.formationId);
+  const accent = w.opties.vormAccent ?? 0;
+  const kaartVorm = vouwkaart(`${w.id}:vorm`,
+    vouwKop('Zo spelen we', `${w.speelvorm}-tal · ${formatie.naam} · ${w.periodes} × ${getal(w.periodeMin)} min`),
+    { open: !S.archief.length && S.wedstrijden.length < 2 });
+  const vorm = kaartVorm.lastChild;
   wrap.appendChild(kaartVorm);
 
-  // ---- speeltijd
-  const kaartTijd = h('div', { class: 'kaart' });
-  kaartTijd.appendChild(h('h2', {}, 'Speeltijd'));
-  kaartTijd.appendChild(h('div', { class: 'rij2', style: { marginTop: '10px' } },
-    h('label', { class: 'veld' }, h('span', {}, 'Aantal perioden'),
-      h('div', { class: 'segment' }, ...[2, 3, 4].map((n) =>
-        h('button', { 'aria-pressed': String(w.periodes === n), onclick: () => zet((m) => { m.periodes = n; }) }, String(n))))),
+  vorm.appendChild(h('div', { class: 'tussenkop eerste' }, 'Spelers op het veld'));
+  vorm.appendChild(segment('Spelers op het veld', SPEELVORMEN.map((n) => [n, `${n}-tal`]), w.speelvorm,
+    (n) => zet((m) => { m.speelvorm = n; m.formationId = formationsForSize(n)[0].id; })));
+
+  vorm.appendChild(h('div', { class: 'tussenkop' }, 'Opstelling'));
+  vorm.appendChild(h('div', { class: 'opstellingen', 'data-scroll': 'opstellingen' }, ...formationsForSize(w.speelvorm).map((f) =>
+    h('button', { class: 'opstelling', 'aria-pressed': String(f.id === w.formationId), onclick: () => zet((m) => { m.formationId = f.id; }) },
+      tekenMiniVeld(f.id, 62), h('span', {}, f.naam)))));
+
+  vorm.appendChild(h('div', { class: 'rij2', style: { marginTop: '16px' } },
+    h('div', { class: 'veld' }, h('span', {}, 'Aantal perioden'),
+      segment('Aantal perioden', [2, 3, 4].map((n) => [n, String(n)]), w.periodes, (n) => zet((m) => { m.periodes = n; }))),
     h('label', { class: 'veld' }, h('span', {}, 'Minuten per periode'),
       h('select', { onchange: (e) => zet((m) => { m.periodeMin = Number(e.target.value); }) },
-        ...PRESET_MIN.map((m2) => h('option', { value: String(m2), selected: w.periodeMin === m2 }, `${m2} min`)),
-        PRESET_MIN.includes(w.periodeMin) ? null : h('option', { value: String(w.periodeMin), selected: true }, `${w.periodeMin} min`)))));
+        ...[...new Set([...PRESET_MIN, w.periodeMin])].sort((x, y) => x - y).map((m2) =>
+          h('option', { value: String(m2), selected: w.periodeMin === m2 }, `${getal(m2)} min`))))));
 
   // Niemand op de bank: dan valt er niets te wisselen, en ook niets in te stellen.
   if (zonderWissels(w)) {
-    kaartTijd.appendChild(h('p', { class: 'uitleg' },
-      `Totaal ${w.periodes * w.periodeMin} minuten. Er zijn niet meer spelers dan plekken, dus geen wissels: iedereen speelt de hele wedstrijd. Bij de rust kan wel iemand anders op doel gaan.`));
+    vorm.appendChild(h('p', { class: 'uitleg' },
+      `Totaal ${getal(w.periodes * w.periodeMin)} minuten. Er zijn niet meer spelers dan plekken, dus geen wissels: iedereen speelt de hele wedstrijd. Bij de rust kan wel iemand anders op doel gaan.`));
   } else {
-    kaartTijd.appendChild(h('label', { class: 'veld' },
-      h('span', {}, 'Wisselmomenten per periode'),
-      h('div', { class: 'segment' },
-        ...[[1, 'Eén: bij de rust'], [2, 'Twee: ook halverwege']].map(([n, l]) =>
-          h('button', { 'aria-pressed': String(w.blokkenPerPeriode === n), onclick: () => zet((m) => { m.blokkenPerPeriode = n; }) }, l)))));
-    kaartTijd.appendChild(h('p', { class: 'uitleg' },
-      `Totaal ${w.periodes * w.periodeMin} minuten, verdeeld over ${w.periodes * w.blokkenPerPeriode} blokken van ${Math.round(w.periodeMin / w.blokkenPerPeriode * 10) / 10} minuten.`));
+    vorm.appendChild(h('div', { class: 'veld' }, h('span', {}, 'Wisselmomenten per periode'),
+      segment('Wisselmomenten per periode', [[1, 'Eén: bij de rust'], [2, 'Twee: ook halverwege']], w.blokkenPerPeriode,
+        (n) => zet((m) => { m.blokkenPerPeriode = n; }))));
+    vorm.appendChild(h('p', { class: 'uitleg' },
+      `Totaal ${getal(w.periodes * w.periodeMin)} minuten, in ${w.periodes * w.blokkenPerPeriode} blokken van ${getal(Math.round(w.periodeMin / w.blokkenPerPeriode * 10) / 10)} minuten.`));
   }
-  wrap.appendChild(kaartTijd);
 
-  // ---- verdeling
-  const accent = w.opties.vormAccent ?? 0;
   const accentUit = h('span', { class: 'mini' }, accentTekst(accent));
-  const kaartVerdeling = h('div', { class: 'kaart' });
-  kaartVerdeling.appendChild(h('div', { class: 'kaart-kop' }, h('h3', {}, 'Verdeling van de speeltijd'), accentUit));
-  kaartVerdeling.appendChild(h('input', { type: 'range', class: 'schuif', min: '0', max: '100', step: '10',
+  vorm.appendChild(h('div', { class: 'kaart-kop', style: { margin: '16px 0 4px' } }, h('h3', {}, 'Verdeling van de speeltijd'), accentUit));
+  vorm.appendChild(h('input', { type: 'range', class: 'schuif', min: '0', max: '100', step: '10', 'aria-label': 'Verdeling van de speeltijd',
     value: String(Math.round(accent * 100)),
     oninput: (e) => { accentUit.textContent = accentTekst(Number(e.target.value) / 100); },
     onchange: (e) => wijzig((s) => { s.wedstrijd.opties.vormAccent = Number(e.target.value) / 100; }) }));
-  kaartVerdeling.appendChild(h('div', { style: { display: 'flex', justifyContent: 'space-between' } },
+  vorm.appendChild(h('div', { style: { display: 'flex', justifyContent: 'space-between' } },
     h('span', { class: 'mini' }, 'Iedereen evenveel'), h('span', { class: 'mini' }, 'Accent op basisspelers')));
   if (accent > 0.05) {
-    kaartVerdeling.appendChild(h('div', { class: 'melding midden', style: { marginTop: '10px' } },
+    vorm.appendChild(h('div', { class: 'melding midden', style: { marginTop: '10px' } },
       h('span', { class: 'ico' }, '!'),
       h('span', {}, 'In de jeugd tot en met JO12 is gelijke speeltijd het uitgangspunt van de KNVB. Gebruik dit met mate.')));
   }
-  wrap.appendChild(kaartVerdeling);
 
   // ---- actie
-  const genoeg = aanwezig.size >= 2;
-  const maakSchema = () => { genereer({ nieuweSeed: true }); ganaar('schema'); melding('Wisselschema gemaakt'); };
-  wrap.appendChild(h('button', { class: 'knop primair breed groot', disabled: !genoeg,
-    onclick: () => {
-      if (!bezig) { maakSchema(); return; }
-      bevestig('De wedstrijd is bezig', 'Een nieuw schema wist de gespeelde tijd van deze wedstrijd.',
-        maakSchema, { knop: 'Nieuw schema', gevaar: true });
-    } },
-    icoon('fluit', 20), w.blokken ? 'Schema opnieuw maken' : 'Maak het wisselschema'));
-  if (!genoeg) wrap.appendChild(h('p', { class: 'uitleg', style: { textAlign: 'center', marginTop: '8px' } },
-    'Selecteer minstens twee spelers.'));
-
-  wrap.appendChild(h('button', { class: 'knop stil breed', style: { marginTop: '14px' },
+  wrap.appendChild(h('button', { class: 'knop stil breed',
     onclick: () => bevestig('Wedstrijd weggooien?',
       account.modus === 'team'
         ? 'De wedstrijd verdwijnt uit de lijst, ook bij je medetrainers. De opzet en het schema zijn dan weg.'
         : 'De opzet en het schema van deze wedstrijd verdwijnen.',
-      () => { wijzig((s) => { s.wedstrijd = null; s.ui.lijst = true; }, { terugdraaibaar: true }); melding('Wedstrijd weggegooid'); },
+      () => { wijzig((s) => { s.wedstrijd = null; s.ui.lijst = true; }, { terugdraaibaar: true }); meldMetHerstel('Wedstrijd weggegooid'); },
       { knop: 'Weggooien', gevaar: true }) },
     'Deze wedstrijd weggooien'));
+
+  const genoeg = aanwezig.size >= 2;
+  const maakSchema = () => { genereer({ nieuweSeed: true }); ganaar('schema'); melding('Wisselschema gemaakt'); };
+  const maak = () => {
+    if (!bezig) { maakSchema(); return; }
+    bevestig('De wedstrijd is bezig', 'Een nieuw schema wist de gespeelde tijd van deze wedstrijd.',
+      maakSchema, { knop: 'Nieuw schema', gevaar: true });
+  };
+  // Altijd onder je duim: hier kom je voor.
+  wrap.appendChild(h('div', { class: 'actiebalk' }, w.blokken
+    ? [h('button', { class: 'knop groot', disabled: !genoeg, onclick: maak }, icoon('vernieuw', 18), 'Opnieuw maken'),
+      h('button', { class: 'knop primair groot', style: { flex: '2' }, onclick: () => ganaar('schema') }, 'Naar het schema')]
+    : h('button', { class: 'knop primair breed groot', disabled: !genoeg, onclick: maak },
+      genoeg ? icoon('schema', 20) : null, genoeg ? 'Maak het wisselschema' : 'Kies minstens twee spelers')));
   return wrap;
+}
+
+const getal = (n) => String(n).replace('.', ',');
+
+const vouwKop = (titel, samenvatting) => h('span', { class: 'vouw-kop' }, h('b', {}, titel), h('small', {}, samenvatting));
+
+/** Een rij knoppen waarvan er één aan staat. */
+function segment(naam, keuzes, gekozen, kies) {
+  return h('div', { class: 'segment', role: 'group', 'aria-label': naam }, ...keuzes.map(([v, l]) =>
+    h('button', { 'aria-pressed': String(v === gekozen), onclick: () => { if (v !== gekozen) kies(v); } }, l)));
+}
+
+/** In één zin wat deze selectie betekent: hoeveel er op de bank zitten, en hoe lang ieder ongeveer speelt. */
+function vooruitblik(w) {
+  const formatie = getFormation(w.formationId);
+  const n = w.selectie.length;
+  const plekken = formatie.speelvorm;
+  if (n < 2) return 'Tik aan wie er is.';
+  const spelers = [...S.team.spelers, ...(w.gasten || [])].filter((p) => w.selectie.includes(p.id));
+  const delen = [n > plekken
+    ? `${n - plekken} op de bank · ieder speelt ongeveer ${minutenTekst((w.periodes * w.periodeMin * 60 * plekken) / n)}`
+    : n === plekken ? 'Precies genoeg: geen wissels, iedereen speelt alles' : `${plekken - n} te weinig voor een ${plekken}-tal`];
+  if (formatie.slots.some((x) => x.role === 'K') && !spelers.some((p) => p.keeper)) delen.push('let op: niemand kan keepen');
+  return delen.join(' · ');
 }
 
 /** Bovenaan een wedstrijd: terug naar de lijst, en of alles is opgeslagen. */
@@ -4038,7 +4506,7 @@ function terugRij() {
 
 function naarLijst() {
   wijzig((s) => { s.ui.lijst = true; });
-  window.scrollTo({ top: 0 });
+  window.scrollTo(0, 0);
 }
 
 /**
@@ -4087,48 +4555,56 @@ const accentTekst = (v) => (v < 0.05 ? 'volledig gelijk' : v < 0.35 ? 'licht acc
 /** Alle wedstrijden van het team die nog gespeeld worden, en de laatst gespeelde. */
 function schermWedstrijden(ganaar) {
   const wrap = h('div', {});
-  wrap.appendChild(h('button', { class: 'knop primair breed groot', onclick: () => nieuweWedstrijdSheet(ganaar) },
-    icoon('plus', 20), 'Nieuwe wedstrijd'));
-
   const open = S.wedstrijd;
   const lijst = [...S.wedstrijden].sort((a, b) => wanneer(a).localeCompare(wanneer(b)));
   if (!lijst.length) {
-    wrap.appendChild(h('div', { class: 'kaart', style: { marginTop: '14px' } }, h('div', { class: 'leeg' },
-      h('h2', { style: { marginBottom: '6px' } }, 'Nog geen wedstrijden gepland'),
+    wrap.appendChild(h('div', { class: 'kaart' }, h('div', { class: 'leeg' },
+      h('div', { class: 'leeg-ico' }, icoon('opzet', 30)),
+      h('h2', {}, 'Nog geen wedstrijden gepland'),
       h('p', {}, account.modus === 'team'
         ? 'Voeg een wedstrijd toe. Je medetrainers zien hem dan ook, en kunnen meehelpen met klaarzetten.'
         : 'Voeg een wedstrijd toe en laat de app het wisselschema maken.'))));
   } else {
-    wrap.appendChild(h('div', { class: 'tussenkop' }, `Gepland (${lijst.length})`));
+    wrap.appendChild(h('div', { class: 'tussenkop eerste' }, `Gepland · ${lijst.length}`));
     for (const w of lijst) wrap.appendChild(wedstrijdRij(w, w === open, ganaar));
   }
 
   if (S.archief.length) {
     wrap.appendChild(h('div', { class: 'tussenkop' }, 'Laatst gespeeld'));
     for (const a of S.archief.slice(0, 3)) {
-      wrap.appendChild(h('div', { class: 'kaart', style: { padding: '11px 14px' } },
-        h('div', { style: { display: 'flex', gap: '8px', alignItems: 'center' } },
-          h('div', { class: 'naam', style: { flex: '1', fontWeight: '600' } },
-            a.tegenstander || 'Onbekende tegenstander',
-            h('small', { style: { display: 'block', fontSize: '.76rem', color: 'var(--zacht)' } },
-              `${datumTekst(a.datum)} · ${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam}`)),
-          h('button', { class: 'knop klein', onclick: () => ganaar('archief') }, 'Bekijk'))));
+      const { wij, zij } = stand(a.doelpunten);
+      wrap.appendChild(h('button', { class: 'kaart wedstrijdrij gespeeld', onclick: () => ganaar('archief') },
+        datumBlok(a.datum),
+        h('div', { class: 'naam' }, a.tegenstander || 'Onbekende tegenstander',
+          h('small', {}, `${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam}`)),
+        (a.doelpunten || []).length ? h('b', { class: 'uitslag' }, `${wij}-${zij}`) : null,
+        h('span', { class: 'pijl', 'aria-hidden': 'true' }, '›')));
     }
   }
+  wrap.appendChild(h('div', { class: 'actiebalk' },
+    h('button', { class: 'knop primair breed groot', onclick: () => nieuweWedstrijdSheet(ganaar) }, icoon('plus', 20), 'Nieuwe wedstrijd')));
   return wrap;
+}
+
+function datumBlok(iso) {
+  const d = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return h('div', { class: 'datumblok' }, h('b', {}, '?'));
+  const deel = (o) => d.toLocaleDateString('nl-NL', o).replace('.', '');
+  return h('div', { class: `datumblok${iso === vandaag() ? ' nu' : ''}` },
+    h('small', {}, iso === vandaag() ? 'vandaag' : deel({ weekday: 'short' })), h('b', {}, String(d.getDate())), h('small', {}, deel({ month: 'short' })));
 }
 
 function wedstrijdRij(w, open, ganaar) {
   const status = w.status === 'bezig' ? h('span', { class: 'vlag live' }, 'LIVE')
     : w.blokken ? h('span', { class: 'vlag' }, 'SCHEMA KLAAR') : null;
-  const details = [datumTekst(w.datum), w.aanvang, w.thuis ? 'thuis' : 'uit', w.door ? `door ${w.door}` : null].filter(Boolean);
+  const details = [w.aanvang, w.thuis ? 'thuis' : 'uit', w.door ? `door ${w.door}` : null].filter(Boolean);
   return h('button', { class: 'kaart wedstrijdrij', 'aria-current': open ? 'true' : null,
     onclick: () => {
       wijzig((s) => { s.ui.wedstrijdId = w.id; s.ui.lijst = false; });
       ganaar(w.status === 'bezig' ? 'live' : 'opzet');
     } },
-    h('div', { class: 'naam' }, w.tegenstander || 'Tegenstander nog onbekend', h('small', {}, details.join(' · '))),
-    status, h('span', { class: 'pijl', 'aria-hidden': 'true' }, '›'));
+    datumBlok(w.datum),
+    h('div', { class: 'naam' }, w.tegenstander || 'Tegenstander nog onbekend', h('small', {}, details.join(' · ')), status), h('span', { class: 'pijl', 'aria-hidden': 'true' }, '›'));
 }
 
 /**
@@ -4140,7 +4616,7 @@ function nieuweWedstrijdSheet(ganaar) {
   toonSheet('Nieuwe wedstrijd', (c, sluit) => {
     let thuis = true;
     const tegen = h('input', { type: 'text', placeholder: 'SV Voorbeeld', autocomplete: 'off' });
-    const datum = h('input', { type: 'date', value: new Date().toISOString().slice(0, 10), required: true });
+    const datum = h('input', { type: 'date', value: vandaag(), required: true });
     const aanvang = h('input', { type: 'time' });
     const segment = h('div', { class: 'segment' });
     const tekenSegment = () => segment.replaceChildren(...[[true, 'Thuis'], [false, 'Uit']].map(([v, l]) =>
@@ -4186,6 +4662,48 @@ function nieuweWedstrijdSheet(ganaar) {
 
 return { schermOpzet, gastSheet, schermWedstrijden, nieuweWedstrijdSheet };
 };
+__defs["lib/score.js"] = function () {
+// De stand bijhouden, en per speler tellen wat er gebeurde terwijl hij op
+// het veld stond. Zonder DOM, zodat het ook in Node getest kan worden.
+//
+// Een doelpunt: { id, wie: 'wij' | 'zij', sec, opVeld: [spelerId, ...] }.
+// `opVeld` is een momentopname: wie er stond toen de bal erin ging. Dat is
+// genoeg voor de vraag langs de lijn: "met welke opstelling scoren we, en
+// wanneer krijgen we er een tegen?"
+
+function stand(doelpunten = []) {
+  let wij = 0, zij = 0;
+  for (const d of doelpunten) { if (d.wie === 'wij') wij++; else if (d.wie === 'zij') zij++; }
+  return { wij, zij };
+}
+
+/** Per speler: doelpunten voor en tegen terwijl hij in het veld stond. */
+function plusMin(doelpunten = []) {
+  const uit = {};
+  for (const d of doelpunten) {
+    for (const id of d.opVeld || []) {
+      const r = (uit[id] ||= { voor: 0, tegen: 0, saldo: 0 });
+      if (d.wie === 'wij') r.voor++; else r.tegen++;
+      r.saldo = r.voor - r.tegen;
+    }
+  }
+  return uit;
+}
+
+/** Tussenstand na elk doelpunt, in volgorde van de klok. */
+function verloop(doelpunten = []) {
+  let wij = 0, zij = 0;
+  return [...doelpunten].sort((a, b) => a.sec - b.sec).map((d) => {
+    if (d.wie === 'wij') wij++; else zij++;
+    return { ...d, wij, zij };
+  });
+}
+
+/** Minuut zoals op het wedstrijdformulier: een goal na 0:30 is in de 1e minuut. */
+const goalMinuut = (sec) => Math.max(1, Math.ceil(sec / 60));
+
+return { stand, plusMin, verloop, goalMinuut };
+};
 __defs["app/veld.js"] = function () {
 // Het speelveld als SVG. Staand formaat, eigen doel onderaan - zoals je er
 // als coach zelf naar kijkt vanaf de zijlijn.
@@ -4193,33 +4711,31 @@ __defs["app/veld.js"] = function () {
 const { svgEl, initialen, voornaam } = __mod("app/ui.js");
 const { getFormation, slotsForCount } = __mod("lib/formations.js");
 
-const B = 100, H = 150; // veldafmetingen in tekeneenheden
-const vx = (x) => x;
-const vy = (y) => H - (y / 100) * H;
+const B = 100; // breedte in tekeneenheden; de hoogte hangt af van het aantal spelers
 
-function belijning() {
+/**
+ * Een kleiner elftal past op een lager veld. Dat scheelt op een telefoon
+ * precies genoeg om opstelling en bank in één blik te zien.
+ */
+const hoogte = (formatie) => (formatie.speelvorm > 8 ? 140 : 108);
+
+/** De keeper gaat iets naar achteren en de rest iets naar voren: dan past zijn verdediger er los voor. */
+const vy = (y, H) => H - ((y < 12 ? y * 0.5 : y + 3 * (1 - y / 100)) / 100) * H;
+
+function belijning(H) {
   const l = (props) => svgEl('rect', { class: 'lijn', ...props });
   return [
     // Gras loopt door tot buiten de lijnen, zodat namen die net achter het doel
     // vallen (de keeper) op groen staan in plaats van op de kaartachtergrond.
-    svgEl('rect', { class: 'gras-b', x: -9, y: -6, width: B + 18, height: H + 24 }),
-    // grasbanen
-    ...[0, 1, 2, 3, 4, 5].map((i) => svgEl('rect', {
-      class: i % 2 ? 'gras-b' : 'gras-a', x: 0, y: (i * H) / 6, width: B, height: H / 6,
-    })),
+    svgEl('rect', { class: 'gras-b', x: -8, y: -5, width: B + 16, height: H + 20 }),
+    ...[0, 2, 4].map((i) => svgEl('rect', { class: 'gras-a', x: -8, y: (i * H) / 6, width: B + 16, height: H / 6 })),
     l({ x: 0.5, y: 0.5, width: B - 1, height: H - 1, rx: 1 }),
     svgEl('line', { class: 'lijn', x1: 0, y1: H / 2, x2: B, y2: H / 2 }),
-    svgEl('circle', { class: 'lijn', cx: B / 2, cy: H / 2, r: 13 }),
-    svgEl('circle', { cx: B / 2, cy: H / 2, r: 1.1, fill: 'rgba(255,255,255,.5)' }),
-    // eigen helft (onder)
-    l({ x: 22, y: H - 22, width: 56, height: 22 }),
-    l({ x: 37, y: H - 8, width: 26, height: 8 }),
-    // helft tegenstander (boven)
-    l({ x: 22, y: 0, width: 56, height: 22 }),
-    l({ x: 37, y: 0, width: 26, height: 8 }),
-    // doelen
-    svgEl('rect', { x: 42, y: H, width: 16, height: 2.6, fill: 'rgba(255,255,255,.75)' }),
-    svgEl('rect', { x: 42, y: -2.6, width: 16, height: 2.6, fill: 'rgba(255,255,255,.75)' }),
+    svgEl('circle', { class: 'lijn', cx: B / 2, cy: H / 2, r: 12 }),
+    l({ x: 24, y: H - 18, width: 52, height: 18 }),
+    l({ x: 24, y: 0, width: 52, height: 18 }),
+    svgEl('rect', { class: 'doel', x: 42, y: H, width: 16, height: 2.4 }),
+    svgEl('rect', { class: 'doel', x: 42, y: -2.4, width: 16, height: 2.4 }),
   ];
 }
 
@@ -4233,6 +4749,7 @@ const ROLKLEUR = { K: 'var(--rol-K)', V: 'var(--rol-V)', M: 'var(--rol-M)', A: '
  */
 function tekenVeld(blok, spelers, formationId, opties = {}) {
   const formatie = getFormation(formationId);
+  const H = hoogte(formatie);
   const opstelling = blok?.opstelling || {};
   const bezet = Object.keys(opstelling);
   const slots = slotsForCount(formatie, bezet.length).filter((s) => opstelling[s.id]);
@@ -4242,8 +4759,10 @@ function tekenVeld(blok, spelers, formationId, opties = {}) {
   const pionnen = slots.map((slot) => {
     const speler = zoek(opstelling[slot.id]);
     if (!speler) return null;
-    const cx = vx(slot.x), cy = vy(slot.y);
+    const cx = slot.x, cy = vy(slot.y, H);
     const uitgelicht = markeer.has(speler.id);
+    // De positie staat rechtsboven, tenzij daar een buurman staat: dan erboven.
+    const krap = slots.some((s) => s.x > cx && s.x - cx < 27 && Math.abs(vy(s.y, H) - cy) < 14);
     const groep = svgEl('g', {
       style: opties.opTik ? 'cursor:pointer' : '',
       onclick: opties.opTik ? () => opties.opTik(speler.id, slot.id) : null,
@@ -4251,28 +4770,32 @@ function tekenVeld(blok, spelers, formationId, opties = {}) {
       'aria-label': `${speler.naam}, ${slot.label}`,
       'data-speler': opties.sleep ? speler.id : null,
     },
-      uitgelicht ? svgEl('circle', { cx, cy, r: 11.5, fill: 'none', stroke: '#fff', 'stroke-width': 1.6, opacity: .9 }) : null,
+      // Onzichtbaar, maar wel raak: een vinger is groter dan een pion.
+      svgEl('circle', { class: 'raak', cx, cy: cy + 3, r: 13 }),
+      uitgelicht ? svgEl('circle', { cx, cy, r: 11, fill: 'none', stroke: '#fff', 'stroke-width': 1.6, opacity: .9 }) : null,
       svgEl('circle', { class: 'pion', cx, cy, r: 8.2, fill: ROLKLEUR[slot.role] || '#555' }),
       svgEl('text', { class: 'nr', x: cx, y: cy }, speler.nummer || initialen(speler.naam)),
-      opties.toonNamen === false ? null : svgEl('text', { class: 'naam', x: cx, y: cy + 14.5 }, voornaam(speler.naam)),
-      svgEl('text', { class: 'pos', x: cx, y: cy - 10.6 }, slot.label));
+      opties.toonNamen === false ? null : svgEl('text', { class: 'naam', x: cx, y: cy + 13.6 }, voornaam(speler.naam)),
+      svgEl('text', krap ? { class: 'pos', x: cx, y: cy - 10.2, 'text-anchor': 'middle' }
+        : { class: 'pos', x: cx + 9.4, y: cy - 5.4 }, slot.label));
     return groep;
   }).filter(Boolean);
 
   return svgEl('svg', {
-    class: 'veld', viewBox: `-9 -6 ${B + 18} ${H + 24}`, role: 'img',
+    class: 'veld', viewBox: `-8 -5 ${B + 16} ${H + 20}`, role: 'img',
     'aria-label': `Opstelling ${formatie.naam}`,
-  }, ...belijning(), ...pionnen);
+  }, ...belijning(H), ...pionnen);
 }
 
 /** Klein veldje om een opstelling te kiezen: alleen stippen, geen namen. */
 function tekenMiniVeld(formationId, grootte = 62) {
   const f = getFormation(formationId);
-  return svgEl('svg', { viewBox: `-6 -6 ${B + 12} ${H + 12}`, width: grootte, height: grootte * 1.44,
-    class: 'veld', 'aria-hidden': 'true' },
-    svgEl('rect', { class: 'gras-a', x: 0, y: 0, width: B, height: H }),
+  const H = 130;
+  return svgEl('svg', { viewBox: `-4 -4 ${B + 8} ${H + 8}`, width: grootte, height: Math.round(grootte * 1.28),
+    class: 'veld mini-veld', 'aria-hidden': 'true' },
+    svgEl('rect', { class: 'gras-a', x: -4, y: -4, width: B + 8, height: H + 8 }),
     svgEl('line', { class: 'lijn', x1: 0, y1: H / 2, x2: B, y2: H / 2 }),
-    ...f.slots.map((s) => svgEl('circle', { cx: vx(s.x), cy: vy(s.y), r: 6.5, fill: ROLKLEUR[s.role] })));
+    ...f.slots.map((s) => svgEl('circle', { class: 'stipje', cx: s.x, cy: H - (s.y / 100) * H, r: 7.5, fill: ROLKLEUR[s.role] })));
 }
 
 return { tekenVeld, tekenMiniVeld };
@@ -4286,11 +4809,12 @@ const { S, wijzig, wedstrijdSpelers, spelerMetId, plan, genereer, deelLink, klok
 const { getFormation, slotsForCount } = __mod("lib/formations.js");
 const { maakSleepbaar } = __mod("app/slepen.js");
 const { tekenVeld } = __mod("app/veld.js");
+const { meldMetHerstel } = __mod("app/herstel.js");
 
 let gekozenBlok = 0;
 
 function blokLabel(blok, w) {
-  const p = `K${blok.periode + 1}`;
+  const p = `P${blok.periode + 1}`; // geen K van kwart: K is de keeper
   return w.blokkenPerPeriode > 1 && !zonderWissels(w) ? `${p}${'abcd'[blok.deel] || blok.deel + 1}` : p;
 }
 
@@ -4298,7 +4822,9 @@ function schermSchema(ganaar) {
   const w = S.wedstrijd;
   if (!w || !w.blokken) {
     return h('div', { class: 'kaart' }, h('div', { class: 'leeg' },
-      h('p', {}, !w ? 'Er is nog geen wedstrijd gepland.' : 'Er is nog geen schema.'),
+      h('div', { class: 'leeg-ico' }, icoon('schema', 30)),
+      h('h2', {}, !w ? 'Er is nog geen wedstrijd gepland' : 'Er is nog geen schema'),
+      h('p', {}, 'Zet een wedstrijd klaar, dan verdeelt de app de speeltijd eerlijk over iedereen.'),
       h('button', { class: 'knop primair', onclick: () => {
         wijzig((s) => { s.ui.lijst = !w; });
         ganaar('opzet');
@@ -4326,7 +4852,7 @@ function schermSchema(ganaar) {
   kaart.appendChild(h('div', { class: 'kaart-kop' },
     h('h2', {}, 'Wisselschema'),
     h('span', { class: 'mini' }, `${w.periodes * w.periodeMin} min`)));
-  const rasterWrap = h('div', { class: 'schema-wrap' }, rasterTabel(w, p, spelers, formatie));
+  const rasterWrap = h('div', { class: 'schema-wrap', 'data-scroll': 'raster' }, rasterTabel(w, p, spelers, formatie, (i) => kiesBlok(i, true)));
   const [vanBlok, vanId] = [(x) => +x.split(':')[0], (x) => x.slice(x.indexOf(':') + 1)];
   maakSleepbaar(rasterWrap, {
     // Alleen binnen één blok; twee bankzitters ruilen verandert niets.
@@ -4343,19 +4869,18 @@ function schermSchema(ganaar) {
   });
   kaart.appendChild(rasterWrap);
   kaart.appendChild(h('p', { class: 'uitleg', style: { marginTop: '10px', marginBottom: '0' } },
-    'Sleep een vakje naar een ander vakje in dezelfde kolom om te ruilen, of tik erop. Een dikke rand betekent dat je het blok zelf hebt vastgezet.'));
+    'Tik op een vakje om te ruilen, of houd vast en sleep binnen de kolom. Een dikke rand: dat blok heb je zelf vastgezet.'));
   wrap.appendChild(kaart);
   const afwijking = afwijkingKaart();
   if (afwijking) wrap.appendChild(afwijking);
 
   // ---- blok voor blok
   gekozenBlok = Math.min(gekozenBlok, p.blokken.length - 1);
-  const kiezer = h('div', { class: 'segment', style: { marginBottom: '12px', overflowX: 'auto' } });
+  const kiezer = h('div', { class: 'segment blokkiezer', 'data-scroll': 'blokken' });
   p.blokken.forEach((b, i) => {
     kiezer.appendChild(h('button', { 'aria-pressed': String(i === gekozenBlok),
-      style: { minWidth: '58px', flex: 'none' },
-      onclick: () => { gekozenBlok = i; hertekenDetail(); } },
-      blokLabel(b, w), h('small', { style: { display: 'block', fontSize: '.64rem', opacity: '.7' } },
+      onclick: () => kiesBlok(i) },
+      blokLabel(b, w), h('small', {},
         `${Math.round(b.vanSec / 60)}-${Math.round(b.totSec / 60)}`)));
   });
   wrap.appendChild(kiezer);
@@ -4367,28 +4892,39 @@ function schermSchema(ganaar) {
     [...kiezer.children].forEach((k, i) => k.setAttribute('aria-pressed', String(i === gekozenBlok)));
   };
   hertekenDetail();
+  function kiesBlok(i, erheen = false) {
+    gekozenBlok = i;
+    hertekenDetail();
+    rasterWrap.querySelectorAll('.kolomkop').forEach((k, j) => k.setAttribute('aria-pressed', String(j === i)));
+    if (erheen) kiezer.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
 
   // ---- acties
-  wrap.appendChild(h('div', { class: 'knoprij niet-printen', style: { marginTop: '14px' } },
-    h('button', { class: 'knop', onclick: () => { genereer({ nieuweSeed: true }); melding('Nieuw schema gemaakt'); } },
-      icoon('vernieuw', 18), 'Andere variant'),
-    h('button', { class: 'knop', onclick: correctieSheet }, 'Minuten corrigeren'),
-    h('button', { class: 'knop', onclick: deelSheet }, icoon('deel', 18), 'Delen'),
-    h('button', { class: 'knop', onclick: () => window.print() }, 'Printen')));
+  wrap.appendChild(h('div', { class: 'gereedschap niet-printen' },
+    h('button', { onclick: deelSheet }, icoon('deel'), 'Delen'),
+    h('button', { onclick: () => {
+      const maak = () => { genereer({ nieuweSeed: true }); melding('Nieuw schema gemaakt'); };
+      if (w.status !== 'bezig') { maak(); return; }
+      bevestig('De wedstrijd is bezig', 'Een nieuw schema wist de gespeelde tijd van deze wedstrijd.', maak, { knop: 'Nieuw schema', gevaar: true });
+    } }, icoon('vernieuw'), 'Andere variant'),
+    h('button', { onclick: correctieSheet }, icoon('klok'), 'Minuten corrigeren'),
+    h('button', { onclick: () => window.print() }, icoon('print'), 'Printen')));
 
-  wrap.appendChild(h('button', { class: 'knop primair breed groot niet-printen', style: { marginTop: '10px' },
+  wrap.appendChild(h('div', { class: 'actiebalk niet-printen' }, h('button', { class: 'knop primair breed groot',
     onclick: () => {
       if (w.status === 'opzet') wijzig((s) => { s.wedstrijd.status = 'bezig'; });
       ganaar('live');
-    } }, icoon('live', 20), w.status === 'bezig' ? 'Terug naar de wedstrijd' : 'Wedstrijd starten'));
+    } }, icoon('live', 20), w.status === 'bezig' ? 'Terug naar de wedstrijd' : 'Wedstrijd starten')));
   return wrap;
 }
 
 // ------------------------------------------------------------------- raster
-function rasterTabel(w, p, spelers, formatie) {
+function rasterTabel(w, p, spelers, formatie, kiesBlok) {
+  const nu = w.status === 'bezig' ? p.blokken.findIndex((b) => !b.vast) : -1;
   const kopRij = h('tr', {}, h('th', { class: 'sp' }, 'Speler'),
-    ...p.blokken.map((b) => h('th', {}, blokLabel(b, w),
-      h('small', { style: { display: 'block', fontWeight: '500', opacity: '.75' } }, `${Math.round(b.vanSec / 60)}'`))),
+    ...p.blokken.map((b, i) => h('th', {}, h('button', { class: `kolomkop${i === nu ? ' nu' : ''}`, 'aria-pressed': String(i === gekozenBlok),
+      'aria-label': `Opstelling ${blokLabel(b, w)}, vanaf minuut ${Math.round(b.vanSec / 60)}`, onclick: () => kiesBlok(i) },
+      blokLabel(b, w), h('small', {}, `${Math.round(b.vanSec / 60)}'`)))),
     h('th', {}, 'Tot.'));
 
   const lijf = h('tbody', {});
@@ -4400,7 +4936,7 @@ function rasterTabel(w, p, spelers, formatie) {
       const gepind = !!(w.pins || {})[b.id];
       const speeltNiet = !kanSpelen(w, st.spelerId, b);
       const knop = h('button', {
-        class: `cel ${slot ? slot.role : speeltNiet ? 'weg' : 'bank'}${gepind ? ' vast' : ''}`,
+        class: `cel ${slot ? slot.role : speeltNiet ? 'weg' : 'bank'}${gepind ? ' vast' : ''}${b.vast ? ' gespeeld' : ''}`,
         disabled: b.vast,
         title: `${st.naam} · ${blokLabel(b, w)}`,
         // blokIndex:spelerId, zodat slepen weet in welke kolom het speelt
@@ -4458,13 +4994,12 @@ function blokDetail(w, p, spelers, formatie, i) {
           'data-speler': blok.vast || uit ? null : q.id,
           style: uit ? { opacity: '.45' } : {},
           onclick: () => ruilSheet(w, p, i, q.id) },
-          h('i', { class: 'dot' }), q.naam, uit ? h('span', { class: 'mini' }, '· niet inzetbaar') : null);
+          q.naam, uit ? h('span', { class: 'mini' }, '· niet inzetbaar') : null);
       })));
   }
   if (!blok.vast) {
     kaart.appendChild(h('p', { class: 'uitleg', style: { marginTop: '10px', marginBottom: 0 } },
-      bank.length ? 'Sleep een speler naar een ander om ze te ruilen, ook van en naar de bank. Of tik erop.'
-        : 'Sleep een speler naar een ander om van plek te ruilen. Of tik erop.'));
+      'Tik op een speler om te ruilen. Of houd vast en sleep hem naar een ander.'));
     maakSleepbaar(kaart, {
       // Twee bankzitters ruilen verandert niets; wie er niet is, kan niet in het veld.
       mag: (a, b) => kanSpelen(w, a, blok) && kanSpelen(w, b, blok)
@@ -4518,9 +5053,9 @@ function ruilSheet(w, p, blokIndex, spelerId) {
       const formatie = getFormation(w.formationId);
       const label = zijnSlot ? (formatie.slots.find((s) => s.id === zijnSlot) || {}).label : 'bank';
       if (!mijnSlot && !zijnSlot) continue; // twee bankzitters ruilen heeft geen effect
-      lijst.appendChild(h('button', { class: 'spelerrij', style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
+      lijst.appendChild(h('button', { class: 'spelerrij',
         onclick: () => { ruil(w, blok, spelerId, q.id); sluit(); } },
-        h('div', { class: 'bal' }, label),
+        h('div', { class: `bal ${zijnSlot ? (formatie.slots.find((s) => s.id === zijnSlot) || {}).role : ''}` }, label),
         h('div', { class: 'naam' }, q.naam)));
     }
     c.appendChild(lijst);
@@ -4532,7 +5067,7 @@ function ruilSheet(w, p, blokIndex, spelerId) {
 function ruil(w, blok, a, b) {
   const voor = speeltijden();
   ruilBlok(blok.id, a, b);
-  melding(ruilTekst(voor, speeltijden(), [a, b]));
+  meldMetHerstel(ruilTekst(voor, speeltijden(), [a, b]));
 }
 
 /** Speeltijd per speler (seconden) volgens het schema zoals het nu staat. */
@@ -4599,7 +5134,7 @@ function afwijkingKaart() {
       + '. Het schema laat dit zo en past niets anders aan.'),
     h('button', { class: 'knop', onclick: () => {
       herverdeel();
-      melding('Rest van het schema weer eerlijk verdeeld');
+      meldMetHerstel('Rest van het schema weer eerlijk verdeeld');
     } }, 'Eerlijk herverdelen'));
 }
 
@@ -4758,33 +5293,30 @@ __defs["app/scherm-live.js"] = function () {
 // Scherm: de wedstrijd zelf. Klok, huidige opstelling, en de twee knoppen
 // waar het langs de lijn om draait: "wissel gedaan" en "speler eruit".
 
-const { h, icoon, toonSheet, bevestig, melding, mmss, minutenTekst, piep, tril, voornaam } = __mod("app/ui.js");
-const { S, wijzig, wedstrijdSpelers, spelerMetId, plan, klokStand, klokStart, klokPauze, klokZet, klokAutoPauze, periodeGrens, herplanNu, bevestigWissel, rondAf, kanTerug, draaiTerug, noteerGoal, schrapGoal, echteWissel, ruilLive, zonderWissels } = __mod("app/store.js");
+const { h, icoon, toonSheet, bevestig, melding, mmss, minutenTekst, tril, voornaam } = __mod("app/ui.js");
+const { S, wijzig, wedstrijdSpelers, spelerMetId, plan, klokStand, klokStart, klokPauze, klokZet, herplanNu, bevestigWissel, rondAf, kanTerug, draaiTerug, noteerGoal, schrapGoal, echteWissel, ruilLive, zonderWissels, gespeeldTot, speelduur } = __mod("app/store.js");
 const { getFormation } = __mod("lib/formations.js");
 const { totaleSpeeltijd } = __mod("lib/schedule.js");
 const { maakSleepbaar } = __mod("app/slepen.js");
+const { actiefBlokIndex, periodeVan, resterend } = __mod("app/klok.js");
 const { tekenVeld } = __mod("app/veld.js");
+const { meldMetHerstel } = __mod("app/herstel.js");
 const { blokLabel, afwijkingKaart, speeltijden, ruilTekst, correctieSheet } = __mod("app/scherm-schema.js");
 const { gastSheet } = __mod("app/scherm-opzet.js");
 const { stand, plusMin, verloop, goalMinuut } = __mod("lib/score.js");
 
 let tikkers = [];
-const gemeld = new Set();
 
 function tikLive() { for (const f of tikkers) f(); }
 
-/** Het blok dat nu gespeeld wordt: het eerste dat nog niet is afgetekend. */
-function actiefBlokIndex(blokken) {
-  const i = blokken.findIndex((b) => !b.vast);
-  return i < 0 ? blokken.length - 1 : i;
-}
-
-function schermLive(ganaar, herteken) {
+function schermLive(ganaar) {
   tikkers = [];
   const w = S.wedstrijd;
   if (!w || !w.blokken) {
     return h('div', { class: 'kaart' }, h('div', { class: 'leeg' },
-      h('p', {}, !w ? 'Er is nog geen wedstrijd gepland.' : 'Nog geen wedstrijd om te spelen.'),
+      h('div', { class: 'leeg-ico' }, icoon('klok', 30)),
+      h('h2', {}, !w ? 'Er is nog geen wedstrijd gepland' : 'Nog geen schema om te spelen'),
+      h('p', {}, 'Zodra het schema klaar is, loopt hier de klok en zie je wie er wanneer wisselt.'),
       h('button', { class: 'knop primair', onclick: () => {
         wijzig((s) => { s.ui.lijst = !w; });
         ganaar('opzet');
@@ -4800,7 +5332,6 @@ function schermLive(ganaar, herteken) {
   // zonder wissel (niemand op de bank) slaan we over: daar hoef je niets.
   const volgendeIdx = p.wissels.findIndex((x, j) => j >= idx && echteWissel(x));
   const volgendeSec = volgendeIdx >= 0 ? p.blokken[volgendeIdx].totSec : null;
-  let afgevinkt = false;
   // Wie er bij die wissel in en uit gaat, om alvast te kunnen roepen.
   const volgende = volgendeIdx >= 0 ? p.wissels[volgendeIdx] : null;
   const wie = !volgende ? [] : [
@@ -4810,37 +5341,55 @@ function schermLive(ganaar, herteken) {
   const plekken = !volgende ? '' : volgende.verplaatst.map((x) => `${voornaam(x.naam)} → ${x.naar}`).join(' · ');
   const wrap = h('div', {});
 
-  // ------------------------------------------------------------- klokkaart
-  const klokEl = h('div', { class: 'klok' }, '0:00');
+  // ------------------------------------------------- scorebord: stand en klok
+  const { wij, zij } = stand(w.doelpunten);
+  const klokEl = h('div', { class: 'klok', onclick: klokSheet }, '0:00');
   const kwartEl = h('div', { class: 'kwartlabel' }, '');
-  const balk = h('div', { class: 'balk' }, h('i', { style: { width: '0%' } }));
-  const restEl = h('div', { class: 'tot-wissel' });
+  const startKnop = h('button', { class: 'knop startknop' });
+  const doelpunt = (wie) => () => {
+    noteerGoal(wie);
+    tril(60);
+    const s = stand(S.wedstrijd.doelpunten);
+    meldMetHerstel(`${wie === 'wij' ? 'Goal!' : 'Tegengoal'} ${s.wij}–${s.zij}`);
+  };
+  const kant = (wie, naam, aantal, knop) => h('div', { class: `kant ${wie}` },
+    h('small', {}, naam), h('b', {}, String(aantal)), knop);
+
+  // De hele wedstrijd als balk: één vakje per periode, met een streepje bij elke wissel onderweg.
+  const periodeSec = w.periodeMin * 60;
+  const vakjes = Array.from({ length: w.periodes }, (_, i) => h('i', {}, h('b', {}),
+    ...p.wissels.filter((x) => echteWissel(x) && x.opSec > i * periodeSec && x.opSec < (i + 1) * periodeSec)
+      .map((x) => h('u', { style: { left: `${((x.opSec - i * periodeSec) / periodeSec) * 100}%` } }))));
+
+  const lijst = verloop(w.doelpunten);
+  const bord = h('section', { class: 'scorebord scorekaart', 'aria-label': 'Klok en stand' },
+    h('div', { class: 'bord-kop' }, kwartEl,
+      h('button', { class: 'bordknop', onclick: klokSheet }, icoon('klok', 15), 'Bijstellen')),
+    h('div', { class: 'stand', role: 'group', 'aria-label': `Stand ${wij} tegen ${zij}` },
+      kant('wij', 'Wij', wij, h('button', { class: 'knop scoreknop wij', onclick: doelpunt('wij') }, 'Goal')),
+      h('div', { class: 'midden' }, klokEl, startKnop),
+      kant('zij', w.tegenstander || 'Zij', zij, h('button', { class: 'knop scoreknop zij', onclick: doelpunt('zij') }, 'Tegengoal'))),
+    h('div', { class: 'verloop', 'aria-hidden': 'true' }, ...vakjes),
+    lijst.length ? h('div', { class: 'goals', 'data-scroll': 'goals' }, ...lijst.map((d) =>
+      h('button', { class: `goalchip ${d.wie}`, onclick: () => goalSheet(d) },
+        `${goalMinuut(d.sec)}' · ${d.wij}-${d.zij}`))) : null);
+  wrap.appendChild(bord);
+  volgScorebord(bord);
+
+  // ------------------------------------------------- de volgende wissel, of het alarm
   // Zonder wissels (niet meer spelers dan plekken) valt er niets af te tellen.
   const geenWissels = zonderWissels(w);
-  restEl.hidden = geenWissels;
-  const startKnop = h('button', { class: 'knop primair groot', style: { flex: '2' } });
-
-  const klokKaart = h('div', { class: 'kaart klok-kaart' }, kwartEl, klokEl, balk, restEl,
-    h('div', { class: 'knoprij', style: { marginTop: '12px' } },
-      h('button', { class: 'knop groot', onclick: klokSheet }, 'Bijstellen'),
-      startKnop));
-  klokEl.style.cursor = 'pointer';
-  klokEl.addEventListener('click', klokSheet);
-  wrap.appendChild(klokKaart);
-
-  // ------------------------------------------------------------- score
-  wrap.appendChild(scoreKaart(w));
-
-  // ------------------------------------------------------ wisselmelding
+  const restEl = h('div', { class: 'tot-wissel' });
   const alarmVak = h('div', {});
+  wrap.appendChild(restEl);
   wrap.appendChild(alarmVak);
 
   // ------------------------------------------------------ huidige opstelling
-  const veldKaart = h('div', { class: 'kaart' });
+  const veldKaart = h('div', { class: 'kaart veldkaart' });
   veldKaart.appendChild(h('div', { class: 'kaart-kop' },
-    h('h2', {}, `Nu op het veld`),
+    h('h2', {}, 'Nu op het veld'),
     h('span', { class: 'mini' }, `${blokLabel(blok, w)} · tot ${Math.round(blok.totSec / 60)} min`)));
-  veldKaart.appendChild(tekenVeld(blok, wedstrijdSpelers(), w.formationId, { sleep: true }));
+  veldKaart.appendChild(tekenVeld(blok, wedstrijdSpelers(), w.formationId, { sleep: true, opTik: (id) => spelerSheet(id) }));
 
   const opVeld = new Set(Object.values(blok.opstelling));
   // `tot` is null na een rondje door JSON (Infinity bestaat daar niet): dan speelt hij gewoon mee.
@@ -4848,57 +5397,107 @@ function schermLive(ganaar, herteken) {
   const bank = w.selectie.map((id) => spelerMetId(id))
     .filter((q) => q && !opVeld.has(q.id));
   if (bank.length) {
-    veldKaart.appendChild(h('div', { class: 'tussenkop' }, 'Bank'));
-    veldKaart.appendChild(h('div', { class: 'chiprij' }, ...bank.map((q) => {
+    veldKaart.appendChild(h('div', { class: 'bankrij' }, h('span', { class: 'tussenkop' }, 'Bank'), ...bank.map((q) => {
       const uit = isEruit(q.id);
-      return h('span', { class: 'chip', style: uit ? { opacity: '.5' } : {}, 'data-speler': uit ? null : q.id },
-        h('i', { class: 'dot' }), q.naam, uit ? h('span', { class: 'mini' }, '· eruit') : null);
+      return h('button', { class: `chip${uit ? ' eruit' : ''}`, 'data-speler': uit ? null : q.id, onclick: () => spelerSheet(q.id) },
+        q.naam, uit ? h('span', { class: 'mini' }, 'eruit') : null);
     })));
   }
-  veldKaart.appendChild(h('p', { class: 'mini', style: { margin: '10px 0 0' } },
-    bank.some((q) => !isEruit(q.id))
-      ? 'Wil je nu wisselen of iemand van plek laten ruilen? Sleep de ene speler naar de andere. De rest van het schema past zich aan.'
-      : 'Wil je iemand nu van plek laten ruilen? Sleep de ene speler naar de andere.'));
+  veldKaart.appendChild(h('p', { class: 'mini tip' }, 'Tik op een speler om te wisselen. Of houd vast en sleep hem naar een ander.'));
   maakSleepbaar(veldKaart, {
     // Wie eruit is, komt niet terug via slepen; twee bankzitters ruilen doet niets.
     mag: (a, b) => !isEruit(a) && !isEruit(b) && (opVeld.has(a) || opVeld.has(b)),
-    opRuil: (a, b) => {
-      const naam = (id) => voornaam(spelerMetId(id)?.naam);
-      const [erin, eruit] = opVeld.has(a) ? [b, a] : [a, b];
-      const voor = speeltijden();
-      ruilLive(a, b);
-      tril(60);
-      const verschil = ruilTekst(voor, speeltijden(), [a, b]);
-      melding(opVeld.has(a) && opVeld.has(b) ? `${naam(a)} en ${naam(b)} ruilen van plek` : `${naam(erin)} erin, ${naam(eruit)} eruit · ${verschil}`);
-    },
+    opRuil: ruilNuEnMeld,
     label: (id) => voornaam(spelerMetId(id)?.naam),
   });
   wrap.appendChild(veldKaart);
 
+  function ruilNuEnMeld(a, b) {
+    const naam = (id) => voornaam(spelerMetId(id)?.naam);
+    const [erin, eruit] = opVeld.has(a) ? [b, a] : [a, b];
+    const voor = speeltijden();
+    ruilLive(a, b);
+    tril(60);
+    const verschil = ruilTekst(voor, speeltijden(), [a, b]);
+    meldMetHerstel(opVeld.has(a) && opVeld.has(b) ? `${naam(a)} en ${naam(b)} ruilen van plek` : `${naam(erin)} erin, ${naam(eruit)} eruit · ${verschil}`);
+  }
+
+  /** Alles wat je nu met één speler kunt: wisselen, eruit halen, of weer mee laten doen. */
+  function spelerSheet(id) {
+    const q = spelerMetId(id);
+    if (!q) return;
+    const formatie = getFormation(w.formationId);
+    const plek = (x) => {
+      const sid = Object.keys(blok.opstelling).find((k) => blok.opstelling[k] === x);
+      return sid ? formatie.slots.find((y) => y.id === sid) : null;
+    };
+    const mijn = plek(id);
+    const t = klokStand();
+    toonSheet(q.naam, (c, sluit) => {
+      c.appendChild(h('p', { class: 'uitleg' },
+        `${mijn ? `Staat nu op ${mijn.label}` : isEruit(id) ? 'Doet niet meer mee' : 'Zit nu op de bank'} · ${minutenTekst(gespeeldTot(p, id, t))} gespeeld`));
+      if (isEruit(id)) {
+        c.appendChild(h('button', { class: 'knop primair breed groot', onclick: () => {
+          sluit();
+          herplanNu(t, [{ type: 'terug', spelerId: id }]);
+          meldMetHerstel(`${q.naam} doet weer mee`);
+        } }, 'Doet weer mee'));
+        return;
+      }
+      const rij = (x) => {
+        const s = plek(x.id);
+        return h('button', { class: 'spelerrij', onclick: () => { sluit(); ruilNuEnMeld(id, x.id); } },
+          h('div', { class: `bal ${s ? s.role : ''}` }, s ? s.label : 'bank'),
+          h('div', { class: 'naam' }, x.naam, h('small', {}, `${minutenTekst(gespeeldTot(p, x.id, t))} gespeeld`)),
+          icoon('ruil', 18));
+      };
+      const anderen = w.selectie.map((x) => spelerMetId(x)).filter((x) => x && x.id !== id && !isEruit(x.id));
+      const opBank = anderen.filter((x) => !opVeld.has(x.id));
+      const inVeld = anderen.filter((x) => opVeld.has(x.id));
+      if (mijn && opBank.length) c.append(h('div', { class: 'tussenkop' }, 'Eruit, en erin komt'), ...opBank.map(rij));
+      c.append(h('div', { class: 'tussenkop' }, mijn ? 'Van plek ruilen met' : 'Erin, in plaats van'), ...inVeld.map(rij));
+      if (mijn) {
+        c.appendChild(h('button', { class: 'knop gevaar breed', style: { marginTop: '16px' },
+          onclick: () => { sluit(); doeUitval(q, t); } }, icoon('medisch', 18), 'Kan niet verder'));
+      }
+    });
+  }
+
   // ------------------------------------------------------------- knoppen
   wrap.appendChild(h('div', { class: 'knoprij' },
     h('button', { class: 'knop gevaar groot', style: { flex: '1 1 100%' }, onclick: () => uitvalSheet(p, idx) },
-      '🚑 Speler kan niet verder'),
-    h('button', { class: 'knop', onclick: () => erbijSheet(p) }, 'Speler erbij'),
-    h('button', { class: 'knop', onclick: () => ganaar('schema') }, 'Heel schema'),
+      icoon('medisch', 20), 'Speler kan niet verder'),
+    h('button', { class: 'knop', onclick: () => erbijSheet(p) }, icoon('erbij', 18), 'Speler erbij'),
+    h('button', { class: 'knop', onclick: () => ganaar('schema') }, icoon('schema', 18), 'Heel schema'),
     kanTerug() ? h('button', { class: 'knop', onclick: () => {
       melding(draaiTerug() ? 'Laatste stap teruggedraaid' : 'Er is niets meer terug te draaien');
     } }, icoon('terug', 17), 'Ongedaan') : null));
 
   // ------------------------------------------------------------- speeltijd
   const tijdKaart = h('div', { class: 'kaart', style: { marginTop: '12px' } });
-  tijdKaart.appendChild(h('h3', {}, 'Speeltijd vandaag'));
+  tijdKaart.appendChild(h('div', { class: 'kaart-kop' }, h('h3', {}, 'Speeltijd vandaag'), h('span', { class: 'mini' }, 'gespeeld / gepland')));
   const maxSec = Math.max(1, ...p.statistieken.map((s) => s.speelSec));
   const pm = (w.doelpunten || []).length ? plusMin(w.doelpunten) : null;
-  for (const st of p.statistieken) {
-    tijdKaart.appendChild(h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', padding: '3px 0' } },
-      h('span', { style: { width: '78px', fontSize: '.84rem', fontWeight: '600', overflow: 'hidden',
-        textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, voornaam(st.naam)),
-      h('div', { style: { flex: '1', height: '16px', background: 'var(--vlak-2)', borderRadius: '5px', overflow: 'hidden' } },
-        h('i', { style: { display: 'block', height: '100%', width: `${(st.speelSec / maxSec) * 100}%`,
-          background: opVeld.has(st.spelerId) ? 'var(--accent)' : 'var(--bank)', borderRadius: '5px' } })),
-      h('span', { class: 'saldo', style: { width: '48px', textAlign: 'right' } }, minutenTekst(st.speelSec)),
+  const tijdRijen = p.statistieken.map((st) => {
+    const vol = h('i', { class: 'vol' });
+    const tekst = h('span', { class: 'saldo' });
+    tijdKaart.appendChild(h('div', { class: `tijdrij${opVeld.has(st.spelerId) ? ' speelt' : ''}` },
+      h('span', { class: 'wie' }, voornaam(st.naam)),
+      h('div', { class: 'staaf' }, h('i', { style: { width: `${(st.speelSec / maxSec) * 100}%` } }), vol),
+      tekst,
       pm ? plusMinLabel(pm[st.spelerId]) : null));
+    return { st, vol, tekst };
+  });
+  let tijdStap = -1;
+  function verversSpeeltijd(t) {
+    const stap = Math.floor(t / 10);
+    if (stap === tijdStap) return; // elke tien seconden is vaak genoeg
+    tijdStap = stap;
+    for (const { st, vol, tekst } of tijdRijen) {
+      const sec = Math.min(st.speelSec, gespeeldTot(p, st.spelerId, t));
+      vol.style.width = `${(sec / maxSec) * 100}%`;
+      tekst.replaceChildren(h('b', {}, String(Math.round(sec / 60))), ` / ${Math.round(st.speelSec / 60)}`);
+    }
   }
   if (pm) tijdKaart.appendChild(h('p', { class: 'mini', style: { margin: '8px 0 0' } },
     'Rechts: doelpunten voor en tegen terwijl de speler in het veld stond.'));
@@ -4912,127 +5511,99 @@ function schermLive(ganaar, herteken) {
   wrap.appendChild(afrondenOnderaan);
 
   function afronden() {
+    const duur = speelduur(w);
     bevestig('Wedstrijd afronden?',
-      'De gespeelde minuten worden bijgeschreven in het seizoenssaldo en de wedstrijd gaat naar het archief.',
-      () => { rondAf(); ganaar('archief'); melding('Wedstrijd opgeslagen'); }, { knop: 'Afronden' });
+      (duur < totaal ? `De klok staat op ${minutenTekst(duur)} van de ${minutenTekst(totaal)}. Alleen die tijd telt mee. Klopt dat niet, stel de klok dan eerst bij. ` : '')
+      + 'De gespeelde minuten worden bijgeschreven in het seizoenssaldo en de wedstrijd gaat naar het archief.',
+      () => { rondAf(); ganaar('archief'); meldMetHerstel('Wedstrijd opgeslagen'); }, { knop: 'Afronden' });
   }
 
   // ------------------------------------------------------------- de klok
+  // Loopt vier keer per seconde. Alleen aanraken wat veranderd is: anders
+  // verdwijnt een knop onder je vinger, en kost het batterij.
+  let vorigBeeld = '';
   function ververs() {
     const t = klokStand();
     const loopt = w.klok.loopt;
-    const periode = Math.min(w.periodes - 1, Math.floor(t / (w.periodeMin * 60)));
-    // De klok telt af: hoeveel er nog over is van deze periode. Naar boven
-    // afgerond, zodat hij bij de aftrap op 15:00 staat en niet op 14:59.
-    const overInPeriode = t >= totaal ? 0 : Math.ceil((periode + 1) * w.periodeMin * 60 - t);
-    klokEl.textContent = mmss(overInPeriode);
-    klokEl.setAttribute('aria-label', `Nog ${mmss(overInPeriode)} in periode ${periode + 1}`);
-    klokEl.classList.toggle('pauze', !loopt);
-
-    kwartEl.textContent = w.klok.pauzeReden === 'rust'
-      ? `rust na periode ${periode + (t >= (periode + 1) * w.periodeMin * 60 ? 1 : 0)}`
-      : w.klok.pauzeReden === 'einde' ? 'einde wedstrijd'
-      : `periode ${periode + 1} van ${w.periodes}${loopt ? '' : ' · gepauzeerd'}`;
-
-    // Aftellen naar de volgende echte wissel. Zijn die er niet meer, dan
-    // naar het eind van de periode.
-    const periodeEind = Math.min(totaal, (Math.floor(Math.min(t, totaal - 1) / (w.periodeMin * 60)) + 1) * w.periodeMin * 60);
-    const doel = volgendeSec ?? periodeEind;
-    const rest = doel - t;
-    const vanaf = volgendeSec === null ? periodeEind - w.periodeMin * 60 : blok.vanSec;
-    const deel = Math.max(0, Math.min(1, (t - vanaf) / Math.max(1, doel - vanaf)));
-    balk.firstChild.style.width = `${deel * 100}%`;
-    balk.classList.toggle('bijna', volgendeSec !== null && rest <= 120 && rest > 0);
-    balk.classList.toggle('nu', rest <= 0);
-
-    if (geenWissels) {
-      restEl.replaceChildren();
-    } else if (volgendeSec !== null) {
-      // Groot in beeld: over hoeveel tijd, en wie erin en eruit gaat.
-      // Valt de wissel op de rust, dan zegt de klok erboven het al.
-      const bijRust = volgendeSec === periodeEind && rest > 0;
-      restEl.className = `tot-wissel groot${rest <= 0 ? ' nu' : rest <= 120 && !bijRust ? ' bijna' : ''}`;
-      restEl.replaceChildren(...[
-        h('div', { class: 'label' }, rest <= 0 ? 'Nu wisselen' : bijRust ? (doel >= totaal ? 'Wissel aan het eind' : 'Wissel bij de rust') : 'Volgende wissel over'),
-        rest > 0 && !bijRust ? h('div', { class: 'tijd' }, mmss(Math.ceil(rest))) : null,
-        wie.length ? h('div', { class: 'wie' }, ...wie.map((x) => h('span', { class: x.soort }, x.tekst))) : null,
-        plekken ? h('div', { class: 'plekken' }, plekken) : null,
-      ].filter(Boolean));
-    } else {
-      restEl.className = 'tot-wissel';
-      restEl.replaceChildren(rest > 0
-        ? h('span', {}, 'nog ', h('b', {}, mmss(Math.ceil(rest))), doel >= totaal ? ' tot het einde' : ' tot de rust')
-        : h('span', {}, doel >= totaal ? 'einde wedstrijd' : 'rust'));
-    }
-
-    // Is de tijd om, dan is er niets om mee verder te gaan: de knop bovenin
-    // rondt de wedstrijd af en die onderaan is dan overbodig.
+    const periode = periodeVan(w, t);
     const afgelopen = !loopt && t >= totaal;
+    const over = resterend(w, t);
+    const periodeEind = Math.min(totaal, (periode + 1) * periodeSec);
+    const rest = volgendeSec === null ? null : Math.ceil(volgendeSec - t);
+    const wisselNu = t >= blok.totSec && echteWissel(komendeWissel);
+
+    vakjes.forEach((v, i) => {
+      v.firstChild.style.width = `${Math.max(0, Math.min(1, (t - i * periodeSec) / periodeSec)) * 100}%`;
+    });
+    verversSpeeltijd(t);
+
+    const beeld = [over, loopt, w.klok.pauzeReden, rest, wisselNu, afgelopen, t === 0].join();
+    if (beeld === vorigBeeld) return;
+    vorigBeeld = beeld;
+
+    klokEl.textContent = mmss(over);
+    klokEl.setAttribute('aria-label', `Nog ${mmss(over)} in periode ${periode + 1}`);
+    klokEl.classList.toggle('pauze', !loopt);
+    kwartEl.textContent = w.klok.pauzeReden === 'rust'
+      ? `rust na periode ${periode + (t >= (periode + 1) * periodeSec ? 1 : 0)}`
+      : w.klok.pauzeReden === 'einde' ? 'einde wedstrijd'
+      : `periode ${periode + 1} van ${w.periodes}${loopt || t === 0 ? '' : ' · gepauzeerd'}`;
+
+    startKnop.hidden = afgelopen;
+    startKnop.classList.toggle('loopt', loopt);
+    const stand = loopt ? 'Pauze' : t === 0 ? 'Aftrap' : 'Verder';
+    if (startKnop.textContent !== stand) startKnop.replaceChildren(icoon(loopt ? 'pauze' : 'start', 18), stand);
+    startKnop.onclick = () => (loopt ? klokPauze('hand') : klokStart());
+    // Is de tijd om, dan staat de knop om af te ronden al bovenaan.
     afrondenOnderaan.hidden = afgelopen;
-    startKnop.replaceChildren(afgelopen ? 'Wedstrijd afronden' : loopt ? '⏸ Pauze' : t === 0 ? '▶ Aftrap' : '▶ Verder');
-    startKnop.onclick = afgelopen ? afronden : () => (loopt ? klokPauze('hand') : klokStart());
 
-    // Automatisch stoppen aan het eind van een periode; de klok loopt in het
-    // echt ook niet door tijdens het limonadekwartier.
-    const grens = periodeGrens(w, t);
-    if (grens !== null) {
-      klokAutoPauze(grens, grens >= totaal ? 'einde' : 'rust');
-      sein();
-    }
+    toonVolgende(rest, wisselNu || afgelopen, periodeEind);
+    toonAlarm(wisselNu, afgelopen);
+  }
 
-    // Een wisselmoment waarop niets verandert: stil afvinken, geen alarm.
-    // Eén keer: tot het scherm opnieuw getekend is, tikt deze klok nog door.
-    if (t >= blok.totSec && komendeWissel && !echteWissel(komendeWissel)) {
-      if (!afgevinkt) { afgevinkt = true; bevestigWissel(idx, blok.totSec, { vanzelf: true }); }
+  // Over hoeveel tijd de volgende wissel is, en wie erin en eruit gaat.
+  // Valt de wissel op de rust, dan zegt de klok erboven het al.
+  function toonVolgende(rest, verberg, periodeEind) {
+    restEl.hidden = geenWissels || verberg;
+    if (restEl.hidden) return;
+    if (rest === null) {
+      restEl.className = 'tot-wissel';
+      restEl.replaceChildren('Er zijn geen wissels meer in deze wedstrijd.');
       return;
     }
-
-    // Wisselmelding
-    const wisselNu = t >= blok.totSec;
-    const sleutel = `${w.id}:${blok.id}`;
-    if (wisselNu && komendeWissel && !gemeld.has(sleutel)) { gemeld.add(sleutel); sein(); }
-    toonAlarm(wisselNu);
+    const bijRust = volgendeSec === periodeEind;
+    restEl.className = `tot-wissel groot${rest <= 120 && !bijRust ? ' bijna' : ''}`;
+    restEl.replaceChildren(
+      h('div', {},
+        h('div', { class: 'label' }, bijRust ? (volgendeSec >= totaal ? 'Wissel aan het eind' : 'Wissel bij de rust') : 'Volgende wissel over'),
+        bijRust ? '' : h('div', { class: 'tijd' }, mmss(rest))),
+      h('div', { class: 'wie' }, ...wie.map((x) => h('span', { class: x.soort }, x.tekst)),
+        plekken ? h('span', { class: 'plekken' }, plekken) : ''));
   }
 
-  function sein() {
-    if (S.instellingen.geluid) piep({ aantal: 3 });
-    if (S.instellingen.trillen) tril([180, 90, 180, 90, 260]);
-  }
-
-  function toonAlarm(actief) {
-    const alWeergegeven = alarmVak.dataset.aan === String(actief);
-    if (alWeergegeven) return;
-    alarmVak.dataset.aan = String(actief);
+  function toonAlarm(actief, afgelopen) {
+    const stand = `${actief}:${afgelopen}`;
+    if (alarmVak.dataset.stand === stand) return;
+    alarmVak.dataset.stand = stand;
     alarmVak.replaceChildren();
-    if (!actief) return;
-
-    if (!komendeWissel) {
-      alarmVak.appendChild(h('div', { class: 'kaart alarmkaart', style: { textAlign: 'center' } },
+    if (actief) {
+      alarmVak.appendChild(h('div', { class: 'kaart alarmkaart' },
+        h('h2', {}, 'Nu wisselen'),
+        ...komendeWissel.eruit.map((x) => beweging('uit', '↓', x.naam, `eruit (${x.van})`)),
+        ...komendeWissel.erin.map((x) => beweging('erin', '↑', x.naam, `erin als ${x.naar}`)),
+        ...komendeWissel.verplaatst.map((x) => beweging('schuif', '↔', x.naam, `${x.van} → ${x.naar}`)),
+        h('button', { class: 'knop primair breed groot', onclick: () => {
+          bevestigWissel(idx, klokStand());
+          tril(60);
+          meldMetHerstel('Wissel genoteerd');
+        } }, icoon('vink', 20), 'Wissel uitgevoerd')));
+    }
+    if (afgelopen) {
+      alarmVak.appendChild(h('div', { class: 'kaart eindkaart' },
         h('h2', {}, 'Einde wedstrijd'),
-        h('p', { class: 'uitleg' }, 'Rond de wedstrijd af om de speeltijd bij te schrijven.')));
-      return;
+        h('p', { class: 'uitleg' }, 'Rond de wedstrijd af om de speeltijd bij te schrijven.'),
+        h('button', { class: 'knop primair breed groot', onclick: afronden }, 'Wedstrijd afronden')));
     }
-    const kaart = h('div', { class: 'kaart alarmkaart' });
-    kaart.appendChild(h('h2', { style: { textAlign: 'center', marginBottom: '10px' } }, '🔔 Wisselen'));
-    for (const x of komendeWissel.eruit) {
-      kaart.appendChild(h('div', { class: 'beweging uit' }, h('span', { class: 'pijl' }, '↓'),
-        h('b', {}, x.naam), h('span', {}, `eruit (${x.van})`)));
-    }
-    for (const x of komendeWissel.erin) {
-      kaart.appendChild(h('div', { class: 'beweging erin' }, h('span', { class: 'pijl' }, '↑'),
-        h('b', {}, x.naam), h('span', {}, `erin als ${x.naar}`)));
-    }
-    for (const x of komendeWissel.verplaatst) {
-      kaart.appendChild(h('div', { class: 'beweging schuif' }, h('span', { class: 'pijl' }, '↔'),
-        h('b', {}, x.naam), h('span', {}, `${x.van} → ${x.naar}`)));
-    }
-    kaart.appendChild(h('button', { class: 'knop primair breed groot', style: { marginTop: '12px' },
-      onclick: () => {
-        bevestigWissel(idx, klokStand());
-        melding('Wissel genoteerd');
-        herteken();
-      } }, 'Wissel uitgevoerd'));
-    alarmVak.appendChild(kaart);
   }
 
   function klokSheet() {
@@ -5054,34 +5625,28 @@ function schermLive(ganaar, herteken) {
   return wrap;
 }
 
-// ---------------------------------------------------------------- score
-function scoreKaart(w) {
-  const { wij, zij } = stand(w.doelpunten);
-  const kaart = h('div', { class: 'kaart scorekaart' });
-  kaart.appendChild(h('div', { class: 'stand', 'aria-label': `Stand ${wij} tegen ${zij}` },
-    h('div', {}, h('b', {}, String(wij)), h('small', {}, 'wij')),
-    h('span', { class: 'streep' }, '–'),
-    h('div', {}, h('b', {}, String(zij)), h('small', {}, w.tegenstander || 'zij'))));
-  kaart.appendChild(h('div', { class: 'scoreknoppen' },
-    h('button', { class: 'knop scoreknop wij', onclick: () => { noteerGoal('wij'); tril(60); } }, '⚽ Goal'),
-    h('button', { class: 'knop scoreknop zij', onclick: () => { noteerGoal('zij'); tril(60); } }, 'Tegengoal')));
+const beweging = (soort, pijl, naam, wat) => h('div', { class: `beweging ${soort}` },
+  h('span', { class: 'pijl' }, pijl), h('b', {}, naam), h('span', {}, wat));
 
-  const lijst = verloop(w.doelpunten);
-  if (lijst.length) {
-    kaart.appendChild(h('div', { class: 'chiprij', style: { marginTop: '10px' } }, ...lijst.map((d) =>
-      h('button', { class: `chip goalchip ${d.wie}`, onclick: () => goalSheet(d) },
-        `${goalMinuut(d.sec)}' · ${d.wij}-${d.zij}`))));
-  }
-  return kaart;
+// Is het scorebord uit beeld gescrold, dan neemt het klokje in de kopbalk het over.
+let kijker = null;
+function volgScorebord(bord) {
+  kijker?.disconnect();
+  if (typeof IntersectionObserver !== 'function') return;
+  kijker = new IntersectionObserver(([e]) => {
+    document.documentElement.classList.toggle('bord-uit-beeld', !e.isIntersecting && bord.isConnected);
+  }, { rootMargin: '-70px 0px 0px 0px' });
+  kijker.observe(bord);
 }
 
+// ---------------------------------------------------------------- score
 function goalSheet(d) {
   const naam = (id) => voornaam((spelerMetId(id) || {}).naam);
   toonSheet(`${d.wie === 'wij' ? 'Goal' : 'Tegengoal'} · ${mmss(d.sec)}`, (c, sluit) => {
     c.appendChild(h('div', { class: 'tussenkop', style: { marginTop: 0 } }, 'Op het veld'));
     c.appendChild(h('p', {}, d.opVeld.map(naam).join(', ') || 'onbekend'));
     c.appendChild(h('div', { class: 'knoprij', style: { marginTop: '12px' } },
-      h('button', { class: 'knop gevaar', onclick: () => { schrapGoal(d.id); sluit(); melding('Doelpunt weggehaald'); } }, 'Weghalen'),
+      h('button', { class: 'knop gevaar', onclick: () => { schrapGoal(d.id); sluit(); meldMetHerstel('Doelpunt weggehaald'); } }, 'Weghalen'),
       h('button', { class: 'knop primair', style: { flex: '2' }, onclick: sluit }, 'Klopt')));
   });
 }
@@ -5110,13 +5675,12 @@ function uitvalSheet(p, idx) {
     for (const q of inzetbaar) {
       const slotId = Object.keys(blok.opstelling).find((sid) => blok.opstelling[sid] === q.id);
       const slot = slotId ? getFormation(w.formationId).slots.find((s) => s.id === slotId) : null;
-      const st = p.statistieken.find((x) => x.spelerId === q.id);
       lijst.appendChild(h('button', {
-        class: 'spelerrij', style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
+        class: 'spelerrij',
         onclick: () => { sluit(); doeUitval(q, t); } },
-        h('div', { class: 'bal' }, slot ? slot.label : 'bank'),
+        h('div', { class: `bal ${slot ? slot.role : ''}` }, slot ? slot.label : 'bank'),
         h('div', { class: 'naam' }, q.naam,
-          h('small', {}, `${st ? minutenTekst(st.speelSec) : '0 min'} gespeeld`))));
+          h('small', {}, `${minutenTekst(gespeeldTot(p, q.id, t))} gespeeld`))));
     }
     c.appendChild(lijst);
   });
@@ -5174,74 +5738,33 @@ function erbijSheet(p) {
     for (const id of uitgevallen) {
       const q = spelerMetId(id);
       if (!q) continue;
-      lijst.appendChild(h('button', { class: 'spelerrij', style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
-        onclick: () => { herplanNu(t, [{ type: 'terug', spelerId: id }]); sluit(); melding(`${q.naam} doet weer mee`); } },
+      lijst.appendChild(h('button', { class: 'spelerrij',
+        onclick: () => { herplanNu(t, [{ type: 'terug', spelerId: id }]); sluit(); meldMetHerstel(`${q.naam} doet weer mee`); } },
         h('div', { class: 'bal' }, '↩'), h('div', { class: 'naam' }, q.naam, h('small', {}, 'was eruit gehaald'))));
     }
     for (const q of nogNiet) {
-      lijst.appendChild(h('button', { class: 'spelerrij', style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
-        onclick: () => { herplanNu(t, [{ type: 'erin', spelerId: q.id }]); sluit(); melding(`${q.naam} sluit aan`); } },
+      lijst.appendChild(h('button', { class: 'spelerrij',
+        onclick: () => { herplanNu(t, [{ type: 'erin', spelerId: q.id }]); sluit(); meldMetHerstel(`${q.naam} sluit aan`); } },
         h('div', { class: 'bal' }, '+'), h('div', { class: 'naam' }, q.naam, h('small', {}, 'stond niet in de selectie'))));
     }
-    lijst.appendChild(h('button', { class: 'spelerrij', style: { width: '100%', textAlign: 'left', background: 'none', border: 0, borderBottom: '1px solid var(--rand)' },
+    lijst.appendChild(h('button', { class: 'spelerrij',
       onclick: () => gastSheet((g) => {
         herplanNu(t, [{ type: 'erin', spelerId: g.id }], { gast: g });
-        melding(`${g.naam} doet mee als gast`);
+        meldMetHerstel(`${g.naam} doet mee als gast`);
       }, { uitleg: `Iemand van een ander team valt in. Hij doet vanaf ${mmss(t)} mee, alleen in deze wedstrijd.` }) },
       h('div', { class: 'bal' }, '+'), h('div', { class: 'naam' }, 'Gastspeler', h('small', {}, 'iemand van een ander team, alleen vandaag'))));
     c.appendChild(lijst);
   });
 }
 
-return { tikLive, actiefBlokIndex, schermLive, plusMinLabel };
-};
-__defs["lib/score.js"] = function () {
-// De stand bijhouden, en per speler tellen wat er gebeurde terwijl hij op
-// het veld stond. Zonder DOM, zodat het ook in Node getest kan worden.
-//
-// Een doelpunt: { id, wie: 'wij' | 'zij', sec, opVeld: [spelerId, ...] }.
-// `opVeld` is een momentopname: wie er stond toen de bal erin ging. Dat is
-// genoeg voor de vraag langs de lijn: "met welke opstelling scoren we, en
-// wanneer krijgen we er een tegen?"
-
-function stand(doelpunten = []) {
-  let wij = 0, zij = 0;
-  for (const d of doelpunten) { if (d.wie === 'wij') wij++; else if (d.wie === 'zij') zij++; }
-  return { wij, zij };
-}
-
-/** Per speler: doelpunten voor en tegen terwijl hij in het veld stond. */
-function plusMin(doelpunten = []) {
-  const uit = {};
-  for (const d of doelpunten) {
-    for (const id of d.opVeld || []) {
-      const r = (uit[id] ||= { voor: 0, tegen: 0, saldo: 0 });
-      if (d.wie === 'wij') r.voor++; else r.tegen++;
-      r.saldo = r.voor - r.tegen;
-    }
-  }
-  return uit;
-}
-
-/** Tussenstand na elk doelpunt, in volgorde van de klok. */
-function verloop(doelpunten = []) {
-  let wij = 0, zij = 0;
-  return [...doelpunten].sort((a, b) => a.sec - b.sec).map((d) => {
-    if (d.wie === 'wij') wij++; else zij++;
-    return { ...d, wij, zij };
-  });
-}
-
-/** Minuut zoals op het wedstrijdformulier: een goal na 0:30 is in de 1e minuut. */
-const goalMinuut = (sec) => Math.max(1, Math.ceil(sec / 60));
-
-return { stand, plusMin, verloop, goalMinuut };
+return { tikLive, schermLive, plusMinLabel };
 };
 __defs["app/scherm-archief.js"] = function () {
 // Scherm: gespeelde wedstrijden en instellingen.
 
-const { h, toonSheet, bevestig, melding, datumTekst, minutenTekst, saldoTekst, voornaam, downloadBestand } = __mod("app/ui.js");
-const { S, wijzig, exporteer, neemOver } = __mod("app/store.js");
+const { h, icoon, bevestig, melding, datumTekst, minutenTekst, voornaam, downloadBestand, vouwkaart, piep, tril, kanTrillen } = __mod("app/ui.js");
+const { meldMetHerstel } = __mod("app/herstel.js");
+const { S, wijzig, vandaag, exporteer, neemOver } = __mod("app/store.js");
 const { account, verbindMet } = __mod("app/samenwerken.js");
 const { verbindingsStaat } = __mod("app/kop.js");
 const { getFormation } = __mod("lib/formations.js");
@@ -5253,30 +5776,39 @@ function schermArchief() {
 
   if (!S.archief.length) {
     wrap.appendChild(h('div', { class: 'kaart' }, h('div', { class: 'leeg' },
-      h('p', {}, 'Nog geen gespeelde wedstrijden.'),
-      h('p', { class: 'mini' }, 'Na het afronden van een wedstrijd komt hij hier te staan, en wordt de speeltijd bijgeschreven in het seizoenssaldo.'))));
-  } else {
-    for (const a of S.archief) wrap.appendChild(archiefKaart(a));
+      h('div', { class: 'leeg-ico' }, icoon('archief', 30)),
+      h('h2', {}, 'Nog geen gespeelde wedstrijden'),
+      h('p', {}, 'Rond je een wedstrijd af, dan staan hier de uitslag en de speeltijd van iedereen.'))));
+    return wrap;
   }
-
-  wrap.appendChild(h('div', { class: 'tussenkop' }, 'Instellingen'));
-  wrap.appendChild(instellingenKaart());
-  wrap.appendChild(h('div', { class: 'tussenkop' }, 'Samenwerken'));
-  wrap.appendChild(samenwerkKaart());
-  wrap.appendChild(overKaart());
+  const goals = S.archief.filter((a) => (a.doelpunten || []).length).map((a) => stand(a.doelpunten));
+  const tel = (fn) => goals.filter(fn).length;
+  wrap.appendChild(h('div', { class: 'cijfers' },
+    ...[[S.archief.length, 'gespeeld'], [tel((g) => g.wij > g.zij), 'gewonnen'], [tel((g) => g.wij === g.zij), 'gelijk'], [tel((g) => g.wij < g.zij), 'verloren']]
+      .map(([n, l]) => h('div', {}, h('b', {}, String(n)), h('small', {}, l)))));
+  // De laatste staat open; de rest is een tik verder.
+  S.archief.forEach((a, i) => wrap.appendChild(archiefKaart(a, i === 0)));
   return wrap;
 }
 
-function archiefKaart(a) {
-  const kaart = h('div', { class: 'kaart' });
-  kaart.appendChild(h('div', { class: 'kaart-kop' },
-    h('h3', {}, a.tegenstander || 'Onbekende tegenstander'),
-    h('span', { class: 'mini' }, datumTekst(a.datum))));
+/** Instellingen: achter het tandwiel (of je account) in de kopbalk. */
+function schermInstellingen() {
+  return h('div', {},
+    h('div', { class: 'tussenkop eerste' }, 'Instellingen'),
+    instellingenKaart(),
+    h('div', { class: 'tussenkop' }, 'Samenwerken'),
+    samenwerkKaart(),
+    overKaart());
+}
+
+function archiefKaart(a, open) {
   const goals = a.doelpunten || [];
   const { wij, zij } = stand(goals);
-  kaart.appendChild(h('p', { class: 'uitleg' },
-    goals.length ? h('b', { style: { color: 'var(--tekst)' } }, `${wij}-${zij} · `) : null,
-    `${a.thuis ? 'Thuis' : 'Uit'} · ${getFormation(a.formationId).naam} · ${a.periodes}×${a.periodeMin} min`));
+  const uitslag = !goals.length ? '' : wij > zij ? 'winst' : wij < zij ? 'verlies' : 'gelijk';
+  const doos = vouwkaart(`archief:${a.id}`, h('span', { class: 'vouw-kop' },
+    h('b', {}, a.tegenstander || 'Onbekende tegenstander', goals.length ? h('span', { class: `uitslag ${uitslag}` }, `${wij}-${zij}`) : null),
+    h('small', {}, `${datumTekst(a.datum)} · ${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam} · ${a.periodes}×${a.periodeMin} min${a.duurSec < a.periodes * a.periodeMin * 60 ? `, gestopt na ${minutenTekst(a.duurSec)}` : ''}`)), { open });
+  const kaart = doos.lastChild;
   if (goals.length) {
     const naam = (id) => voornaam((a.statistieken.find((x) => x.spelerId === id) || {}).naam);
     kaart.appendChild(h('div', { class: 'tussenkop', style: { marginTop: '10px' } }, 'Doelpunten'));
@@ -5296,35 +5828,36 @@ function archiefKaart(a) {
 
   const max = Math.max(1, ...a.statistieken.map((s) => s.speelSec));
   for (const st of a.statistieken) {
-    kaart.appendChild(h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', padding: '2px 0' } },
-      h('span', { title: st.gast ? `${st.naam} (gastspeler)` : null, style: { width: '76px', fontSize: '.82rem', fontWeight: '600', overflow: 'hidden',
-        textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontStyle: st.gast ? 'italic' : null } }, voornaam(st.naam)),
-      h('div', { style: { flex: '1', height: '14px', background: 'var(--vlak-2)', borderRadius: '4px', overflow: 'hidden' } },
-        h('i', { style: { display: 'block', height: '100%', width: `${(st.speelSec / max) * 100}%`,
-          background: 'var(--accent)', borderRadius: '4px' } })),
-      h('span', { class: 'saldo', style: { width: '46px', textAlign: 'right' } }, minutenTekst(st.speelSec)),
-      pm ? plusMinLabel(pm[st.spelerId]) : null,
-      h('span', { style: { width: '24px', flex: 'none' } }, st.keeperSec ? h('span', { class: 'vlag K' }, 'K') : null)));
+    kaart.appendChild(h('div', { class: 'tijdrij speelt' },
+      h('span', { class: 'wie', title: st.gast ? `${st.naam} (gastspeler)` : null, style: { fontStyle: st.gast ? 'italic' : null } }, voornaam(st.naam)),
+      h('div', { class: 'staaf' }, h('i', { class: 'vol', style: { width: `${(st.speelSec / max) * 100}%` } })),
+      st.keeperSec ? h('span', { class: 'vlag K' }, 'K') : null,
+      h('span', { class: 'saldo' }, minutenTekst(st.speelSec)),
+      pm ? plusMinLabel(pm[st.spelerId]) : null));
   }
 
   kaart.appendChild(h('button', { class: 'knop stil klein', style: { marginTop: '8px' },
     onclick: () => bevestig('Uit het archief halen?',
       'De wedstrijd verdwijnt uit de lijst. Het seizoenssaldo verandert hier niet van.',
-      () => wijzig((s) => { s.archief = s.archief.filter((x) => x.id !== a.id); }, { terugdraaibaar: true }),
+      () => { wijzig((s) => { s.archief = s.archief.filter((x) => x.id !== a.id); }, { terugdraaibaar: true }); meldMetHerstel('Uit het archief gehaald'); },
       { knop: 'Verwijderen', gevaar: true }) }, 'Verwijderen'));
-  return kaart;
+  return doos;
 }
 
 function instellingenKaart() {
   const kaart = h('div', { class: 'kaart' });
-  const schakelaar = (sleutel, titel, uitleg) => {
+  const schakelaar = (sleutel, titel, uitleg, proef = null) => {
     const knop = h('button', { class: 'schakel', 'aria-pressed': String(!!S.instellingen[sleutel]), 'aria-label': titel,
-      onclick: () => wijzig((s) => { s.instellingen[sleutel] = !s.instellingen[sleutel]; }) }, h('i', {}));
+      onclick: () => {
+        wijzig((s) => { s.instellingen[sleutel] = !s.instellingen[sleutel]; });
+        if (S.instellingen[sleutel] && proef) proef(); // meteen horen of voelen wat je aanzet
+      } }, h('i', {}));
     return h('div', { class: 'strook' }, h('div', { class: 'kop2' }, titel, h('small', {}, uitleg)), knop);
   };
 
-  kaart.appendChild(schakelaar('geluid', 'Geluidssignaal', 'Piept bij een wisselmoment'));
-  kaart.appendChild(schakelaar('trillen', 'Trillen', 'Handig als je telefoon in je jaszak zit'));
+  kaart.appendChild(schakelaar('geluid', 'Geluidssignaal', 'Piept als je moet wisselen, en bij het eind van een periode', () => piep({ aantal: 3 })));
+  // Een iPhone laat trillen vanuit de browser niet toe; dan ook geen schakelaar die niets doet.
+  if (kanTrillen) kaart.appendChild(schakelaar('trillen', 'Trillen', 'Handig als je telefoon in je jaszak zit', () => tril()));
   kaart.appendChild(schakelaar('schermAan', 'Scherm aan houden', 'Tijdens de wedstrijd gaat je scherm niet uit'));
 
   kaart.appendChild(h('div', { class: 'strook' },
@@ -5338,7 +5871,7 @@ function instellingenKaart() {
   kaart.appendChild(h('div', { class: 'tussenkop' }, 'Gegevens'));
   kaart.appendChild(h('div', { class: 'knoprij' },
     h('button', { class: 'knop klein', onclick: () => {
-      downloadBestand(`wisselschema-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(exporteer(), null, 2));
+      downloadBestand(`wisselschema-backup-${vandaag()}.json`, JSON.stringify(exporteer(), null, 2));
       melding('Back-up gedownload');
     } }, 'Back-up downloaden'),
     h('button', { class: 'knop klein stil gevaar', onclick: () => bevestig(gedeeld ? 'Teamgegevens wissen?' : 'Alles wissen?',
@@ -5388,7 +5921,7 @@ function overKaart() {
     h('p', { class: 'mini' }, 'Werkt zonder internet. Sla de pagina op of zet hem op je beginscherm.'));
 }
 
-return { schermArchief };
+return { schermArchief, schermInstellingen };
 };
 __defs["app/scherm-inloggen.js"] = function () {
 // Schermen voor wie nog niet binnen is: verbinden, inloggen, de server
@@ -5405,7 +5938,7 @@ const hostVan = (adres) => { try { return new URL(adres).host; } catch (e) { ret
 
 function kop(tekst) {
   return [
-    h('div', { class: 'merk', 'aria-hidden': 'true' }, 'W'),
+    h('div', { class: 'merk', 'aria-hidden': 'true' }, h('i', {})),
     h('h1', {}, 'Het Wisselschema'),
     h('p', { class: 'uitleg' }, tekst),
   ];
@@ -5620,9 +6153,8 @@ function schermBeheer(ganaar) {
   }
   if (!beheer.geladen && !beheer.laden && !beheer.fout) laad();
 
-  wrap.appendChild(h('div', { class: 'kaart' },
-    h('h2', {}, 'Club beheren'),
-    h('p', { class: 'uitleg', style: { margin: '0' } },
+  wrap.appendChild(h('div', {},
+    h('p', { class: 'uitleg' },
       'Maak trainers en teams aan en koppel ze aan elkaar. Een trainer ziet alleen zijn eigen teams. Alleen beheerders zien dit tabblad.')));
 
   if (beheer.fout) {
@@ -5677,7 +6209,7 @@ function kiesRij(opties, gekozen) {
       onclick: () => {
         if (set.has(o.id)) set.delete(o.id); else set.add(o.id);
         knop.setAttribute('aria-pressed', String(set.has(o.id)));
-      } }, h('i', { class: 'dot' }), o.naam);
+      } }, h('i', { class: 'vinkje' }), o.naam);
     rij.appendChild(knop);
   }
   if (!opties.length) rij.appendChild(h('span', { class: 'mini' }, 'Nog niets om uit te kiezen.'));

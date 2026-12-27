@@ -1,12 +1,14 @@
 // Scherm: de wedstrijden. Een lijst van wat er gepland staat, en per
 // wedstrijd het klaarzetten: wie is er, hoe spelen we, hoe lang.
 
-import { h, icoon, melding, datumTekst, bevestig, toonSheet } from './ui.js';
-import { S, wijzig, nieuweWedstrijd, nieuweGast, genereer, wanneer, zonderWissels } from './store.js';
-import { FORMATIONS, SPEELVORMEN, formationsForSize, getFormation } from '../lib/formations.js';
+import { h, icoon, melding, datumTekst, bevestig, toonSheet, vouwkaart, minutenTekst } from './ui.js';
+import { S, wijzig, nieuweWedstrijd, nieuweGast, genereer, wanneer, zonderWissels, vandaag } from './store.js';
+import { SPEELVORMEN, formationsForSize, getFormation } from '../lib/formations.js';
+import { stand } from '../lib/score.js';
 import { tekenMiniVeld } from './veld.js';
 import { account, wachtOpOpslaan } from './samenwerken.js';
 import { verbindingsStaat } from './kop.js';
+import { meldMetHerstel } from './herstel.js';
 
 const PRESET_MIN = [10, 12.5, 15, 20, 25];
 
@@ -45,10 +47,12 @@ export function schermOpzet(ganaar) {
       onclick: () => ganaar('live') }, 'Terug naar de wedstrijd'));
   }
 
-  // ---- tegenstander en datum
-  wrap.appendChild(h('div', { class: 'kaart' },
+  // ---- tegenstander en datum: net ingevuld bij het toevoegen, dus dichtgeklapt
+  wrap.appendChild(vouwkaart(`${w.id}:info`,
+    vouwKop(w.tegenstander || 'Tegenstander en datum', [datumTekst(w.datum), w.aanvang, w.thuis ? 'thuis' : 'uit'].filter(Boolean).join(' · ')),
+    { open: !w.tegenstander },
     h('label', { class: 'veld' }, h('span', {}, 'Tegenstander'),
-      h('input', { type: 'text', value: w.tegenstander, placeholder: 'SV Voorbeeld',
+      h('input', { type: 'text', value: w.tegenstander, placeholder: 'SV Voorbeeld', autocomplete: 'off', enterkeyhint: 'done',
         onchange: (e) => wijzig((s) => { s.wedstrijd.tegenstander = e.target.value.trim(); }) })),
     h('div', { class: 'rij2' },
       h('label', { class: 'veld' }, h('span', {}, 'Datum'),
@@ -57,9 +61,7 @@ export function schermOpzet(ganaar) {
       h('label', { class: 'veld' }, h('span', {}, 'Aanvang'),
         h('input', { type: 'time', value: w.aanvang || '',
           onchange: (e) => wijzig((s) => { s.wedstrijd.aanvang = e.target.value; }) }))),
-    h('div', { class: 'segment' },
-      ...[[true, 'Thuis'], [false, 'Uit']].map(([v, l]) =>
-        h('button', { 'aria-pressed': String(w.thuis === v), onclick: () => wijzig((s) => { s.wedstrijd.thuis = v; }) }, l)))));
+    segment('Thuis of uit', [[true, 'Thuis'], [false, 'Uit']], w.thuis, (v) => wijzig((s) => { s.wedstrijd.thuis = v; }))));
 
   // ---- aanwezigheid
   const aanwezig = new Set(w.selectie);
@@ -75,7 +77,7 @@ export function schermOpzet(ganaar) {
         m.selectie = aanwezig.has(p.id) ? m.selectie.filter((x) => x !== p.id) : [...m.selectie, p.id];
         delete m.beschikbaar[p.id];
       }) },
-      h('i', { class: 'dot' }), p.naam, p.keeper ? h('span', { class: 'vlag K' }, 'K') : null));
+      h('i', { class: 'vinkje' }), p.naam, p.keeper ? h('span', { class: 'vlag K' }, 'K') : null));
   }
   // Een gast doet alleen vandaag mee: wegtikken is weghalen.
   for (const g of gasten) {
@@ -85,9 +87,10 @@ export function schermOpzet(ganaar) {
         m.selectie = m.selectie.filter((x) => x !== g.id);
         delete m.beschikbaar[g.id];
       }) },
-      h('i', { class: 'dot' }), g.naam, g.keeper ? h('span', { class: 'vlag K' }, 'K') : null, h('span', { class: 'mini' }, 'gast')));
+      h('i', { class: 'vinkje' }), g.naam, g.keeper ? h('span', { class: 'vlag K' }, 'K') : null, h('span', { class: 'mini' }, 'gast')));
   }
   kaartAanwezig.appendChild(rij);
+  kaartAanwezig.appendChild(h('p', { class: 'vooruitblik', role: 'status' }, vooruitblik(w)));
   kaartAanwezig.appendChild(h('div', { class: 'knoprij', style: { marginTop: '10px' } },
     h('button', { class: 'knop klein stil', onclick: () => zet((m) => { m.selectie = [...S.team.spelers, ...(m.gasten || [])].map((p) => p.id); }) }, 'Iedereen'),
     h('button', { class: 'knop klein stil', onclick: () => zet((m) => { m.selectie = []; m.gasten = []; }) }, 'Niemand'),
@@ -97,98 +100,106 @@ export function schermOpzet(ganaar) {
     })) }, icoon('plus', 16), 'Gastspeler')));
   wrap.appendChild(kaartAanwezig);
 
-  // ---- speelvorm en opstelling
-  const kaartVorm = h('div', { class: 'kaart' });
-  kaartVorm.appendChild(h('h2', {}, 'Speelvorm'));
-  kaartVorm.appendChild(h('p', { class: 'uitleg' }, 'Hoeveel spelers staan er bij jullie op het veld?'));
-  kaartVorm.appendChild(h('div', { class: 'segment' },
-    ...SPEELVORMEN.map((n) => h('button', { 'aria-pressed': String(w.speelvorm === n),
-      onclick: () => zet((m) => { m.speelvorm = n; m.formationId = formationsForSize(n)[0].id; }) }, `${n}-tal`))));
-
-  kaartVorm.appendChild(h('div', { class: 'tussenkop' }, 'Opstelling'));
-  const opstellingen = h('div', { style: { display: 'flex', gap: '10px', overflowX: 'auto',
-    padding: '2px 0 6px', margin: '0 -4px', scrollSnapType: 'x mandatory' } });
-  for (const f of formationsForSize(w.speelvorm)) {
-    const gekozen = f.id === w.formationId;
-    opstellingen.appendChild(h('button', {
-      class: 'knop', 'aria-pressed': String(gekozen),
-      style: { flex: 'none', flexDirection: 'column', height: 'auto', padding: '8px', gap: '6px',
-        scrollSnapAlign: 'start', borderColor: gekozen ? 'var(--accent)' : 'var(--rand)',
-        borderWidth: gekozen ? '2px' : '1px', background: gekozen ? 'var(--accent-zacht)' : 'var(--vlak)' },
-      onclick: () => zet((m) => { m.formationId = f.id; }) },
-      tekenMiniVeld(f.id, 54),
-      h('span', { style: { fontSize: '.8rem' } }, f.naam)));
-  }
-  kaartVorm.appendChild(opstellingen);
+  // ---- hoe we spelen: meestal hetzelfde als vorige keer, dus dan dichtgeklapt
+  const formatie = getFormation(w.formationId);
+  const accent = w.opties.vormAccent ?? 0;
+  const kaartVorm = vouwkaart(`${w.id}:vorm`,
+    vouwKop('Zo spelen we', `${w.speelvorm}-tal · ${formatie.naam} · ${w.periodes} × ${getal(w.periodeMin)} min`),
+    { open: !S.archief.length && S.wedstrijden.length < 2 });
+  const vorm = kaartVorm.lastChild;
   wrap.appendChild(kaartVorm);
 
-  // ---- speeltijd
-  const kaartTijd = h('div', { class: 'kaart' });
-  kaartTijd.appendChild(h('h2', {}, 'Speeltijd'));
-  kaartTijd.appendChild(h('div', { class: 'rij2', style: { marginTop: '10px' } },
-    h('label', { class: 'veld' }, h('span', {}, 'Aantal perioden'),
-      h('div', { class: 'segment' }, ...[2, 3, 4].map((n) =>
-        h('button', { 'aria-pressed': String(w.periodes === n), onclick: () => zet((m) => { m.periodes = n; }) }, String(n))))),
+  vorm.appendChild(h('div', { class: 'tussenkop eerste' }, 'Spelers op het veld'));
+  vorm.appendChild(segment('Spelers op het veld', SPEELVORMEN.map((n) => [n, `${n}-tal`]), w.speelvorm,
+    (n) => zet((m) => { m.speelvorm = n; m.formationId = formationsForSize(n)[0].id; })));
+
+  vorm.appendChild(h('div', { class: 'tussenkop' }, 'Opstelling'));
+  vorm.appendChild(h('div', { class: 'opstellingen', 'data-scroll': 'opstellingen' }, ...formationsForSize(w.speelvorm).map((f) =>
+    h('button', { class: 'opstelling', 'aria-pressed': String(f.id === w.formationId), onclick: () => zet((m) => { m.formationId = f.id; }) },
+      tekenMiniVeld(f.id, 62), h('span', {}, f.naam)))));
+
+  vorm.appendChild(h('div', { class: 'rij2', style: { marginTop: '16px' } },
+    h('div', { class: 'veld' }, h('span', {}, 'Aantal perioden'),
+      segment('Aantal perioden', [2, 3, 4].map((n) => [n, String(n)]), w.periodes, (n) => zet((m) => { m.periodes = n; }))),
     h('label', { class: 'veld' }, h('span', {}, 'Minuten per periode'),
       h('select', { onchange: (e) => zet((m) => { m.periodeMin = Number(e.target.value); }) },
-        ...PRESET_MIN.map((m2) => h('option', { value: String(m2), selected: w.periodeMin === m2 }, `${m2} min`)),
-        PRESET_MIN.includes(w.periodeMin) ? null : h('option', { value: String(w.periodeMin), selected: true }, `${w.periodeMin} min`)))));
+        ...[...new Set([...PRESET_MIN, w.periodeMin])].sort((x, y) => x - y).map((m2) =>
+          h('option', { value: String(m2), selected: w.periodeMin === m2 }, `${getal(m2)} min`))))));
 
   // Niemand op de bank: dan valt er niets te wisselen, en ook niets in te stellen.
   if (zonderWissels(w)) {
-    kaartTijd.appendChild(h('p', { class: 'uitleg' },
-      `Totaal ${w.periodes * w.periodeMin} minuten. Er zijn niet meer spelers dan plekken, dus geen wissels: iedereen speelt de hele wedstrijd. Bij de rust kan wel iemand anders op doel gaan.`));
+    vorm.appendChild(h('p', { class: 'uitleg' },
+      `Totaal ${getal(w.periodes * w.periodeMin)} minuten. Er zijn niet meer spelers dan plekken, dus geen wissels: iedereen speelt de hele wedstrijd. Bij de rust kan wel iemand anders op doel gaan.`));
   } else {
-    kaartTijd.appendChild(h('label', { class: 'veld' },
-      h('span', {}, 'Wisselmomenten per periode'),
-      h('div', { class: 'segment' },
-        ...[[1, 'Eén: bij de rust'], [2, 'Twee: ook halverwege']].map(([n, l]) =>
-          h('button', { 'aria-pressed': String(w.blokkenPerPeriode === n), onclick: () => zet((m) => { m.blokkenPerPeriode = n; }) }, l)))));
-    kaartTijd.appendChild(h('p', { class: 'uitleg' },
-      `Totaal ${w.periodes * w.periodeMin} minuten, verdeeld over ${w.periodes * w.blokkenPerPeriode} blokken van ${Math.round(w.periodeMin / w.blokkenPerPeriode * 10) / 10} minuten.`));
+    vorm.appendChild(h('div', { class: 'veld' }, h('span', {}, 'Wisselmomenten per periode'),
+      segment('Wisselmomenten per periode', [[1, 'Eén: bij de rust'], [2, 'Twee: ook halverwege']], w.blokkenPerPeriode,
+        (n) => zet((m) => { m.blokkenPerPeriode = n; }))));
+    vorm.appendChild(h('p', { class: 'uitleg' },
+      `Totaal ${getal(w.periodes * w.periodeMin)} minuten, in ${w.periodes * w.blokkenPerPeriode} blokken van ${getal(Math.round(w.periodeMin / w.blokkenPerPeriode * 10) / 10)} minuten.`));
   }
-  wrap.appendChild(kaartTijd);
 
-  // ---- verdeling
-  const accent = w.opties.vormAccent ?? 0;
   const accentUit = h('span', { class: 'mini' }, accentTekst(accent));
-  const kaartVerdeling = h('div', { class: 'kaart' });
-  kaartVerdeling.appendChild(h('div', { class: 'kaart-kop' }, h('h3', {}, 'Verdeling van de speeltijd'), accentUit));
-  kaartVerdeling.appendChild(h('input', { type: 'range', class: 'schuif', min: '0', max: '100', step: '10',
+  vorm.appendChild(h('div', { class: 'kaart-kop', style: { margin: '16px 0 4px' } }, h('h3', {}, 'Verdeling van de speeltijd'), accentUit));
+  vorm.appendChild(h('input', { type: 'range', class: 'schuif', min: '0', max: '100', step: '10', 'aria-label': 'Verdeling van de speeltijd',
     value: String(Math.round(accent * 100)),
     oninput: (e) => { accentUit.textContent = accentTekst(Number(e.target.value) / 100); },
     onchange: (e) => wijzig((s) => { s.wedstrijd.opties.vormAccent = Number(e.target.value) / 100; }) }));
-  kaartVerdeling.appendChild(h('div', { style: { display: 'flex', justifyContent: 'space-between' } },
+  vorm.appendChild(h('div', { style: { display: 'flex', justifyContent: 'space-between' } },
     h('span', { class: 'mini' }, 'Iedereen evenveel'), h('span', { class: 'mini' }, 'Accent op basisspelers')));
   if (accent > 0.05) {
-    kaartVerdeling.appendChild(h('div', { class: 'melding midden', style: { marginTop: '10px' } },
+    vorm.appendChild(h('div', { class: 'melding midden', style: { marginTop: '10px' } },
       h('span', { class: 'ico' }, '!'),
       h('span', {}, 'In de jeugd tot en met JO12 is gelijke speeltijd het uitgangspunt van de KNVB. Gebruik dit met mate.')));
   }
-  wrap.appendChild(kaartVerdeling);
 
   // ---- actie
-  const genoeg = aanwezig.size >= 2;
-  const maakSchema = () => { genereer({ nieuweSeed: true }); ganaar('schema'); melding('Wisselschema gemaakt'); };
-  wrap.appendChild(h('button', { class: 'knop primair breed groot', disabled: !genoeg,
-    onclick: () => {
-      if (!bezig) { maakSchema(); return; }
-      bevestig('De wedstrijd is bezig', 'Een nieuw schema wist de gespeelde tijd van deze wedstrijd.',
-        maakSchema, { knop: 'Nieuw schema', gevaar: true });
-    } },
-    icoon('fluit', 20), w.blokken ? 'Schema opnieuw maken' : 'Maak het wisselschema'));
-  if (!genoeg) wrap.appendChild(h('p', { class: 'uitleg', style: { textAlign: 'center', marginTop: '8px' } },
-    'Selecteer minstens twee spelers.'));
-
-  wrap.appendChild(h('button', { class: 'knop stil breed', style: { marginTop: '14px' },
+  wrap.appendChild(h('button', { class: 'knop stil breed',
     onclick: () => bevestig('Wedstrijd weggooien?',
       account.modus === 'team'
         ? 'De wedstrijd verdwijnt uit de lijst, ook bij je medetrainers. De opzet en het schema zijn dan weg.'
         : 'De opzet en het schema van deze wedstrijd verdwijnen.',
-      () => { wijzig((s) => { s.wedstrijd = null; s.ui.lijst = true; }, { terugdraaibaar: true }); melding('Wedstrijd weggegooid'); },
+      () => { wijzig((s) => { s.wedstrijd = null; s.ui.lijst = true; }, { terugdraaibaar: true }); meldMetHerstel('Wedstrijd weggegooid'); },
       { knop: 'Weggooien', gevaar: true }) },
     'Deze wedstrijd weggooien'));
+
+  const genoeg = aanwezig.size >= 2;
+  const maakSchema = () => { genereer({ nieuweSeed: true }); ganaar('schema'); melding('Wisselschema gemaakt'); };
+  const maak = () => {
+    if (!bezig) { maakSchema(); return; }
+    bevestig('De wedstrijd is bezig', 'Een nieuw schema wist de gespeelde tijd van deze wedstrijd.',
+      maakSchema, { knop: 'Nieuw schema', gevaar: true });
+  };
+  // Altijd onder je duim: hier kom je voor.
+  wrap.appendChild(h('div', { class: 'actiebalk' }, w.blokken
+    ? [h('button', { class: 'knop groot', disabled: !genoeg, onclick: maak }, icoon('vernieuw', 18), 'Opnieuw maken'),
+      h('button', { class: 'knop primair groot', style: { flex: '2' }, onclick: () => ganaar('schema') }, 'Naar het schema')]
+    : h('button', { class: 'knop primair breed groot', disabled: !genoeg, onclick: maak },
+      genoeg ? icoon('schema', 20) : null, genoeg ? 'Maak het wisselschema' : 'Kies minstens twee spelers')));
   return wrap;
+}
+
+const getal = (n) => String(n).replace('.', ',');
+
+const vouwKop = (titel, samenvatting) => h('span', { class: 'vouw-kop' }, h('b', {}, titel), h('small', {}, samenvatting));
+
+/** Een rij knoppen waarvan er één aan staat. */
+function segment(naam, keuzes, gekozen, kies) {
+  return h('div', { class: 'segment', role: 'group', 'aria-label': naam }, ...keuzes.map(([v, l]) =>
+    h('button', { 'aria-pressed': String(v === gekozen), onclick: () => { if (v !== gekozen) kies(v); } }, l)));
+}
+
+/** In één zin wat deze selectie betekent: hoeveel er op de bank zitten, en hoe lang ieder ongeveer speelt. */
+function vooruitblik(w) {
+  const formatie = getFormation(w.formationId);
+  const n = w.selectie.length;
+  const plekken = formatie.speelvorm;
+  if (n < 2) return 'Tik aan wie er is.';
+  const spelers = [...S.team.spelers, ...(w.gasten || [])].filter((p) => w.selectie.includes(p.id));
+  const delen = [n > plekken
+    ? `${n - plekken} op de bank · ieder speelt ongeveer ${minutenTekst((w.periodes * w.periodeMin * 60 * plekken) / n)}`
+    : n === plekken ? 'Precies genoeg: geen wissels, iedereen speelt alles' : `${plekken - n} te weinig voor een ${plekken}-tal`];
+  if (formatie.slots.some((x) => x.role === 'K') && !spelers.some((p) => p.keeper)) delen.push('let op: niemand kan keepen');
+  return delen.join(' · ');
 }
 
 /** Bovenaan een wedstrijd: terug naar de lijst, en of alles is opgeslagen. */
@@ -202,7 +213,7 @@ function terugRij() {
 
 function naarLijst() {
   wijzig((s) => { s.ui.lijst = true; });
-  window.scrollTo({ top: 0 });
+  window.scrollTo(0, 0);
 }
 
 /**
@@ -251,48 +262,56 @@ const accentTekst = (v) => (v < 0.05 ? 'volledig gelijk' : v < 0.35 ? 'licht acc
 /** Alle wedstrijden van het team die nog gespeeld worden, en de laatst gespeelde. */
 export function schermWedstrijden(ganaar) {
   const wrap = h('div', {});
-  wrap.appendChild(h('button', { class: 'knop primair breed groot', onclick: () => nieuweWedstrijdSheet(ganaar) },
-    icoon('plus', 20), 'Nieuwe wedstrijd'));
-
   const open = S.wedstrijd;
   const lijst = [...S.wedstrijden].sort((a, b) => wanneer(a).localeCompare(wanneer(b)));
   if (!lijst.length) {
-    wrap.appendChild(h('div', { class: 'kaart', style: { marginTop: '14px' } }, h('div', { class: 'leeg' },
-      h('h2', { style: { marginBottom: '6px' } }, 'Nog geen wedstrijden gepland'),
+    wrap.appendChild(h('div', { class: 'kaart' }, h('div', { class: 'leeg' },
+      h('div', { class: 'leeg-ico' }, icoon('opzet', 30)),
+      h('h2', {}, 'Nog geen wedstrijden gepland'),
       h('p', {}, account.modus === 'team'
         ? 'Voeg een wedstrijd toe. Je medetrainers zien hem dan ook, en kunnen meehelpen met klaarzetten.'
         : 'Voeg een wedstrijd toe en laat de app het wisselschema maken.'))));
   } else {
-    wrap.appendChild(h('div', { class: 'tussenkop' }, `Gepland (${lijst.length})`));
+    wrap.appendChild(h('div', { class: 'tussenkop eerste' }, `Gepland · ${lijst.length}`));
     for (const w of lijst) wrap.appendChild(wedstrijdRij(w, w === open, ganaar));
   }
 
   if (S.archief.length) {
     wrap.appendChild(h('div', { class: 'tussenkop' }, 'Laatst gespeeld'));
     for (const a of S.archief.slice(0, 3)) {
-      wrap.appendChild(h('div', { class: 'kaart', style: { padding: '11px 14px' } },
-        h('div', { style: { display: 'flex', gap: '8px', alignItems: 'center' } },
-          h('div', { class: 'naam', style: { flex: '1', fontWeight: '600' } },
-            a.tegenstander || 'Onbekende tegenstander',
-            h('small', { style: { display: 'block', fontSize: '.76rem', color: 'var(--zacht)' } },
-              `${datumTekst(a.datum)} · ${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam}`)),
-          h('button', { class: 'knop klein', onclick: () => ganaar('archief') }, 'Bekijk'))));
+      const { wij, zij } = stand(a.doelpunten);
+      wrap.appendChild(h('button', { class: 'kaart wedstrijdrij gespeeld', onclick: () => ganaar('archief') },
+        datumBlok(a.datum),
+        h('div', { class: 'naam' }, a.tegenstander || 'Onbekende tegenstander',
+          h('small', {}, `${a.thuis ? 'thuis' : 'uit'} · ${getFormation(a.formationId).naam}`)),
+        (a.doelpunten || []).length ? h('b', { class: 'uitslag' }, `${wij}-${zij}`) : null,
+        h('span', { class: 'pijl', 'aria-hidden': 'true' }, '›')));
     }
   }
+  wrap.appendChild(h('div', { class: 'actiebalk' },
+    h('button', { class: 'knop primair breed groot', onclick: () => nieuweWedstrijdSheet(ganaar) }, icoon('plus', 20), 'Nieuwe wedstrijd')));
   return wrap;
+}
+
+function datumBlok(iso) {
+  const d = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return h('div', { class: 'datumblok' }, h('b', {}, '?'));
+  const deel = (o) => d.toLocaleDateString('nl-NL', o).replace('.', '');
+  return h('div', { class: `datumblok${iso === vandaag() ? ' nu' : ''}` },
+    h('small', {}, iso === vandaag() ? 'vandaag' : deel({ weekday: 'short' })), h('b', {}, String(d.getDate())), h('small', {}, deel({ month: 'short' })));
 }
 
 function wedstrijdRij(w, open, ganaar) {
   const status = w.status === 'bezig' ? h('span', { class: 'vlag live' }, 'LIVE')
     : w.blokken ? h('span', { class: 'vlag' }, 'SCHEMA KLAAR') : null;
-  const details = [datumTekst(w.datum), w.aanvang, w.thuis ? 'thuis' : 'uit', w.door ? `door ${w.door}` : null].filter(Boolean);
+  const details = [w.aanvang, w.thuis ? 'thuis' : 'uit', w.door ? `door ${w.door}` : null].filter(Boolean);
   return h('button', { class: 'kaart wedstrijdrij', 'aria-current': open ? 'true' : null,
     onclick: () => {
       wijzig((s) => { s.ui.wedstrijdId = w.id; s.ui.lijst = false; });
       ganaar(w.status === 'bezig' ? 'live' : 'opzet');
     } },
-    h('div', { class: 'naam' }, w.tegenstander || 'Tegenstander nog onbekend', h('small', {}, details.join(' · '))),
-    status, h('span', { class: 'pijl', 'aria-hidden': 'true' }, '›'));
+    datumBlok(w.datum),
+    h('div', { class: 'naam' }, w.tegenstander || 'Tegenstander nog onbekend', h('small', {}, details.join(' · ')), status), h('span', { class: 'pijl', 'aria-hidden': 'true' }, '›'));
 }
 
 /**
@@ -304,7 +323,7 @@ export function nieuweWedstrijdSheet(ganaar) {
   toonSheet('Nieuwe wedstrijd', (c, sluit) => {
     let thuis = true;
     const tegen = h('input', { type: 'text', placeholder: 'SV Voorbeeld', autocomplete: 'off' });
-    const datum = h('input', { type: 'date', value: new Date().toISOString().slice(0, 10), required: true });
+    const datum = h('input', { type: 'date', value: vandaag(), required: true });
     const aanvang = h('input', { type: 'time' });
     const segment = h('div', { class: 'segment' });
     const tekenSegment = () => segment.replaceChildren(...[[true, 'Thuis'], [false, 'Uit']].map(([v, l]) =>

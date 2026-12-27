@@ -82,6 +82,16 @@ const PADEN = {
   plus: 'M12 5v14M5 12h14',
   deel: 'M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 15V3m0 0L8 7m4-4 4 4',
   vernieuw: 'M20 11a8 8 0 1 0-.6 3M20 5v6h-6',
+  start: 'M8 5.5v13a.6.6 0 0 0 .92.5l10-6.5a.6.6 0 0 0 0-1l-10-6.5A.6.6 0 0 0 8 5.5Z',
+  pauze: 'M8.5 5.5v13M15.5 5.5v13',
+  bal: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5.2-3.6 2.6 1.4 4.2h4.4l1.4-4.2L12 8.2ZM12 3v5.2M20.6 9.3l-5 1.5M17.3 19.3 14.2 15M6.7 19.3 9.8 15M3.4 9.3l5 1.5',
+  medisch: 'M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5V4Z',
+  erbij: 'M15 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 3 17.5V19M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm9-3v6m-3-3h6',
+  print: 'M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-2M7 14h10v6H7v-6Z',
+  klok: 'M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4l2.5 1.5M9.5 2.5h5',
+  vink: 'M5 12.5l4.5 4.5L19 7.5',
+  sluit: 'M6 6l12 12M18 6 6 18',
+  ruil: 'M7 4 3.5 7.5 7 11M4 7.5h12M17 13l3.5 3.5L17 20M20 16.5H8',
   fluit: 'M12 3v4m0 0a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm-2.5 7h5',
 };
 export function icoon(naam, grootte = 21) {
@@ -92,6 +102,35 @@ export function icoon(naam, grootte = 21) {
 
 // ------------------------------------------------------------------ sheets
 let openSheet = null;
+
+// De terugknop (Android) en de terugveeg (iOS) sluiten een open sheet, in
+// plaats van de app te verlaten. Daarvoor krijgt een open sheet een eigen stap
+// in de geschiedenis. Vaak volgt op het sluiten meteen een nieuwe sheet; dan
+// blijft die stap staan, vandaar het korte wachten.
+let terugOnderweg = false;
+const inSheetStap = () => !!(history.state && history.state.sheet);
+function stapErbij() {
+  try { if (!inSheetStap() && !terugOnderweg) history.pushState({ sheet: true }, ''); } catch (e) { /* dan zonder */ }
+}
+function stapEraf() {
+  setTimeout(() => {
+    if (openSheet || terugOnderweg || !inSheetStap()) return;
+    terugOnderweg = true;
+    history.back();
+  }, 60);
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => {
+    if (terugOnderweg) {
+      terugOnderweg = false;
+      if (openSheet) stapErbij(); // intussen ging er alweer een open
+      return;
+    }
+    if (openSheet && !inSheetStap()) sluitSheet();
+  });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') sluitSheet(); });
+}
+
 export function sluitSheet() {
   if (openSheet) {
     // Laat geen invoerveld gefocust achter: iOS Safari biedt dan na het
@@ -99,23 +138,72 @@ export function sluitSheet() {
     const actief = document.activeElement;
     if (actief && openSheet.contains(actief) && typeof actief.blur === 'function') actief.blur();
     openSheet.remove(); openSheet = null; document.body.style.overflow = '';
+    stapEraf();
   }
 }
-export function toonSheet(titel, bouwInhoud, { breed = false } = {}) {
+export function toonSheet(titel, bouwInhoud) {
   sluitSheet();
   const paneel = h('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': titel });
   const overlay = h('div', { class: 'overlay', onclick: (e) => { if (e.target === overlay) sluitSheet(); } }, paneel);
-  paneel.appendChild(h('div', { class: 'greep' }));
-  if (titel) paneel.appendChild(h('h2', { style: { marginBottom: '12px' } }, titel));
-  const inhoud = h('div', {});
+  const kop = h('div', { class: 'sheet-kop' },
+    h('div', { class: 'greep' }),
+    titel ? h('h2', {}, titel) : null,
+    h('button', { class: 'sheet-sluit', type: 'button', 'aria-label': 'Venster dicht', onclick: () => sluitSheet() }, icoon('sluit', 18)));
+  paneel.appendChild(kop);
+  const inhoud = h('div', { class: 'sheet-inhoud' });
   paneel.appendChild(inhoud);
   bouwInhoud(inhoud, sluitSheet);
+  veegDicht(kop, paneel);
   document.body.appendChild(overlay);
   document.body.style.overflow = 'hidden';
   openSheet = overlay;
-  const eerste = paneel.querySelector('input, button, select, textarea');
+  stapErbij();
+  const eerste = inhoud.querySelector('input, button, select, textarea');
   if (eerste && !('ontouchstart' in window)) setTimeout(() => eerste.focus(), 30);
   return sluitSheet;
+}
+
+/** Aan de greep of de titel naar beneden vegen sluit de sheet. */
+function veegDicht(kop, paneel) {
+  kop.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    const begin = { y: e.clientY, t: performance.now() };
+    let dy = 0;
+    try { kop.setPointerCapture(e.pointerId); } catch (err) { /* dan zonder */ }
+    paneel.style.transition = 'none';
+    const beweeg = (ev) => {
+      dy = Math.max(0, ev.clientY - begin.y);
+      paneel.style.transform = `translateY(${dy}px)`;
+    };
+    const klaar = (ev) => {
+      kop.removeEventListener('pointermove', beweeg);
+      kop.removeEventListener('pointerup', klaar);
+      kop.removeEventListener('pointercancel', klaar);
+      const snel = dy / Math.max(1, performance.now() - begin.t) > 0.6;
+      if (ev.type === 'pointerup' && (dy > 110 || (snel && dy > 30))) { sluitSheet(); return; }
+      paneel.style.transition = '';
+      paneel.style.transform = '';
+    };
+    kop.addEventListener('pointermove', beweeg);
+    kop.addEventListener('pointerup', klaar);
+    kop.addEventListener('pointercancel', klaar);
+  });
+}
+
+/**
+ * Het toetsenbord schuift op een telefoon over de pagina heen. Een sheet staat
+ * onderaan en zou eronder verdwijnen; `--toetsenbord` tilt hem erboven.
+ */
+export function volgToetsenbord() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const meet = () => {
+    // Ingezoomd zegt de hoogte niets over het toetsenbord.
+    const hoog = vv.scale > 1.05 ? 0 : Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty('--toetsenbord', `${hoog > 80 ? Math.round(hoog) : 0}px`);
+  };
+  vv.addEventListener('resize', meet);
+  vv.addEventListener('scroll', meet);
 }
 
 export function bevestig(titel, tekst, opBevestigd, { knop = 'Ja, doen', gevaar = false } = {}) {
@@ -129,45 +217,72 @@ export function bevestig(titel, tekst, opBevestigd, { knop = 'Ja, doen', gevaar 
 
 // ------------------------------------------------------------------ melding
 let toastTimer = null;
-export function melding(tekst) {
+/** Kort bericht onderin. `actie`: { tekst, fn }, een knop erbij (bv. Herstel). */
+export function melding(tekst, { actie = null } = {}) {
   let el = document.getElementById('toast');
   if (!el) {
-    el = h('div', { id: 'toast', style: {
-      position: 'fixed', left: '50%', bottom: 'calc(86px + env(safe-area-inset-bottom))', transform: 'translateX(-50%)', zIndex: '70',
-      background: 'var(--tekst)', color: 'var(--bg)', padding: '11px 18px', borderRadius: '11px',
-      fontSize: '.88rem', fontWeight: '600', boxShadow: 'var(--schaduw)', maxWidth: '86vw', textAlign: 'center',
-      pointerEvents: 'none', // anders blijft de onzichtbare balk tikken opvangen
-    } });
+    el = h('div', { id: 'toast', class: 'niet-printen', role: 'status', 'aria-live': 'polite' });
     document.body.appendChild(el);
   }
-  el.textContent = tekst;
-  el.style.transition = '';
-  el.style.opacity = '1';
+  const weg = () => { clearTimeout(toastTimer); el.classList.remove('zichtbaar'); };
+  el.replaceChildren(h('span', {}, tekst),
+    ...(actie ? [h('button', { type: 'button', onclick: () => { weg(); actie.fn(); } }, actie.tekst)] : []));
+  el.classList.add('zichtbaar');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.style.transition = 'opacity .4s'; el.style.opacity = '0'; }, 2600);
+  toastTimer = setTimeout(weg, actie ? 5000 : 2600);
 }
 
 // ------------------------------------------------------------------ signalen
 let audioCtx = null;
-export function piep({ aantal = 2, hoog = 880 } = {}) {
+/**
+ * iOS (en Chrome) laten pas geluid toe na een aanraking, en een wisselsignaal
+ * komt van een klok, niet van een vinger. Daarom bij een tik alvast
+ * klaarzetten; na een telefoontje of vergrendelen zet een volgende tik het weer aan.
+ */
+export function wekGeluid() {
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state !== 'running') audioCtx.resume()?.catch?.(() => {});
+  } catch (e) { /* geluid is een extraatje, geen voorwaarde */ }
+}
+export function piep({ aantal = 2, hoog = 880 } = {}) {
+  try {
+    wekGeluid();
     for (let i = 0; i < aantal; i++) {
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
       const t = audioCtx.currentTime + i * 0.26;
-      o.frequency.value = hoog; o.type = 'sine';
+      o.frequency.value = hoog; o.type = 'triangle';
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.32, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.5, t + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
       o.connect(g); g.connect(audioCtx.destination);
       o.start(t); o.stop(t + 0.22);
     }
   } catch (e) { /* geluid is een extraatje, geen voorwaarde */ }
 }
+export const kanTrillen = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 export function tril(patroon = [120, 60, 120]) {
-  try { if (navigator.vibrate) navigator.vibrate(patroon); } catch (e) { /* niet overal beschikbaar */ }
+  try { if (kanTrillen) navigator.vibrate(patroon); } catch (e) { /* niet overal beschikbaar */ }
+}
+/** Een iPhone kan niet trillen vanuit de browser: het scherm licht daarom ook even op. */
+export function flits() {
+  document.getElementById('flits')?.remove();
+  const el = h('div', { id: 'flits', 'aria-hidden': 'true', onanimationend: () => el.remove() });
+  document.body.appendChild(el);
+}
+
+/**
+ * Een kaart die open en dicht kan. Het scherm wordt bij elke wijziging opnieuw
+ * opgebouwd; `sleutel` onthoudt of hij open stond.
+ */
+const vouwStand = new Map();
+export function vouwkaart(sleutel, kop, { open = false, klasse = '' } = {}, ...inhoud) {
+  if (!vouwStand.has(sleutel)) vouwStand.set(sleutel, open);
+  const el = h('details', { class: `kaart vouw ${klasse}`, open: vouwStand.get(sleutel) },
+    h('summary', {}, kop), h('div', { class: 'vouw-inhoud' }, ...inhoud));
+  el.addEventListener('toggle', () => vouwStand.set(sleutel, el.open));
+  return el;
 }
 
 // -------------------------------------------------------- scherm aan houden
